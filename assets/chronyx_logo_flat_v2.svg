@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" width="800" height="400">
+  <!-- Background: Dark -->
+  <rect width="800" height="400" fill="#0B1112"/>
+  
+  <!-- The Symbol: Flat Minimal - Gray, no glow -->
+  <g transform="translate(400, 150)">
+    <!-- Back part -->
+    <path d="
+      M -60 -10
+      C -60 -50, -20 -70, 20 -65
+      C 55 -60, 70 -30, 65 5
+      C 60 35, 35 55, 5 60
+    " fill="none" stroke="#555555" stroke-width="18" stroke-linecap="round" opacity="0.4"/>
+    
+    <!-- Front part -->
+    <path d="
+      M 5 60
+      C -25 55, -55 35, -60 5
+      C -65 -30, -50 -60, -15 -65
+      C 20 -70, 55 -50, 60 -10
+    " fill="none" stroke="#555555" stroke-width="18" stroke-linecap="round"/>
+    
+    <!-- Twist -->
+    <path d="
+      M -10 52
+      C 0 58, 10 58, 15 52
+    " fill="none" stroke="#555555" stroke-width="8" stroke-linecap="round"/>
+  </g>
+  
+  <!-- Text -->
+  <text x="400" y="290" text-anchor="middle" 
+        font-family="'Inter', sans-serif" font-weight="500" font-size="60" fill="#FFFFFF" letter-spacing="10">
+    CHRONYX
+  </text>
+  <text x="400" y="340" text-anchor="middle" 
+        font-family="'Inter', sans-serif" font-weight="300" font-size="22" fill="#888888" letter-spacing="14">
+    LABS
+  </text>
+</svg>

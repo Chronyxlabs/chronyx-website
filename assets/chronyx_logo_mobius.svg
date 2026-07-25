@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" width="800" height="400">
+  <defs>
+    <!-- Quantum Blue Gradient -->
+    <linearGradient id="mobiusGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#00E5FF"/>
+      <stop offset="40%" stop-color="#00B8D4"/>
+      <stop offset="100%" stop-color="#006080"/>
+    </linearGradient>
+    
+    <!-- Glow effect -->
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    
+    <!-- Outer glow -->
+    <filter id="outerGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="15" result="blur"/>
+      <feFlood flood-color="#00C3FF" flood-opacity="0.4"/>
+      <feComposite in2="blur" operator="in"/>
+      <feMerge>
+        <feMergeNode/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  
+  <!-- Background: Deep Space -->
+  <rect width="800" height="400" fill="#0B1112"/>
+  
+  <!-- The Symbol: Mobius/Infinity Loop -->
+  <g transform="translate(400, 160) scale(1)" filter="url(#outerGlow)">
+    <!-- Mobius loop shape - continuous twisted band -->
+    <path d="
+      M -60 -40
+      C -60 -70, -20 -80, 10 -60
+      C 40 -40, 60 -10, 60 20
+      C 60 50, 40 80, 10 70
+      C -20 60, -50 40, -50 10
+      C -50 -20, -40 -30, -20 -30
+      C 0 -30, 20 -10, 20 10
+      C 20 30, 0 50, -20 45
+      C -40 40, -55 20, -55 0
+      C -55 -25, -40 -45, -20 -45
+    " fill="none" stroke="url(#mobiusGrad)" stroke-width="18" stroke-linecap="round" filter="url(#glow)"/>
+    
+    <!-- Inner highlight for 3D depth -->
+    <path d="
+      M -60 -40
+      C -60 -70, -20 -80, 10 -60
+      C 40 -40, 60 -10, 60 20
+    " fill="none" stroke="#80FFFF" stroke-width="4" opacity="0.5" stroke-linecap="round"/>
+  </g>
+  
+  <!-- Text: CHRONYX -->
+  <text x="400" y="300" text-anchor="middle" 
+        font-family="'Inter', 'SF Pro Display', -apple-system, sans-serif" 
+        font-weight="500" font-size="64" fill="#FFFFFF" letter-spacing="12" filter="url(#glow)">
+    CHRONYX
+  </text>
+  
+  <!-- Text: LABS -->
+  <text x="400" y="350" text-anchor="middle" 
+        font-family="'Inter', 'SF Pro Display', -apple-system, sans-serif" 
+        font-weight="300" font-size="24" fill="#9C9C9C" letter-spacing="18">
+    LABS
+  </text>
+</svg>

@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" width="800" height="400">
+  <defs>
+    <!-- Quantum Blue Gradient -->
+    <linearGradient id="mobiusGrad" x1="0" y1="0" x2="0.5" y2="1">
+      <stop offset="0%" stop-color="#00E5FF"/>
+      <stop offset="40%" stop-color="#00C3FF"/>
+      <stop offset="100%" stop-color="#0070A0"/>
+    </linearGradient>
+    
+    <!-- Reverse gradient for the twist -->
+    <linearGradient id="twistGrad" x1="0.5" y1="1" x2="0" y2="0">
+      <stop offset="0%" stop-color="#00E5FF"/>
+      <stop offset="40%" stop-color="#00C3FF"/>
+      <stop offset="100%" stop-color="#0070A0"/>
+    </linearGradient>
+    
+    <!-- Glow -->
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  
+  <!-- Background: Deep Space -->
+  <rect width="800" height="400" fill="#0B1112"/>
+  
+  <!-- The Symbol: Mobius Loop with Clear Twist -->
+  <g transform="translate(400, 150)" filter="url(#glow)">
+    <!-- 
+      Mobius strip representation:
+      - Outer band goes around
+      - At bottom, band twists and inner becomes outer
+      - This creates the classic Mobius look
+    -->
+    
+    <!-- Back half of the loop (behind the twist) -->
+    <path d="
+      M -55 -20
+      C -65 -45, -40 -65, -10 -65
+      C 25 -65, 55 -45, 60 -15
+      C 65 15, 55 45, 25 60
+    " fill="none" stroke="url(#mobiusGrad)" stroke-width="20" stroke-linecap="round" opacity="0.6"/>
+    
+    <!-- Front band - goes from bottom-left, up around, to bottom-right -->
+    <path d="
+      M -35 55
+      C -55 35, -60 0, -55 -30
+      C -50 -55, -25 -65, 5 -60
+      C 40 -55, 60 -30, 60 5
+      C 60 35, 45 55, 20 62
+    " fill="none" stroke="url(#mobiusGrad)" stroke-width="20" stroke-linecap="round"/>
+    
+    <!-- Twist crossing - the band overlaps here -->
+    <path d="
+      M -35 55
+      C -20 65, 5 68, 20 62
+    " fill="none" stroke="#00E5FF" stroke-width="10" stroke-linecap="round" opacity="0.8"/>
+    
+    <!-- Inner edge of twist -->
+    <path d="
+      M -25 48
+      C -12 56, 8 58, 18 52
+    " fill="none" stroke="#0090CC" stroke-width="6" stroke-linecap="round" opacity="0.6"/>
+  </g>
+  
+  <!-- Text: CHRONYX -->
+  <text x="400" y="290" text-anchor="middle" 
+        font-family="'Inter', 'SF Pro Display', -apple-system, sans-serif" 
+        font-weight="500" font-size="60" fill="#FFFFFF" letter-spacing="10">
+    CHRONYX
+  </text>
+  
+  <!-- Text: LABS -->
+  <text x="400" y="340" text-anchor="middle" 
+        font-family="'Inter', 'SF Pro Display', -apple-system, sans-serif" 
+        font-weight="300" font-size="22" fill="#888888" letter-spacing="14">
+    LABS
+  </text>
+</svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" width="800" height="400">
+  <!-- Background: Light -->
+  <rect width="800" height="400" fill="#F0F2F5"/>
+  
+  <!-- The Symbol - Teardrop (Black for light bg) -->
+  <g transform="translate(340, 40)">
+    <path d="
+      M 60 0
+      C 60 0, 60 0, 60 0
+      C 25 0, 0 35, 0 70
+      C 0 110, 20 150, 45 175
+      C 52 182, 58 188, 60 192
+      C 62 188, 68 182, 75 175
+      C 100 150, 120 110, 120 70
+      C 120 35, 95 0, 60 0
+      Z
+    " fill="#111111"/>
+  </g>
+  
+  <!-- Text: CHRONYX -->
+  <text x="400" y="300" text-anchor="middle" 
+        font-family="'Inter', 'SF Pro Display', sans-serif" 
+        font-weight="500" font-size="68" fill="#111111" letter-spacing="12">
+    CHRONYX
+  </text>
+  
+  <!-- Text: LABS -->
+  <text x="400" y="355" text-anchor="middle" 
+        font-family="'Inter', 'SF Pro Display', sans-serif" 
+        font-weight="300" font-size="26" fill="#666666" letter-spacing="20">
+    LABS
+  </text>
+</svg>

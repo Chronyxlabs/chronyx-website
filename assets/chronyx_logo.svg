@@ -1,0 +1,197 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="900" viewBox="0 0 800 900">
+  <defs>
+    <!-- Main ribbon gradient: bright cyan to deep blue (diagonal) -->
+    <linearGradient id="ribbonGrad" x1="255" y1="120" x2="545" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00D2FF"/>
+      <stop offset="45%" stop-color="#00A0E0"/>
+      <stop offset="100%" stop-color="#0070C0"/>
+    </linearGradient>
+
+    <!-- Twist/fold gradient: darker blue tones -->
+    <linearGradient id="twistGrad" x1="330" y1="440" x2="470" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#004A88"/>
+      <stop offset="100%" stop-color="#006AAD"/>
+    </linearGradient>
+
+    <!-- Inner fold shadow gradient -->
+    <linearGradient id="foldShadow" x1="340" y1="465" x2="460" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#003060"/>
+      <stop offset="100%" stop-color="#004578"/>
+    </linearGradient>
+
+    <!-- Subtle ambient glow filter -->
+    <filter id="ambientGlow" x="-25%" y="-20%" width="150%" height="140%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="14" result="blur"/>
+      <feFlood flood-color="#00D2FF" flood-opacity="0.08"/>
+      <feComposite in2="blur" operator="in" result="glow"/>
+      <feMerge>
+        <feMergeNode in="glow"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- Drop shadow for twist overlap piece -->
+    <filter id="twistShadow" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#000812" flood-opacity="0.6"/>
+    </filter>
+
+    <!-- Subtle inner edge glow for the hole -->
+    <filter id="innerEdge" x="-5%" y="-5%" width="110%" height="110%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="2" result="blur"/>
+      <feFlood flood-color="#00D2FF" flood-opacity="0.06"/>
+      <feComposite in2="blur" operator="in" result="glow"/>
+      <feMerge>
+        <feMergeNode in="glow"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Dark background -->
+  <rect width="800" height="900" fill="#0A0E14"/>
+
+  <!-- ============================================ -->
+  <!-- ICON GROUP: Hollow Teardrop Ribbon Loop      -->
+  <!-- ============================================ -->
+  <g filter="url(#ambientGlow)">
+
+    <!--
+      MAIN HOLLOW TEARDROP RIBBON
+      Constructed using evenodd fill rule:
+      - Outer contour: teardrop shape (clockwise)
+      - Inner contour: smaller teardrop (counter-clockwise)
+      The space between = the visible ribbon band
+    -->
+    <path d="
+      M 400,125
+      C 395,125 252,222 252,318
+      C 252,418 315,490 400,492
+      C 485,490 548,418 548,318
+      C 548,222 405,125 400,125
+      Z
+
+      M 400,160
+      C 404,160 492,252 492,328
+      C 492,402 452,440 400,442
+      C 348,440 308,402 308,328
+      C 308,252 396,160 400,160
+      Z
+    " fill="url(#ribbonGrad)" fill-rule="evenodd"/>
+
+    <!--
+      INNER HOLE EDGE DEFINITION
+      A subtle dark stroke around the inner teardrop hole
+      to give it depth and definition
+    -->
+    <path d="
+      M 400,160
+      C 404,160 492,252 492,328
+      C 492,402 452,440 400,442
+      C 348,440 308,402 308,328
+      C 308,252 396,160 400,160
+      Z
+    " fill="none" stroke="#001428" stroke-width="2.5" opacity="0.5" filter="url(#innerEdge)"/>
+
+    <!--
+      TWIST / MOBIUS FOLD AT BOTTOM
+      A ribbon segment that crosses over the main ribbon
+      at the bottom, creating the 3D fold/twist effect.
+      Uses darker blue gradient to show the underside.
+    -->
+    <g filter="url(#twistShadow)">
+      <!-- Front crossing piece: ribbon from right curving to left -->
+      <path d="
+        M 462,448
+        C 442,466 385,476 340,458
+        L 345,482
+        C 388,500 445,502 465,484
+        Z
+      " fill="url(#twistGrad)"/>
+    </g>
+
+    <!--
+      TWIST DETAIL: Shadow edge where the ribbon crosses
+      This thin dark line sells the 3D overlap effect
+    -->
+    <path d="
+      M 345,482
+      C 388,500 445,502 465,484
+    " fill="none" stroke="#001020" stroke-width="1.8" opacity="0.65"/>
+
+    <!-- Inner fold shadow for depth -->
+    <path d="
+      M 350,478
+      C 390,494 440,496 460,480
+    " fill="none" stroke="#002040" stroke-width="1" opacity="0.35"/>
+
+    <!--
+      TWIST HIGHLIGHT
+      A subtle lighter line on the twist to suggest
+      the ribbon surface catching light
+    -->
+    <path d="
+      M 452,454
+      C 435,466 392,472 350,460
+      C 388,468 435,470 455,460
+      Z
+    " fill="#0090D0" opacity="0.18"/>
+
+    <!--
+      SECONDARY TWIST: The ribbon tucking behind
+      A small piece visible on the left side showing
+      the ribbon continuing underneath
+    -->
+    <path d="
+      M 338,456
+      C 345,468 360,478 380,482
+      L 376,475
+      C 358,470 342,460 335,450
+      Z
+    " fill="#003D6E" opacity="0.5"/>
+
+    <!--
+      RIBBON OUTER EDGE HIGHLIGHT
+      Subtle light edge along the outer contour
+      for definition and 3D feel
+    -->
+    <path d="
+      M 400,125
+      C 395,125 252,222 252,318
+      C 252,418 315,490 400,492
+      C 485,490 548,418 548,318
+      C 548,222 405,125 400,125
+      Z
+    " fill="none" stroke="rgba(180,235,255,0.08)" stroke-width="1.5"/>
+
+    <!--
+      APEX HIGHLIGHT
+      A small bright spot at the top apex
+      to emphasize the thin point
+    -->
+    <ellipse cx="400" cy="135" rx="8" ry="4" fill="#40E0FF" opacity="0.15"/>
+
+  </g>
+
+  <!-- ============================================ -->
+  <!-- TYPOGRAPHY                                   -->
+  <!-- ============================================ -->
+
+  <!-- CHRONYX — Montserrat Bold 700, off-white -->
+  <text x="400" y="608"
+        text-anchor="middle"
+        font-family="'Montserrat', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
+        font-weight="700"
+        font-size="52"
+        fill="#E0E0E0"
+        letter-spacing="22">CHRONYX</text>
+
+  <!-- LABS — Montserrat Light 300, muted blue-grey, ~1/3 size -->
+  <text x="400" y="652"
+        text-anchor="middle"
+        font-family="'Montserrat', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
+        font-weight="300"
+        font-size="18"
+        fill="#8A9BAE"
+        letter-spacing="34">LABS</text>
+
+</svg>

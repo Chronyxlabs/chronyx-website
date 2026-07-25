@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" width="800" height="400">
+  <!-- Background: Light -->
+  <rect width="800" height="400" fill="#FFFFFF"/>
+  
+  <!-- The Symbol: Mobius - Black for light bg -->
+  <g transform="translate(400, 150)">
+    <!-- Back part -->
+    <path d="
+      M -50 -30
+      C -65 -55, -35 -70, 0 -70
+      C 40 -70, 65 -45, 65 -10
+      C 65 25, 45 50, 15 60
+    " fill="none" stroke="#111111" stroke-width="20" stroke-linecap="round" opacity="0.4"/>
+    
+    <!-- Front part -->
+    <path d="
+      M 15 60
+      C -15 55, -45 35, -55 5
+      C -65 -25, -50 -55, -20 -65
+      C 10 -75, 50 -60, 60 -30
+    " fill="none" stroke="#111111" stroke-width="20" stroke-linecap="round"/>
+    
+    <!-- Twist -->
+    <path d="
+      M 20 55
+      C 30 60, 40 58, 45 50
+    " fill="none" stroke="#111111" stroke-width="10" stroke-linecap="round"/>
+  </g>
+  
+  <!-- Text -->
+  <text x="400" y="290" text-anchor="middle" 
+        font-family="'Inter', sans-serif" font-weight="500" font-size="60" fill="#111111" letter-spacing="10">
+    CHRONYX
+  </text>
+  <text x="400" y="340" text-anchor="middle" 
+        font-family="'Inter', sans-serif" font-weight="300" font-size="22" fill="#666666" letter-spacing="14">
+    LABS
+  </text>
+</svg>
