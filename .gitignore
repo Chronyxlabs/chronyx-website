@@ -1,3 +1,10 @@
 
 # Full-resolution source images. Derivatives in assets/ are generated from these.
 _originals/
+
+# wrangler files
+.wrangler
+.dev.vars*
+!.dev.vars.example
+.env*
+!.env.example
