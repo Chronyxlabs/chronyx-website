@@ -1,916 +1,655 @@
 /* ============================================
    CHRONYX LANDING PAGE
-   Anti-slop, content-first design
+   Brand Guidelines v1.0
+
+   Tokens are v1.0 section 12 and section 14.
+   Composition follows the landing page brief: asymmetric, editorial,
+   four layout families, one eyebrow per three sections, no card glow.
    ============================================ */
 
-/* === Custom Properties === */
 :root {
-  --obsidian: #090B10;
-  --white: #F7F9FC;
-  --violet: #7A5CFF;
-  --cyan: #55DFFF;
-  --navy: #11182A;
-  --silver: #B8C2D1;
-  --warm-bg: #2A1F14;
+  /* Primary, section 12 */
+  --obsidian:      #090B10;
+  --white:         #F7F9FC;
 
-  --font-heading: 'Space Grotesk', -apple-system, sans-serif;
-  --font-body: 'Inter', -apple-system, sans-serif;
-  --font-mono: 'IBM Plex Mono', 'SF Mono', monospace;
+  /* Signature, section 12 */
+  --violet:        #7A5CFF;
+  --cyan:          #55DFFF;
 
-  --max-w: 1140px;
-  --gap: clamp(1.5rem, 4vw, 3rem);
-  --section-py: clamp(4rem, 10vh, 7rem);
+  /* Supporting, section 12 */
+  --navy:          #11182A;
+  --silver:        #B8C2D1;
+  --green:         #4DE3A2;
+  --amber:         #F4B860;
+  --red:           #FF667D;
+
+  /* Derived surfaces. Near black with a warm-cool undertone, never #000. */
+  --surface:       #0C1018;
+  --hairline:      rgba(184, 194, 209, 0.12);
+  --hairline-soft: rgba(184, 194, 209, 0.07);
+
+  --gradient:      linear-gradient(135deg, var(--violet) 0%, var(--cyan) 100%);
+
+  /* Type, section 14 */
+  --display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+  --body:    'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --mono:    'IBM Plex Mono', 'SF Mono', monospace;
+
+  /* Rhythm */
+  --shell:   1180px;
+  --gutter:  clamp(1.25rem, 4vw, 2.5rem);
+  --band:    clamp(5rem, 11vw, 9rem);
+
+  --t-fast:  140ms ease;
+  --t-base:  240ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 /* === Reset === */
-*, *::before, *::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 html {
   font-size: 16px;
   scroll-behavior: smooth;
+  scroll-padding-top: 88px;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 body {
-  font-family: var(--font-body);
+  font-family: var(--body);
   background: var(--obsidian);
   color: var(--white);
   line-height: 1.6;
   overflow-x: hidden;
 }
 
-img { max-width: 100%; height: auto; display: block; }
 a { color: inherit; text-decoration: none; }
 ul, ol { list-style: none; }
+svg { display: block; }
 
-/* === Typography === */
-h1, h2, h3, h4 {
-  font-family: var(--font-heading);
-  font-weight: 500;
-  line-height: 1.15;
-  letter-spacing: -0.025em;
-  color: var(--white);
-}
+::selection { background: rgba(122, 92, 255, 0.35); }
+
+/* === Type scale ===
+   Display weights are Space Grotesk SemiBold, per section 14.
+   Large text carries tight negative tracking so it reads as one shape. */
+h1, h2, h3 { font-family: var(--display); color: var(--white); line-height: 1.08; }
 
 h1 {
-  font-size: clamp(2.25rem, 5vw, 4rem);
-  letter-spacing: -0.035em;
-  line-height: 1.08;
-  font-weight: 400;
+  font-size: clamp(2.6rem, 6.4vw, 4.6rem);
+  font-weight: 600;
+  letter-spacing: -0.042em;
 }
 
 h2 {
-  font-size: clamp(1.75rem, 3.5vw, 2.75rem);
-  letter-spacing: -0.03em;
-  font-weight: 400;
+  font-size: clamp(2rem, 4.2vw, 3.1rem);
+  font-weight: 600;
+  letter-spacing: -0.036em;
 }
 
 h3 {
-  font-size: clamp(1.125rem, 2vw, 1.5rem);
+  font-size: clamp(1.2rem, 1.9vw, 1.5rem);
   font-weight: 500;
+  letter-spacing: -0.02em;
 }
 
-h4 {
-  font-size: 0.8125rem;
+p { color: var(--silver); }
+
+.eyebrow {
+  font-family: var(--mono);
+  font-size: 0.75rem;
   font-weight: 500;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
+  color: var(--cyan);
 }
 
-p {
-  font-size: 1rem;
-  line-height: 1.65;
-  color: var(--silver);
-}
-
-/* === Layout === */
-.container {
+/* === Shell === */
+.shell {
   width: 100%;
-  max-width: var(--max-w);
+  max-width: var(--shell);
   margin: 0 auto;
-  padding: 0 clamp(1rem, 3vw, 2rem);
+  padding-inline: var(--gutter);
 }
 
-/* ============================================
-   1. NAVIGATION
-   ============================================ */
+.skip-link {
+  position: absolute;
+  top: 1rem; left: 1rem;
+  z-index: 2000;
+  padding: 0.75rem 1.25rem;
+  background: var(--navy);
+  border: 1px solid var(--cyan);
+  border-radius: 8px;
+  font-size: 0.875rem;
+  transform: translateY(-200%);
+  transition: transform var(--t-fast);
+}
+.skip-link:focus-visible { transform: translateY(0); }
+
+/* === Navigation === */
 .nav {
   position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 100;
-  background: rgba(9, 11, 16, 0.88);
-  border-bottom: 1px solid rgba(184, 194, 209, 0.06);
+  inset: 0 0 auto 0;
+  z-index: 1000;
+  background: rgba(9, 11, 16, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: inset 0 1px 0 rgba(247, 249, 252, 0.05);
+  border-bottom: 1px solid transparent;
+  transition: background var(--t-base), border-color var(--t-base);
 }
 
-.nav-container {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  height: 56px;
-  max-width: var(--max-w);
-  margin: 0 auto;
-  padding: 0 clamp(1rem, 3vw, 2rem);
+.nav.is-scrolled {
+  background: rgba(9, 11, 16, 0.94);
+  border-bottom-color: var(--hairline);
 }
 
-.nav-logo {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.nav-logo-text {
-  font-family: var(--font-heading);
-  font-size: 0.9375rem;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-}
-
-.nav-menu {
+.nav-inner {
   display: flex;
   align-items: center;
   gap: 2rem;
+  height: 68px;
 }
+
+.brand { display: flex; align-items: center; gap: 0.6rem; }
+
+.brand-name {
+  font-family: var(--display);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+}
+
+.nav-menu { margin-left: auto; }
+
+.nav-links { display: flex; gap: 2.25rem; }
 
 .nav-link {
-  font-size: 0.8125rem;
-  font-weight: 400;
+  font-size: 0.9rem;
   color: var(--silver);
-  transition: color 150ms ease;
+  transition: color var(--t-fast);
 }
+.nav-link:hover, .nav-link.active { color: var(--white); }
 
-.nav-link:hover {
-  color: var(--white);
-}
+.nav-cta { flex-shrink: 0; }
 
 .nav-toggle {
   display: none;
   flex-direction: column;
   gap: 5px;
+  margin-left: auto;
   background: none;
-  border: none;
+  border: 0;
   cursor: pointer;
-  padding: 4px;
+  padding: 0.5rem;
 }
-
 .nav-toggle span {
   display: block;
-  width: 20px;
-  height: 1.5px;
+  width: 22px; height: 1.5px;
   background: var(--white);
-  transition: transform 250ms ease, opacity 250ms ease;
+  transition: transform var(--t-base), opacity var(--t-base);
 }
 
-/* ============================================
-   2. HERO
-   ============================================ */
-.hero {
-  padding-top: calc(56px + var(--section-py));
-  padding-bottom: var(--section-py);
-  min-height: 85vh;
-  display: flex;
-  align-items: center;
-}
-
-.hero-layout {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--gap);
-  align-items: end;
-}
-
-.hero-content {
-  max-width: 560px;
-}
-
-.hero-headline {
-  margin-bottom: 1.25rem;
-}
-
-.hero-sub {
-  font-size: clamp(1rem, 1.5vw, 1.125rem);
-  max-width: 440px;
-  margin-bottom: 2rem;
-  line-height: 1.7;
-}
-
-.hero-stats {
-  display: flex;
-  gap: 2.5rem;
-  padding-top: 2rem;
-  border-top: 1px solid rgba(184, 194, 209, 0.1);
-}
-
-.hero-stat {
-  display: flex;
-  flex-direction: column;
-  gap: 0.125rem;
-}
-
-.hero-stat-value {
-  font-family: var(--font-heading);
-  font-size: 1.75rem;
-  font-weight: 400;
-  letter-spacing: -0.03em;
-}
-
-.hero-stat-label {
-  font-size: 0.75rem;
-  color: var(--silver);
-  letter-spacing: 0.03em;
-}
-
-/* === CTAs === */
-.cta-primary {
-  display: inline-block;
-  padding: 0.75rem 1.75rem;
-  font-family: var(--font-body);
-  font-size: 0.875rem;
-  font-weight: 500;
-  color: var(--white);
-  background: var(--violet);
-  border: none;
-  border-radius: 6px;
-  cursor: pointer;
-  transition: background 200ms ease;
-}
-
-.cta-primary:hover {
-  background: #6a4de6;
-}
-
-.cta-warm {
-  background: var(--obsidian);
-  color: var(--white);
-}
-
-.cta-warm:hover {
-  background: #11182A;
-}
-
-.cta-text {
-  display: inline-block;
-  font-size: 0.8125rem;
-  font-weight: 500;
-  color: var(--violet);
-  transition: color 150ms ease;
-}
-
-.cta-text:hover {
-  color: var(--cyan);
-}
-
-.cta-large {
-  padding: 1rem 2.25rem;
-  font-size: 1rem;
-}
-
-/* ============================================
-   3. SOCIAL PROOF
-   ============================================ */
-.social-proof {
-  background: var(--navy);
-  padding: 2.5rem 0;
-  border-top: 1px solid rgba(184, 194, 209, 0.04);
-  border-bottom: 1px solid rgba(184, 194, 209, 0.04);
-}
-
-.social-proof-label {
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: var(--silver);
-  margin-bottom: 1rem;
-}
-
-.social-proof-row {
-  display: flex;
-  align-items: center;
-  gap: 1.5rem;
-  flex-wrap: wrap;
-}
-
-.social-proof-item {
-  font-family: var(--font-heading);
-  font-size: clamp(0.9375rem, 1.5vw, 1.125rem);
-  font-weight: 400;
-  letter-spacing: -0.01em;
-  color: var(--white);
-  opacity: 0.7;
-}
-
-.social-proof-sep {
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: rgba(184, 194, 209, 0.25);
-  flex-shrink: 0;
-}
-
-/* ============================================
-   4. SERVICES (Editorial Numbered List)
-   ============================================ */
-.services {
-  padding: var(--section-py) 0;
-}
-
-.section-heading {
-  margin-bottom: 3rem;
-}
-
-.eyebrow {
-  display: block;
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: var(--cyan);
-  margin-bottom: 0.75rem;
-}
-
-.services-list {
-  display: flex;
-  flex-direction: column;
-}
-
-.service-row {
-  display: grid;
-  grid-template-columns: 140px 1fr;
-  gap: 2rem;
-  padding: 1.75rem 0;
-  border-top: 1px solid rgba(184, 194, 209, 0.08);
-  align-items: start;
-}
-
-.service-row:last-child {
-  border-bottom: 1px solid rgba(184, 194, 209, 0.08);
-}
-
-.service-num {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 400;
-  color: var(--silver);
-  letter-spacing: 0.04em;
-  padding-top: 0.125rem;
-}
-
-.service-title {
-  margin-bottom: 0.375rem;
-}
-
-.service-desc {
-  font-size: 0.9375rem;
-  max-width: 520px;
-}
-
-/* ============================================
-   5. PRODUCTS (Asymmetric Showcase)
-   ============================================ */
-.products {
-  background: var(--navy);
-  padding: var(--section-py) 0;
-}
-
-.product-block {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--gap);
-  padding: 3rem 0;
-  align-items: start;
-}
-
-.product-block + .product-block {
-  border-top: 1px solid rgba(184, 194, 209, 0.06);
-}
-
-.product-block--right .product-text {
-  order: 2;
-}
-
-.product-block--right .product-visual {
-  order: 1;
-}
-
-.product-tag {
-  display: inline-block;
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--cyan);
-  margin-bottom: 0.75rem;
-}
-
-.product-title {
-  margin-bottom: 0.75rem;
-}
-
-.product-desc {
-  font-size: 0.9375rem;
-  margin-bottom: 1.5rem;
-  max-width: 440px;
-}
-
-.product-features {
-  display: flex;
-  flex-direction: column;
-  gap: 0.375rem;
-  margin-bottom: 1.5rem;
-}
-
-.product-features li {
-  font-size: 0.8125rem;
-  color: var(--silver);
-  padding-left: 1rem;
-  position: relative;
-}
-
-.product-features li::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 0.55em;
-  width: 5px;
-  height: 1px;
-  background: var(--violet);
-}
-
-.product-visual {
-  display: flex;
+/* === Buttons === */
+.btn {
+  display: inline-flex;
   align-items: center;
   justify-content: center;
+  white-space: nowrap;
+  padding: 0.85rem 1.5rem;
+  font-family: var(--body);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background var(--t-fast), color var(--t-fast);
 }
 
-.product-metric {
-  display: flex;
-  flex-direction: column;
+/* Solid, not a gradient. taste-skill 187: no automatic purple/blue gradient
+   buttons. The brand permits the violet-to-cyan gradient but section 12 says
+   sparingly, and a gradient pill is the single most recognisable AI-startup
+   tell. Temporal Cyan solid, #06080C label at 12.77:1. */
+.btn-primary { background: var(--cyan); color: #06080C; }
+.btn-primary:hover { background: #7BE7FF; }
+
+.btn-sm { padding: 0.6rem 1.1rem; font-size: 0.85rem; }
+.btn-lg { padding: 1.05rem 2rem; font-size: 1rem; }
+
+.link-arrow {
+  display: inline-flex;
   align-items: center;
-  gap: 0.25rem;
-}
-
-.product-metric-value {
-  font-family: var(--font-heading);
-  font-size: clamp(3rem, 6vw, 5rem);
-  font-weight: 400;
-  letter-spacing: -0.04em;
-  line-height: 1;
+  gap: 0.5rem;
+  font-size: 0.9375rem;
   color: var(--white);
-  opacity: 0.15;
+  border-bottom: 1px solid var(--hairline);
+  padding-bottom: 2px;
+  transition: border-color var(--t-fast), color var(--t-fast);
 }
-
-.product-metric-label {
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--silver);
-  opacity: 0.6;
-}
+.link-arrow::after { content: "\2192"; transition: transform var(--t-fast); }
+.link-arrow:hover { color: var(--cyan); border-bottom-color: var(--cyan); }
+.link-arrow:hover::after { transform: translateX(3px); }
 
 /* ============================================
-   6. STATS (Oversized Bare Metrics)
+   1. HERO. Layout family: asymmetric split.
    ============================================ */
-.stats {
-  padding: var(--section-py) 0;
-  background: var(--obsidian);
+.hero {
+  /* taste-skill 238: cap at 6rem. The nav is fixed, so its height is part
+     of the offset, not extra on top of it. */
+  padding-top: clamp(5rem, 9vw, 6rem);
+  margin-top: 68px;
+  padding-bottom: var(--band);
+  overflow: hidden;
 }
 
-.stats-row {
+.hero-inner {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 1.5rem;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(2rem, 6vw, 5rem);
+  align-items: center;
 }
 
-.stat-item {
+.hero-copy > * + * { margin-top: 1.6rem; }
+
+.hero-title { max-width: 14ch; }
+
+.hero-lede {
+  font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+  line-height: 1.65;
+  max-width: 46ch;
+}
+
+.hero-actions {
   display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
+  align-items: center;
+  gap: 1.75rem;
+  flex-wrap: wrap;
+  margin-top: 2.4rem;
 }
 
-.stat-value {
-  font-family: var(--font-heading);
-  font-size: clamp(2.5rem, 5vw, 4.5rem);
-  font-weight: 400;
-  letter-spacing: -0.04em;
-  line-height: 1;
+/* Images. No border-radius on the plates, no shadow, no glow. The black point
+   is lifted to the page background at export, so the frames end rather than
+   stop. A 1px hairline gives the edge somewhere to land. */
+.hero-visual,
+.about-visual,
+.plate { margin: 0; }
+
+.hero-visual img,
+.about-visual img,
+.plate img {
+  display: block;
+  width: 100%;
+  height: auto;
+  outline: 1px solid var(--hairline-soft);
+  outline-offset: -1px;
 }
 
-.stat-label {
-  font-size: 0.8125rem;
+.hero-visual {
+  position: relative;
+  aspect-ratio: 4 / 3;
+}
+
+.hero-visual img {
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ============================================
+   2. PROOF STRIP. Layout family: hairline row.
+   ============================================ */
+.proof {
+  border-block: 1px solid var(--hairline-soft);
+  background: var(--surface);
+}
+
+.proof-inner {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(1.5rem, 4vw, 3rem);
+  padding-block: clamp(2rem, 4vw, 2.75rem);
+}
+
+.proof-item + .proof-item {
+  border-left: 1px solid var(--hairline-soft);
+  padding-left: clamp(1.5rem, 4vw, 3rem);
+}
+
+/* Deliberately not a stat block. Same type size as the label, distinguished by
+   colour and weight only, so it reads as a line of fact rather than a metric. */
+.proof-value {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--white);
+}
+
+.proof-label {
+  margin-top: 0.5rem;
+  font-family: var(--body);
+  font-size: 0.9375rem;
+  line-height: 1.5;
   color: var(--silver);
 }
 
 /* ============================================
-   7. ABOUT (Asymmetric)
+   3. SERVICES. Layout family: numbered index.
+   Full-bleed rows separated by hairlines, no cards, no glow.
+   ============================================ */
+.services { padding-block: var(--band); }
+
+.services-head {
+  max-width: 30ch;
+  margin-bottom: clamp(2.5rem, 6vw, 4rem);
+}
+
+.services-title { margin-top: 1rem; }
+
+.figures { border-top: 1px solid var(--hairline); }
+
+/* The index is split so a plate can sit between Fig. 03 and Fig. 04. The
+   second half needs no top rule; the plate above it already closes the run. */
+.figures[start] { border-top: 0; }
+
+.plate {
+  margin-block: clamp(3rem, 6vw, 4.5rem);
+  aspect-ratio: 3 / 1.35;
+  overflow: hidden;
+}
+
+.plate img {
+  height: 100%;
+  object-fit: cover;
+  outline: 0;
+  border-block: 1px solid var(--hairline-soft);
+}
+
+.figure {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  gap: clamp(1rem, 4vw, 3rem);
+  align-items: start;
+  padding-block: clamp(1.75rem, 3.5vw, 2.5rem);
+  border-bottom: 1px solid var(--hairline);
+  transition: background var(--t-base);
+}
+
+.figure:hover { background: rgba(184, 194, 209, 0.025); }
+
+.figure-no {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  color: var(--violet);
+  padding-top: 0.4rem;
+}
+
+.figure-body { max-width: 62ch; }
+
+.figure-text { margin-top: 0.7rem; font-size: 1rem; line-height: 1.7; }
+
+/* ============================================
+   4. ABOUT. Layout family: split, visual leading.
    ============================================ */
 .about {
-  background: var(--navy);
-  padding: var(--section-py) 0;
+  padding-block: var(--band);
+  background: var(--surface);
+  border-block: 1px solid var(--hairline-soft);
 }
 
-.about-layout {
+.about-inner {
   display: grid;
-  grid-template-columns: 2fr 1fr;
-  gap: calc(var(--gap) * 2);
-  align-items: start;
+  grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+  gap: clamp(2.5rem, 7vw, 6rem);
+  align-items: center;
 }
 
-.about-title {
-  margin-bottom: 1.25rem;
+.about-visual { aspect-ratio: 9 / 11; }
+
+.about-visual img {
+  height: 100%;
+  object-fit: cover;
 }
 
-.about-body {
-  font-size: 1.0625rem;
-  margin-bottom: 1.5rem;
-  max-width: 520px;
-}
+.about-copy > * + * { margin-top: 1.5rem; }
 
-.about-philosophy {
-  font-family: var(--font-heading);
-  font-size: 1.125rem;
-  font-style: italic;
-  color: var(--violet);
-  margin-bottom: 2rem;
+.about-text { font-size: 1.0625rem; line-height: 1.75; max-width: 58ch; }
+
+.pull {
+  font-family: var(--display);
+  font-size: clamp(1.05rem, 1.7vw, 1.3rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.4;
+  color: var(--white);
   padding-left: 1.25rem;
   border-left: 2px solid var(--violet);
-  letter-spacing: -0.01em;
 }
 
-.about-values {
-  display: flex;
-  gap: 2rem;
-}
-
-.about-value {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--silver);
-}
-
-.about-aside {
-  padding-top: 0.5rem;
-}
-
-.about-stack {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-}
-
-.stack-item {
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  color: var(--silver);
-  padding-bottom: 0.75rem;
-  border-bottom: 1px solid rgba(184, 194, 209, 0.06);
-}
-
-.stack-item:last-child {
-  border-bottom: none;
-}
-
-/* ============================================
-   8. WARM CTA (Earth-tone break)
-   ============================================ */
-.warm-cta {
-  background: var(--warm-bg);
-  padding: clamp(4rem, 10vh, 7rem) 0;
-}
-
-.warm-cta-content {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 1.5rem;
-}
-
-.warm-cta-title {
-  font-size: clamp(1.75rem, 3.5vw, 2.75rem);
-  color: #F7F9FC;
-}
-
-/* ============================================
-   9. CONTACT
-   ============================================ */
-.contact {
-  padding: var(--section-py) 0;
-}
-
-.contact-layout {
+.values {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--gap);
-  align-items: start;
+  gap: 1.4rem;
+  margin-top: 2.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--hairline);
 }
 
-.contact-heading {
-  margin-bottom: 2rem;
+.value {
+  display: grid;
+  grid-template-columns: 8rem minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: baseline;
+}
+
+.value dt {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--cyan);
+}
+
+.value dd { font-size: 0.95rem; line-height: 1.65; color: var(--silver); }
+
+/* ============================================
+   5. CONTACT. Layout family: details beside the ask.
+   ============================================ */
+.contact { padding-block: var(--band); }
+
+.contact-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(2.5rem, 7vw, 6rem);
+  align-items: start;
 }
 
 .contact-details {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
+  display: grid;
+  gap: 1.6rem;
+  padding-top: 0.5rem;
 }
 
-.contact-detail {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-}
-
-.contact-detail-label {
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
+.detail dt {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  letter-spacing: 0.1em;
   color: var(--silver);
 }
 
-.contact-detail-value {
+.detail dd {
+  margin-top: 0.35rem;
   font-size: 1rem;
   color: var(--white);
 }
 
-a.contact-detail-value {
-  transition: color 150ms ease;
+.detail dd a { border-bottom: 1px solid var(--hairline); transition: border-color var(--t-fast), color var(--t-fast); }
+.detail dd a:hover { color: var(--cyan); border-bottom-color: var(--cyan); }
+
+.contact-title { max-width: 18ch; }
+
+.contact-text {
+  margin-top: 1.25rem;
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  max-width: 44ch;
 }
 
-a.contact-detail-value:hover {
-  color: var(--violet);
-}
-
-.contact-action {
-  display: flex;
-  align-items: flex-start;
-  justify-content: flex-end;
-  padding-top: 3rem;
-}
+.contact-ask .btn { margin-top: 2.25rem; }
 
 /* ============================================
-   10. FOOTER
+   FOOTER
    ============================================ */
 .footer {
-  background: var(--navy);
-  border-top: 1px solid rgba(184, 194, 209, 0.06);
-  padding: 3.5rem 0 2rem;
+  border-top: 1px solid var(--hairline);
+  padding-block: clamp(2.5rem, 5vw, 3.5rem);
 }
 
-.footer-layout {
-  display: grid;
-  grid-template-columns: 1.5fr repeat(4, 1fr);
-  gap: 2rem;
-  margin-bottom: 2.5rem;
-}
-
-.footer-brand {
+.footer-inner {
   display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-.footer-tagline {
-  font-size: 0.8125rem;
-  color: var(--silver);
-}
-
-.footer-col-title {
-  margin-bottom: 0.75rem;
-}
-
-.footer-col-list {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-.footer-col-list a {
-  font-size: 0.8125rem;
-  color: var(--silver);
-  transition: color 150ms ease;
-}
-
-.footer-col-list a:hover {
-  color: var(--white);
-}
-
-.footer-bottom {
-  display: flex;
-  justify-content: space-between;
   align-items: center;
-  padding-top: 1.5rem;
-  border-top: 1px solid rgba(184, 194, 209, 0.06);
+  justify-content: space-between;
+  gap: 2rem;
+  flex-wrap: wrap;
 }
 
-.footer-copyright {
-  font-size: 0.75rem;
+.footer-line {
+  margin-top: 0.5rem;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
   color: var(--silver);
 }
 
-.footer-links {
-  display: flex;
-  gap: 1.5rem;
-}
+.footer-nav ul { display: flex; gap: 1.75rem; flex-wrap: wrap; }
 
-.footer-links a {
-  font-size: 0.75rem;
+.footer-nav a {
+  font-size: 0.875rem;
   color: var(--silver);
-  transition: color 150ms ease;
+  transition: color var(--t-fast);
 }
+.footer-nav a:hover { color: var(--white); }
 
-.footer-links a:hover {
-  color: var(--white);
-}
+.footer-copy { font-size: 0.8125rem; color: var(--silver); }
 
-/* ============================================
-   ANIMATIONS (IntersectionObserver-driven)
-   ============================================ */
-.fade-in {
-  opacity: 0;
-  transform: translateY(16px);
-  transition: opacity 0.5s ease, transform 0.5s ease;
-}
+/* === The mark ===
+   The symbol is flat and inherits its colour through currentColor, so a single
+   sprite serves the nav, the hero, the About panel and the footer without a
+   second copy of the path data. v1.0 s10 Flat Minimal, promoted to primary.
+   #00B6E0 clears WCAG 1.4.11 non-text contrast on Chronyx Obsidian at 8.22:1. */
+.mark { color: #00B6E0; }
 
-.fade-in.visible {
-  opacity: 1;
-  transform: translateY(0);
+.brand .mark { color: var(--white); }
+
+/* === Explicit hooks ===
+   These carried no rule and were relying on element defaults. Declaring them
+   makes the intent legible and stops a later markup change silently altering them. */
+.mark { display: block; flex-shrink: 0; }
+
+.footer-brand { display: flex; flex-direction: column; gap: 0.25rem; }
+
+.about-title { max-width: 18ch; }
+
+.figure-title { color: var(--white); }
+
+
+/* === Focus === */
+a:focus-visible, button:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+  border-radius: 4px;
 }
 
 /* ============================================
    RESPONSIVE
    ============================================ */
 @media (max-width: 900px) {
-  .hero-layout {
+  .hero-inner {
     grid-template-columns: 1fr;
-    gap: 2.5rem;
+    gap: 3rem;
   }
+  /* The image follows the copy on narrow screens. Ordering it first would
+     push the headline and the CTA below the fold. */
+  .hero-visual { aspect-ratio: 16 / 10; }
+  .hero-title { max-width: none; }
 
-  .product-block {
-    grid-template-columns: 1fr;
-    gap: 2rem;
-  }
+  .about-inner, .contact-inner { grid-template-columns: 1fr; }
+  /* 9:11 at full width is taller than most phone viewports. */
+  .about-visual { aspect-ratio: 4 / 3; }
 
-  .product-block--right .product-text {
-    order: 1;
-  }
-
-  .product-block--right .product-visual {
-    order: 2;
-  }
-
-  .about-layout {
-    grid-template-columns: 1fr;
-    gap: 2rem;
-  }
-
-  .contact-layout {
-    grid-template-columns: 1fr;
-    gap: 2rem;
-  }
-
-  .contact-action {
-    justify-content: flex-start;
-  }
-
-  .stats-row {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 2rem;
-  }
-
-  .footer-layout {
-    grid-template-columns: 1fr 1fr;
-    gap: 2rem;
-  }
-
-  .footer-brand {
-    grid-column: 1 / -1;
-  }
+  .plate { aspect-ratio: 3 / 2; margin-block: clamp(2.5rem, 8vw, 3.5rem); }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 760px) {
+  .nav-cta { display: none; }
+  .nav-toggle { display: flex; }
+
   .nav-menu {
     position: fixed;
-    top: 56px;
-    left: 0;
-    right: 0;
-    background: rgba(9, 11, 16, 0.96);
-    padding: 1.5rem;
-    flex-direction: column;
-    gap: 1.25rem;
-    transform: translateY(-100%);
+    inset: 68px 0 auto 0;
+    background: rgba(9, 11, 16, 0.98);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--hairline);
+    padding: 1.5rem var(--gutter) 2rem;
+    transform: translateY(-120%);
     opacity: 0;
     visibility: hidden;
-    transition: transform 250ms ease, opacity 250ms ease, visibility 250ms ease;
+    transition: transform var(--t-base), opacity var(--t-base), visibility var(--t-base);
+  }
+  .nav-menu.active { transform: translateY(0); opacity: 1; visibility: visible; }
+  .nav-links { flex-direction: column; gap: 1.25rem; }
+
+  .nav-toggle.active span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+  .nav-toggle.active span:nth-child(2) { opacity: 0; }
+  .nav-toggle.active span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+  .proof-inner { grid-template-columns: 1fr; gap: 1.5rem; }
+  .proof-item + .proof-item {
+    border-left: 0;
+    padding-left: 0;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--hairline-soft);
   }
 
-  .nav-menu.active {
-    transform: translateY(0);
-    opacity: 1;
-    visibility: visible;
-  }
+  .figure { grid-template-columns: 1fr; gap: 0.75rem; }
+  .figure-no { padding-top: 0; }
 
-  .nav-toggle {
-    display: flex;
-  }
+  .value { grid-template-columns: 1fr; gap: 0.35rem; }
 
-  .nav-toggle.active span:first-child {
-    transform: rotate(45deg) translate(3px, 3px);
-  }
-
-  .nav-toggle.active span:last-child {
-    transform: rotate(-45deg) translate(3px, -3px);
-  }
-
-  .service-row {
-    grid-template-columns: 1fr;
-    gap: 0.5rem;
-  }
-
-  .hero-stats {
-    gap: 1.5rem;
-  }
-
-  .footer-layout {
-    grid-template-columns: 1fr;
-    gap: 1.5rem;
-  }
-
-  .footer-bottom {
-    flex-direction: column;
-    gap: 1rem;
-    text-align: center;
-  }
+  .footer-inner { flex-direction: column; align-items: flex-start; }
 }
 
-@media (max-width: 480px) {
-  .hero-stats {
-    flex-direction: column;
-    gap: 1rem;
-  }
-
-  .about-values {
-    flex-direction: column;
-    gap: 0.75rem;
-  }
-
-  .stats-row {
-    grid-template-columns: 1fr 1fr;
-    gap: 1.5rem;
-  }
+@media (max-width: 460px) {
+  .hero-actions { flex-direction: column; align-items: stretch; gap: 1rem; }
+  .hero-actions .btn { width: 100%; }
+  .link-arrow { justify-content: center; }
 }
 
 /* ============================================
    REDUCED MOTION
+   There is very little motion left to suppress. Scroll-reveal and the pointer
+   parallax were removed outright rather than conditioned, so this block only
+   has to catch transitions and smooth scrolling.
    ============================================ */
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
   }
 
-  .fade-in {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-}
+  html { scroll-behavior: auto; }
 
-/* ============================================
-   FOCUS
-   ============================================ */
-a:focus-visible,
-button:focus-visible {
-  outline: 2px solid var(--cyan);
-  outline-offset: 2px;
-}
-
-/* ============================================
-   PRINT
-   ============================================ */
+  /* === Print ===
+   Paper is white and ink is black. The near-black / near-white rule governs
+   the screen design; forcing a dark page onto paper would waste ink and read
+   worse, so the print sheet inverts deliberately. */
 @media print {
-  .nav, .footer {
-    display: none;
-  }
-  body {
-    background: #F7F9FC;
-    color: #111;
-  }
+  .nav, .hero-visual, .about-visual, .plate, .footer { display: none; }
+  body { background: #FFFFFF; color: #101418; }
+  p, .figure-text, .value dd { color: #333A44; }
+  .figure { break-inside: avoid; }
+  a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.85em; color: #555; }
 }
