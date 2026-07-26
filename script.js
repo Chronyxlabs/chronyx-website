@@ -1,56 +1,57 @@
 /* ============================================
    CHRONYX LANDING PAGE
-   Brand Guidelines v1.0 §23 — Trust by Design, motion that is calm and deliberate
+
+   Motion is deliberately minimal. Scroll-reveal on every block and a pointer
+   parallax on the hero were both removed: design-patterns.md lists them as
+   animation slop, and neither was doing work. What remains is the nav
+   condensing and the active link, both IntersectionObserver.
+
+   No scroll listeners anywhere. taste-skill 563 makes that a hard ban.
    ============================================ */
 
-const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 document.addEventListener('DOMContentLoaded', () => {
-  initNavigation();
+  initNav();
   initActiveSection();
-  initScrollAnimations();
-  initHeroParallax();
 });
 
-/* === Navigation ===
-   The nav background and the active link were previously driven by two
-   unthrottled scroll listeners, one of which read offsetTop/offsetHeight for
-   every section on every scroll event. Both are now IntersectionObserver. */
-function initNavigation() {
+/* === Navigation === */
+function initNav() {
   const nav = document.getElementById('nav');
-  const navToggle = document.getElementById('navToggle');
-  const navMenu = document.getElementById('navMenu');
-  const navLinks = document.querySelectorAll('.nav-link');
-  if (!nav || !navToggle || !navMenu) return;
+  const toggle = document.getElementById('navToggle');
+  const menu = document.getElementById('navMenu');
+  if (!nav || !toggle || !menu) return;
 
   const setOpen = (open) => {
-    navToggle.classList.toggle('active', open);
-    navMenu.classList.toggle('active', open);
-    navToggle.setAttribute('aria-expanded', String(open));
+    toggle.classList.toggle('active', open);
+    menu.classList.toggle('active', open);
+    toggle.setAttribute('aria-expanded', String(open));
   };
 
-  navToggle.addEventListener('click', () => {
-    setOpen(navToggle.getAttribute('aria-expanded') !== 'true');
+  toggle.addEventListener('click', () => {
+    setOpen(toggle.getAttribute('aria-expanded') !== 'true');
   });
 
-  navLinks.forEach(link => link.addEventListener('click', () => setOpen(false)));
+  menu.querySelectorAll('a').forEach(a =>
+    a.addEventListener('click', () => setOpen(false))
+  );
 
   document.addEventListener('click', (e) => {
     if (!nav.contains(e.target)) setOpen(false);
   });
 
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && navToggle.getAttribute('aria-expanded') === 'true') {
+    if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
       setOpen(false);
-      navToggle.focus();
+      toggle.focus();
     }
   });
 
-  // Condensed nav once the page has scrolled past the top. A zero-height
-  // sentinel avoids a scroll handler entirely.
+  // Condense the nav past the top. A zero-height sentinel avoids a scroll handler.
   const sentinel = document.createElement('div');
   sentinel.setAttribute('aria-hidden', 'true');
-  sentinel.style.cssText = 'position:absolute;top:0;left:0;width:1px;height:50px;pointer-events:none';
+  sentinel.style.cssText = 'position:absolute;top:0;left:0;width:1px;height:40px;pointer-events:none';
   document.body.prepend(sentinel);
 
   new IntersectionObserver(
@@ -59,87 +60,19 @@ function initNavigation() {
   ).observe(sentinel);
 }
 
-/* === Active section highlighting === */
+/* === Active nav link === */
 function initActiveSection() {
   const sections = document.querySelectorAll('main section[id]');
-  const navLinks = document.querySelectorAll('.nav-link');
-  if (!sections.length || !navLinks.length) return;
+  const links = document.querySelectorAll('.nav-link');
+  if (!sections.length || !links.length) return;
 
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (!entry.isIntersecting) return;
-      const id = entry.target.getAttribute('id');
-      navLinks.forEach(link => {
-        link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
-      });
+      const id = entry.target.id;
+      links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === `#${id}`));
     });
-  }, { rootMargin: '-40% 0px -55% 0px', threshold: 0 });
+  }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
 
-  sections.forEach(section => observer.observe(section));
-}
-
-/* === Scroll animations ===
-   Cards fade in once as they enter view. Skipped entirely under reduced motion,
-   so the content is simply present rather than animated into place. */
-function initScrollAnimations() {
-  const targets = document.querySelectorAll('.feature-card, .solution-card, .contact-card, .value-item');
-  if (!targets.length) return;
-
-  if (prefersReducedMotion.matches) {
-    targets.forEach(el => el.classList.add('visible'));
-    return;
-  }
-
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
-      const siblings = Array.from(entry.target.parentElement.children);
-      const index = siblings.indexOf(entry.target);
-      entry.target.style.animationDelay = `${Math.min(index, 5) * 0.08}s`;
-      entry.target.classList.add('visible');
-      observer.unobserve(entry.target);
-    });
-  }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
-
-  targets.forEach(el => {
-    el.classList.add('animate-fade-in');
-    observer.observe(el);
-  });
-}
-
-/* === Hero parallax ===
-   The glow follows the pointer slightly. Motivated: it makes the hero feel
-   responsive without moving any content. Disabled under reduced motion, and
-   coalesced into one write per animation frame. */
-function initHeroParallax() {
-  const glow = document.querySelector('.hero-glow');
-  if (!glow) return;
-
-  let frame = null;
-  let target = { x: 0, y: 0 };
-
-  const onMove = (e) => {
-    target = {
-      x: (e.clientX / window.innerWidth - 0.5) * 20,
-      y: (e.clientY / window.innerHeight - 0.5) * 20
-    };
-    if (frame !== null) return;
-    frame = requestAnimationFrame(() => {
-      glow.style.transform = `translate(${target.x}px, ${target.y}px)`;
-      frame = null;
-    });
-  };
-
-  const apply = () => {
-    if (prefersReducedMotion.matches) {
-      window.removeEventListener('mousemove', onMove);
-      if (frame !== null) { cancelAnimationFrame(frame); frame = null; }
-      glow.style.transform = '';
-    } else {
-      window.addEventListener('mousemove', onMove, { passive: true });
-    }
-  };
-
-  apply();
-  prefersReducedMotion.addEventListener('change', apply);
+  sections.forEach(s => observer.observe(s));
 }
