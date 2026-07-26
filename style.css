@@ -1102,3 +1102,135 @@ button:focus-visible {
     padding: 2rem 0;
   }
 }
+
+/* ============================================
+   APPEND THIS BLOCK TO THE END OF style.css
+   Nothing above it needs editing. Later rules of equal specificity win,
+   so the two overrides below take effect without touching the original.
+
+   Chronyx — Brand Guidelines v1.0
+   2026-07-26
+   ============================================ */
+
+/* === Skip link — keyboard users reach content without tabbing the nav === */
+.skip-link {
+  position: absolute;
+  left: var(--space-4);
+  top: var(--space-4);
+  z-index: 2000;
+  padding: var(--space-3) var(--space-5);
+  background: var(--deep-space-navy);
+  color: var(--chronyx-white);
+  border: 1px solid var(--temporal-cyan);
+  border-radius: var(--radius-md);
+  font-size: 0.875rem;
+  font-weight: 500;
+  transform: translateY(-200%);
+  transition: transform var(--transition-fast);
+}
+
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+/* === Anchor offset ===
+   The nav is fixed, so anchored sections need headroom. This replaces the
+   JS smooth-scroll that previously computed the offset by hand — and which
+   also swallowed clicks on placeholder links. */
+html {
+  scroll-padding-top: 96px;
+}
+
+/* === The mark ===
+   One <symbol> defined once in the document, referenced with <use>.
+   Gradients live on the symbol, so no per-instance defs are needed. */
+.mark {
+  display: block;
+}
+
+.logo-icon {
+  flex-shrink: 0;
+}
+
+/* === Scrolled nav ===
+   Was set from JS as inline styles on every scroll event. Now a class,
+   toggled by an IntersectionObserver sentinel. */
+.nav.is-scrolled {
+  background: rgba(9, 11, 16, 0.95);
+  box-shadow: 0 1px 0 rgba(184, 194, 209, 0.08);
+}
+
+/* === Reveal on scroll ===
+   Override: .animate-fade-in previously ran its animation the moment the
+   class was applied, so cards animated before they were in view. The
+   animation now waits for .visible, which the observer adds on entry. */
+.animate-fade-in {
+  opacity: 0;
+  animation: none;
+}
+
+.animate-fade-in.visible {
+  animation: fadeInUp 0.6s ease forwards;
+}
+
+/* === Active nav link === */
+.nav-link.active {
+  color: var(--chronyx-white);
+}
+
+.nav-link.active::after {
+  width: 100%;
+}
+
+/* === Contact email is now a link === */
+.contact-value a {
+  color: inherit;
+}
+
+.contact-value a:hover {
+  color: var(--temporal-cyan);
+}
+
+/* === Footer headings are <h2> for document outline; keep the visual size === */
+.footer-heading {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  line-height: 1.2;
+}
+
+/* === Value headings are <h3> for outline; keep the visual size === */
+.value-content h3 {
+  font-size: 1rem;
+  font-weight: 500;
+  margin-bottom: var(--space-1);
+}
+
+.contact-label {
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--orbital-silver);
+  margin-bottom: var(--space-2);
+}
+
+/* === Reduced motion ===
+   The existing block neutralises CSS animation and transition. These two
+   additions cover what it could not reach: the reveal animation's starting
+   opacity, and the hero glow. The pointer parallax is removed in JS, since
+   it writes transform directly and no transition is involved. */
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-in,
+  .animate-fade-in.visible {
+    opacity: 1;
+    animation: none;
+  }
+
+  .hero-glow {
+    animation: none;
+    transform: none !important;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
