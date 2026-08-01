@@ -96,78 +96,44 @@
   <section class="section" id="services">
     <div class="wrap">
       <h2 class="h2">What we do</h2>
-      <p class="section__lede">Five practices. Open any one to see what it involves.</p>
+      <p class="section__lede">Five practices. Most projects start with one and grow into a second.</p>
 
-      <div class="accordion" data-accordion>
-        <div class="accordion__item">
-          <button class="accordion__head" type="button" aria-expanded="true" aria-controls="svc-1">
-            <span class="accordion__text">
-              <span class="accordion__title">AI agentic workflows</span>
-              <span class="accordion__sub">Work carried from intake to resolution, with people at the decisions that matter.</span>
-            </span>
-            <span class="accordion__sign" aria-hidden="true">&minus;</span>
-          </button>
-          <div class="accordion__body" id="svc-1">
-            <p>You get agent design and guardrails, connections to your existing tools, an approval trail, and a way to test that it still behaves.</p>
-            <p class="accordion__result">Cases close faster, nobody chases status, and every decision can be traced afterwards.</p>
-          </div>
-        </div>
+      <div class="practices">
+        <article class="practice">
+          <h3 class="practice__title">AI agentic workflows</h3>
+          <p class="practice__desc">Agents that carry work from intake to resolution, with guardrails, an approval trail and people at the decisions that matter.</p>
+          <p class="practice__result">Cases close faster and every decision stays traceable.</p>
+        </article>
 
-        <div class="accordion__item">
-          <button class="accordion__head" type="button" aria-expanded="false" aria-controls="svc-2">
-            <span class="accordion__text">
-              <span class="accordion__title">ERP and healthcare systems</span>
-              <span class="accordion__sub">One operational spine your organisation can actually run on.</span>
-            </span>
-            <span class="accordion__sign" aria-hidden="true">+</span>
-          </button>
-          <div class="accordion__body" id="svc-2" hidden>
-            <p>Hospital and laboratory systems, procurement and supplier workflows, and the integrations between them, built on ERPNext and Frappe.</p>
-            <p class="accordion__result">One record of the truth, instead of four partial ones held in different places.</p>
-          </div>
-        </div>
+        <article class="practice">
+          <h3 class="practice__title">ERP and healthcare systems</h3>
+          <p class="practice__desc">Hospital, laboratory and procurement systems built on ERPNext and Frappe, including the integrations between them.</p>
+          <p class="practice__result">One record of the truth instead of four partial ones.</p>
+        </article>
 
-        <div class="accordion__item">
-          <button class="accordion__head" type="button" aria-expanded="false" aria-controls="svc-3">
-            <span class="accordion__text">
-              <span class="accordion__title">BI and data products</span>
-              <span class="accordion__sub">One trusted view of performance, built around the decisions you meet to make.</span>
-            </span>
-            <span class="accordion__sign" aria-hidden="true">+</span>
-          </button>
-          <div class="accordion__body" id="svc-3" hidden>
-            <p>Shared metric definitions first, then the pipelines and dashboards, then the reporting that used to be assembled by hand.</p>
-            <p class="accordion__result">Reporting becomes something you read, not something you rebuild every month.</p>
-          </div>
-        </div>
+        <article class="practice">
+          <h3 class="practice__title">BI and data products</h3>
+          <p class="practice__desc">Shared metric definitions first, then the pipelines and the dashboards built around the decisions you meet to make.</p>
+          <p class="practice__result">Reporting becomes something you read, not rebuild.</p>
+        </article>
 
-        <div class="accordion__item">
-          <button class="accordion__head" type="button" aria-expanded="false" aria-controls="svc-4">
-            <span class="accordion__text">
-              <span class="accordion__title">Microsoft platform solutions</span>
-              <span class="accordion__sub">Power Platform, SharePoint and Azure that still make sense to whoever inherits them.</span>
-            </span>
-            <span class="accordion__sign" aria-hidden="true">+</span>
-          </button>
-          <div class="accordion__body" id="svc-4" hidden>
-            <p>Solution architecture, environment and permission governance, apps and flows designed to be maintained, and documentation at handover.</p>
-            <p class="accordion__result">Your own team can keep it running after we leave.</p>
-          </div>
-        </div>
+        <article class="practice">
+          <h3 class="practice__title">Microsoft platform solutions</h3>
+          <p class="practice__desc">Power Platform, SharePoint and Azure with real governance over environments and permissions, documented at handover.</p>
+          <p class="practice__result">Your own team can keep it running after we leave.</p>
+        </article>
 
-        <div class="accordion__item">
-          <button class="accordion__head" type="button" aria-expanded="false" aria-controls="svc-5">
-            <span class="accordion__text">
-              <span class="accordion__title">Intelligent automation</span>
-              <span class="accordion__sub">The manual steps between your tools, removed.</span>
-            </span>
-            <span class="accordion__sign" aria-hidden="true">+</span>
-          </button>
-          <div class="accordion__body" id="svc-5" hidden>
-            <p>Process mapping, then integrations with n8n, Power Automate and APIs, with monitoring so a failure is visible before a user reports it.</p>
-            <p class="accordion__result">Work stops waiting for someone to copy it from one system into another.</p>
-          </div>
-        </div>
+        <article class="practice">
+          <h3 class="practice__title">Intelligent automation</h3>
+          <p class="practice__desc">The manual steps between your tools removed with n8n, Power Automate and APIs, monitored so failures surface first.</p>
+          <p class="practice__result">Work stops waiting for someone to copy it across.</p>
+        </article>
+
+        <a class="practice practice--cta" href="#contact">
+          <h3 class="practice__title">Not sure which one you need?</h3>
+          <p class="practice__desc">Describe the process. We will tell you which of these applies, or that none of them does.</p>
+          <span class="practice__link">Start a conversation &rarr;</span>
+        </a>
       </div>
 
       <p class="note">We work in Python, ERPNext and Frappe, PostgreSQL, Docker, the Microsoft platform and n8n, and choose between them per project rather than by habit.</p>

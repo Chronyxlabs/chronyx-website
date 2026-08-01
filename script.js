@@ -27,29 +27,6 @@
     });
   }
 
-  /* ---------- Capability accordion (one open at a time) ---------- */
-
-  var accordion = document.querySelector('[data-accordion]');
-
-  if (accordion) {
-    var heads = Array.prototype.slice.call(accordion.querySelectorAll('.accordion__head'));
-
-    heads.forEach(function (head) {
-      head.addEventListener('click', function () {
-        var isOpen = head.getAttribute('aria-expanded') === 'true';
-
-        heads.forEach(function (other) {
-          var body = document.getElementById(other.getAttribute('aria-controls'));
-          var sign = other.querySelector('.accordion__sign');
-          var open = other === head && !isOpen;
-          other.setAttribute('aria-expanded', String(open));
-          if (body) body.hidden = !open;
-          if (sign) sign.textContent = open ? '\u2212' : '+';
-        });
-      });
-    });
-  }
-
   /* ---------- Scroll spy on the desktop nav ---------- */
 
   var navLinks = Array.prototype.slice.call(document.querySelectorAll('[data-nav]'));
@@ -180,13 +157,22 @@
     }
 
     fit();
-    window.addEventListener('resize', fit);
-    render(0.6); // paint once, so a background tab is never an empty box
+    var t0 = 0;
+    var base = 0.6;
+    var angle = 0.6;
+
+    function draw() { render(angle); }
+
+    // Repaint on resize, including when motion is reduced and the loop is off.
+    window.addEventListener('resize', function () { fit(); draw(); });
+    draw();
 
     if (!reduced) {
       // Pause the loop when the hero scrolls out of view.
       var loop = function (t) {
-        render(t * 0.00013);
+        if (!t0) t0 = t;
+        angle = base + (t - t0) * 0.00028;
+        render(angle);
         raf = requestAnimationFrame(loop);
       };
       raf = requestAnimationFrame(loop);
@@ -195,6 +181,8 @@
         new IntersectionObserver(function (entries) {
           entries.forEach(function (entry) {
             if (entry.isIntersecting && raf === null) {
+              t0 = 0; // resume from the current angle rather than jumping
+              base = angle;
               raf = requestAnimationFrame(loop);
             } else if (!entry.isIntersecting && raf !== null) {
               cancelAnimationFrame(raf);

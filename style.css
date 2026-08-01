@@ -238,7 +238,7 @@ a, button, input, textarea {
 .hero { padding-block: var(--section-y); }
 .hero__grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 520px), 1fr));
+  grid-template-columns: 1.1fr .9fr;
   gap: clamp(2rem, 5vw, 4rem);
   align-items: center;
 }
@@ -267,57 +267,45 @@ a, button, input, textarea {
 .strip__grid p { font-size: .9rem; color: var(--ink-muted); }
 .strip__grid strong { color: var(--ink); font-weight: 500; }
 
-/* ---------- Accordion ---------- */
+/* ---------- Practices (What we do) ---------- */
 
-.accordion { border-top: 1px solid rgba(184, 194, 209, .14); }
-.accordion__item { border-bottom: 1px solid rgba(184, 194, 209, .14); }
-
-.accordion__head {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.5rem;
-  padding: 1.5rem .5rem;
-  min-height: 56px;
-  background: none;
-  border: 0;
-  text-align: left;
-  color: inherit;
-  cursor: pointer;
+.practices {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.75rem, 3vw, 2.5rem) clamp(1.75rem, 3vw, 3rem);
 }
-.accordion__head:hover { background: rgba(184, 194, 209, .03); }
 
-.accordion__text { display: grid; gap: .35rem; }
-.accordion__title {
+.practice {
+  display: flex;
+  flex-direction: column;
+  gap: .6rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--line-strong);
+}
+
+.practice__title {
+  margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(1.15rem, 1.8vw, 1.4rem);
+  font-size: 1.15rem;
   font-weight: 500;
   letter-spacing: -.022em;
+  line-height: 1.3;
   color: var(--ink);
 }
-.accordion__sub { font-size: .95rem; color: var(--ink-muted); }
 
-.accordion__sign {
-  flex-shrink: 0;
-  width: 32px;
-  height: 32px;
-  display: grid;
-  place-items: center;
-  border: 1px solid var(--line-strong);
-  border-radius: 50%;
+.practice__desc { font-size: .92rem; color: var(--ink-muted); }
+.practice__result { margin-top: auto; padding-top: .3rem; font-size: .92rem; color: var(--accent); }
+
+.practice--cta { border-top-color: var(--violet); }
+.practice--cta:hover { color: inherit; }
+.practice--cta:hover .practice__link { color: var(--accent-hover); }
+.practice__link {
+  margin-top: auto;
+  padding-top: .3rem;
+  font-size: .92rem;
+  font-weight: 500;
   color: var(--accent);
-  font-size: 1rem;
 }
-
-.accordion__body {
-  padding: 0 .5rem 1.75rem;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
-  gap: 1.25rem 2.5rem;
-}
-.accordion__body p { font-size: .92rem; color: var(--ink-muted); }
-.accordion__result { color: var(--ink) !important; }
 
 /* ---------- Work cards ---------- */
 
@@ -439,10 +427,17 @@ a, button, input, textarea {
 
 @media (max-width: 940px) {
   .cards { grid-template-columns: minmax(0, 1fr); }
+  .practices { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .strip__grid, .stages { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
+@media (max-width: 760px) {
+  .hero__grid { grid-template-columns: minmax(0, 1fr); }
+  .hero__figure { order: -1; max-height: 300px; }
+}
+
 @media (max-width: 560px) {
+  .practices { grid-template-columns: minmax(0, 1fr); }
   .strip__grid, .stages { grid-template-columns: minmax(0, 1fr); }
   .btn-row .btn { flex: 1 1 100%; }
 }
