@@ -1,4 +1,4 @@
-/* Chronyx Labs — chronyxlabs.com
+/* Chronyx Labs - chronyxlabs.com
    Mobile nav, capability accordion, scroll spy, reveal-on-scroll,
    Mobius hero canvas, and contact form validation. */
 
