@@ -1,7 +1,8 @@
 /* Chronyx logo in motion (CHR-8 mockup).
-   The symbol is built as a smooth Möbius ribbon (one half twist, at the lower right where the logo folds),
-   drawn in raw WebGL with a satin finish in the brand gradient.
-   Scrolling moves the camera from the whole logo to three thin lit seams on the ribbon, one per step of an
+   The symbol is built as a solid Möbius band (a thick, round-edged cross-section with one half twist at the
+   lower right where the logo folds), drawn in raw WebGL as anodised metal in the brand gradient, lit like a
+   studio product shot and reflected on a dark floor.
+   Scrolling moves the camera from the whole logo to three thin lit seams on the band, one per step of an
    investigation: violet seams = records, amber = the variance, cyan = analyst review.
    No libraries. No scroll listener: one rAF loop reads the section position while the scene is on screen. */
 (function () {
@@ -32,112 +33,131 @@
   function rotX(a) { var c = Math.cos(a), s = Math.sin(a); return new Float32Array([1, 0, 0, 0, 0, c, s, 0, 0, -s, c, 0, 0, 0, 0, 1]); }
   function xf(m, p) { return [m[0] * p[0] + m[4] * p[1] + m[8] * p[2] + m[12], m[1] * p[0] + m[5] * p[1] + m[9] * p[2] + m[13], m[2] * p[0] + m[6] * p[1] + m[10] * p[2] + m[14]]; }
 
-  /* ---------- the symbol's path: a rounded triangle, narrow top, full bottom, slight lean ---------- */
+  /* ---------- the symbol's path: a rounded triangle, narrow top, full bottom, slight lean, real depth ---------- */
   var LEAN = -0.16;
   function curve(t) {
     var s = Math.sin(t), c = Math.cos(t);
     var r = 1 + 0.035 * Math.cos(3 * t + Math.PI / 2);          // soft triangular silhouette
-    var x = c * (1 - 0.24 * s) * r, y = (s * 1.08 - 0.05) * r, z = 0.1 * Math.sin(2 * t + 0.6);
+    var x = c * (1 - 0.24 * s) * r, y = (s * 1.08 - 0.05) * r;
+    var z = 0.24 * Math.sin(2 * t + 0.6) + 0.06 * Math.cos(t); // the loop is not planar: it bows toward and away from you
     var cl = Math.cos(LEAN), sl = Math.sin(LEAN);
     return [x * cl - y * sl, x * sl + y * cl, z];
   }
-  /* Möbius band drawn like the logo: a flat ribbon lying in the plane of the loop (seen from the front it
-     reads as the symbol), wider at the bottom, with its one half twist gathered at the lower right where
-     the logo folds. After one lap the cross-section has turned 180 degrees: one face, one edge. */
-  var R = 1, NU = 720, NV = 40, HW = 0.165, HT = 0.016;
-  var TW0 = 0.80, TW1 = 0.97;                                   // twist window (fraction of the lap)
-  function twist(u) { var k = clamp((u - TW0) / (TW1 - TW0), 0, 1); return Math.PI * k * k * (3 - 2 * k); }
-  function widthAt(t) { return 1 + 0.28 * Math.max(0, -Math.sin(t)); } // the ribbon fills out along the bottom
+  /* Möbius band as a solid object: a thick band with softly rounded edges (a real cross-section, not a sheet),
+     set at an angle like a ring so its depth shows, wider at the bottom, with its one half twist gathered at the
+     lower right where the logo folds. After one lap the cross-section has turned 180 degrees: one face, one edge. */
+  var NU = 900, NV = 56, HW = 0.17, HT = 0.072, CONE = 0.5;
+  var TW0 = 0.72, TW1 = 0.995;                                   // twist window (fraction of the lap)
+  function twist(u) { var k = clamp((u - TW0) / (TW1 - TW0), 0, 1); return CONE + Math.PI * k * k * (3 - 2 * k); }
+  function widthAt(t) { return 1 + 0.26 * Math.max(0, -Math.sin(t)); } // the band fills out along the bottom
   function frame(t) {
     var p = curve(t), T = norm(sub(curve(t + 1e-3), curve(t - 1e-3)));
     var Z = [0, 0, 1], B = norm(sub(Z, mul(T, dot(T, Z)))), N = cross(B, T);
     return { p: p, T: T, N: N, B: B };
   }
-  // rounded-rectangle profile (superellipse) with outward 2D normals; very thin, so the band reads as a sheet
+  // rounded-rectangle cross-section (superellipse): flat faces, generously rounded edges
   function prof(a, hw) {
-    var c = Math.cos(a), s = Math.sin(a), e = .18;
-    var x = Math.sign(c) * Math.pow(Math.abs(c), e) * hw, y = Math.sign(s) * Math.pow(Math.abs(s), e) * HT;
-    var nx = Math.sign(c) * Math.pow(Math.abs(c), 2 - e) / hw, ny = Math.sign(s) * Math.pow(Math.abs(s), 2 - e) / HT, l = Math.hypot(nx, ny) || 1;
-    return [x, y, nx / l, ny / l];
+    var c = Math.cos(a), s = Math.sin(a), e = .42;
+    return [Math.sign(c) * Math.pow(Math.abs(c), e) * hw, Math.sign(s) * Math.pow(Math.abs(s), e) * HT];
   }
-
-  var pos = [], ow = [], oh = [], nrm = [], uv = [], idx = [];
-  for (var i = 0; i <= NU; i++) {
+  function P(i, j) {
     var u = i / NU, t = u * Math.PI * 2, f = frame(t), ph = twist(u), hw = HW * widthAt(t);
     var e1 = add(mul(f.N, Math.cos(ph)), mul(f.B, Math.sin(ph))), e2 = add(mul(f.N, -Math.sin(ph)), mul(f.B, Math.cos(ph)));
-    for (var j = 0; j <= NV; j++) {
-      var q = prof(j / NV * Math.PI * 2, hw), w = mul(e1, q[0]), h = mul(e2, q[1]), n = norm(add(mul(e1, q[2]), mul(e2, q[3])));
-      pos.push(f.p[0], f.p[1], f.p[2]); ow.push(w[0], w[1], w[2]); oh.push(h[0], h[1], h[2]); nrm.push(n[0], n[1], n[2]);
-      uv.push(u, j / NV);
-    }
+    var q = prof(j / NV * Math.PI * 2, hw);
+    return { p: add(f.p, add(mul(e1, q[0]), mul(e2, q[1]))), out: norm(add(mul(e1, q[0] / hw), mul(e2, q[1] / HT))), c: f.p };
+  }
+  var pos = [], nrm = [], tan = [], ctr = [], uv = [], idx = [];
+  for (var i = 0; i <= NU; i++) for (var j = 0; j <= NV; j++) {
+    var a = P(i, j), du = sub(P(i + .25, j).p, P(i - .25, j).p), dv = sub(P(i, j + .25).p, P(i, j - .25).p);
+    var n = norm(cross(du, dv)); if (dot(n, a.out) < 0) n = mul(n, -1);
+    var tg = norm(du);
+    pos.push(a.p[0], a.p[1], a.p[2]); nrm.push(n[0], n[1], n[2]); tan.push(tg[0], tg[1], tg[2]); ctr.push(a.c[0], a.c[1], a.c[2]);
+    uv.push(i / NU, j / NV);
   }
   for (i = 0; i < NU; i++) for (j = 0; j < NV; j++) {
     var A = i * (NV + 1) + j, Bq = A + NV + 1;
     idx.push(A, Bq, A + 1, Bq, Bq + 1, A + 1);
   }
 
-  /* Story seams: fine lit lines across the band, one per record (violet), one for the variance (amber),
+  /* Story seams: fine lit lines engraved around the band, one per record (violet), one for the variance (amber),
      one for the analyst (cyan). Positions are fractions of the lap; the camera visits each in turn. */
   var SEAM = { r: [0.30, 0.335, 0.37, 0.405], v: 0.56, a: 0.70 };
   var FOCUS = { records: 0.3525, variance: SEAM.v, analyst: SEAM.a };
 
   /* ---------- shaders ---------- */
   var VS = [
-    'attribute vec3 aP; attribute vec3 aW; attribute vec3 aH; attribute vec3 aD; attribute vec2 aUV;',
-    'uniform mat4 uM, uV, uP; uniform float uR;',
-    'varying vec3 vN, vW; varying vec2 vUV;',
+    'attribute vec3 aP; attribute vec3 aD; attribute vec3 aT; attribute vec3 aC; attribute vec2 aUV;',
+    'uniform mat4 uM, uV, uP;',
+    'varying vec3 vN, vW, vT, vO, vC; varying vec2 vUV;',
     'void main(){',
-    '  vec3 w = (uM * vec4(aP + (aW + aH) * uR, 1.0)).xyz;',
-    '  vN = mat3(uM) * aD; vW = w; vUV = aUV;',
+    '  vec3 w = (uM * vec4(aP, 1.0)).xyz;',
+    '  vN = mat3(uM) * aD; vT = mat3(uM) * aT; vW = w; vO = aP; vC = aC; vUV = aUV;',
     '  gl_Position = uP * uV * vec4(w, 1.0);',
     '}'].join('\n');
   var FS = [
     'precision highp float;',
-    'varying vec3 vN, vW; varying vec2 vUV;',
-    'uniform vec3 uEye; uniform float uTime; uniform vec4 uHi; /* x records, y variance, z analyst */',
-    'uniform vec4 uSeamR; uniform vec2 uSeamVA;',
-    'const vec3 VIOLET = vec3(.478,.361,1.), CYAN = vec3(.333,.875,1.), AMBER = vec3(.957,.722,.376);',
-    '/* soft studio: a wide overhead softbox, a cool rim from behind, a faint violet bounce from below */',
+    'varying vec3 vN, vW, vT, vO, vC; varying vec2 vUV;',
+    'uniform vec3 uEye; uniform vec4 uHi; /* x records, y variance, z analyst */',
+    'uniform vec4 uSeamR; uniform vec2 uSeamVA; uniform float uRefl, uFloor;',
+    'vec3 lin(vec3 c){ return c*c*(c*.31+.69); }   /* cheap sRGB to linear */',
+    'vec3 VIOLET, CYAN, AMBER;',
+    '/* photo studio: big overhead softbox, key softbox front left, cool strip light right, dark floor with a violet bounce */',
+    'float box(vec3 r, vec3 d, float a, float b){ float k = dot(r, normalize(d)); return smoothstep(a, b, k); }',
     'vec3 env(vec3 r){',
-    '  float top = smoothstep(.25,.95, r.y) * smoothstep(-.9,.2, -abs(r.x+.25));',
-    '  float rim = pow(max(dot(r, normalize(vec3(.85,.15,-.5))),0.), 6.);',
-    '  float low = smoothstep(.1,-.8, r.y);',
-    '  float key = pow(max(dot(r, normalize(vec3(-.35,.45,1.))),0.), 4.);   /* large front softbox, upper left */',
-  '  return vec3(.92,.95,1.)*top*1.1 + vec3(1.)*key*.9 + CYAN*rim*.7 + VIOLET*low*.18 + vec3(.05,.055,.08);',
+    '  vec3 e = vec3(.010,.012,.020) + vec3(.03,.035,.05) * smoothstep(-.2,.6,r.y);',
+    '  e += vec3(2.4,2.45,2.6) * box(r, vec3(-.1,1.,.15), .80, .93);',
+    '  e += vec3(2.0) * box(r, vec3(-.55,.35,.75), .86, .95);',
+    '  e += vec3(1.1,1.35,1.6) * box(r, vec3(1.,.05,-.25), .90, .97) * smoothstep(.55,.2,abs(r.y));',
+    '  e += VIOLET * .25 * smoothstep(-.1,-.7,r.y);',
+    '  return e;',
     '}',
+    'float D_ggx(float nh, float a){ float a2 = a*a; float d = nh*nh*(a2-1.)+1.; return a2/(3.14159*d*d); }',
     'float seam(float u, float at, float w){ float d = abs(u - at); d = min(d, 1. - d); return 1. - smoothstep(w*.35, w, d); }',
     'float halo(float u, float at, float w){ float d = abs(u - at); d = min(d, 1. - d); return exp(-d*d/(w*w)); }',
+    'vec3 light(vec3 n, vec3 v, vec3 t, vec3 L, vec3 col, vec3 F0, float rough){',
+    '  vec3 h = normalize(L + v); float nl = max(dot(n, L), 0.), nh = max(dot(n, h), 0.), vh = max(dot(v, h), 0.);',
+    '  vec3 F = F0 + (1. - F0) * pow(1. - vh, 5.);',
+    '  float spec = D_ggx(nh, rough*rough) * .25;',
+    '  float th = dot(t, h); float brushed = pow(max(1. - th*th, 0.), 60.) * .5;   /* fine brushing along the band */',
+    '  return col * nl * F * (spec + brushed);',
+    '}',
     'void main(){',
-    '  vec3 n = normalize(vN), v = normalize(uEye - vW);',
+    '  VIOLET = lin(vec3(.53,.38,1.));   /* Quantum Violet, nudged so it stays violet in shadow */ CYAN = lin(vec3(.333,.875,1.)); AMBER = lin(vec3(.957,.722,.376));',
+    '  vec3 n = normalize(vN), v = normalize(uEye - vW), t = normalize(vT);',
     '  if (dot(n, v) < 0.) n = -n;',
-    '  float u = vUV.x;',
-    '  /* brand gradient along the ribbon: violet through cyan and back, so the loop has no seam */',
+    '  float u = vUV.x, ndv = max(dot(n, v), 1e-3);',
+    '  /* anodised metal in the brand gradient: violet through cyan and back, so the loop has no seam */',
     '  float g = .5 - .5*cos(u*6.2831853 + .9);',
-    '  vec3 alb = mix(VIOLET*.85, CYAN, g);',
-    '  float ndv = max(dot(n, v), 0.);',
-    '  float fres = .05 + .95*pow(1. - ndv, 5.);',
-    '  vec3 L = normalize(vec3(-.45,.75,.6));',
-    '  float wrap = max((dot(n, L) + .35) / 1.35, 0.);',
-    '  vec3 c = alb * (.18 + .7*wrap);',
+    '  vec3 F0 = mix(VIOLET, CYAN*.85, g);',
+    '  float rough = .34;',
+    '  /* occlusion: faces turned into the loop and the narrow gaps by the twist sit in shadow */',
+    '  vec3 inward = normalize(vec3(-vC.xy, 0.) + 1e-4);',
+    '  vec3 no = normalize(vO - vC);',
+    '  float ao = 1. - .55*smoothstep(-.2, .9, dot(no, inward));',
     '  vec3 r = reflect(-v, n);',
-    '  c += env(r) * mix(alb*1.15, vec3(1.), fres) * .75;            /* coloured-metal reflection, white only at grazing angles */',
-    '  c += vec3(1.) * pow(max(dot(n, normalize(L + v)), 0.), 220.) * .55;   /* one crisp clearcoat highlight */',
-    '  /* the single edge: a hairline that catches light; one slow pulse travels it, both rims in one cycle */',
-    '  float rim = min(min(vUV.y, 1. - vUV.y), abs(vUV.y - .5));',
-    '  float edge = 1. - smoothstep(.006, .02, rim);',
-    '  float lap = abs(vUV.y - .5) < .25 ? 1. : 0.;',
-    '  float sEdge = (u + lap) * .5;',
-    '  float pulse = pow(1. - fract(sEdge - uTime*.035), 24.);',
-    '  c += mix(CYAN, vec3(1.), .35) * edge * (.10 + .9*pulse);',
-    '  /* story seams: faintly etched at rest, lit while their step is on screen */',
-    '  float sr = seam(u,uSeamR.x,.0028)+seam(u,uSeamR.y,.0028)+seam(u,uSeamR.z,.0028)+seam(u,uSeamR.w,.0028);',
-    '  float hr = halo(u,uSeamR.x,.012)+halo(u,uSeamR.y,.012)+halo(u,uSeamR.z,.012)+halo(u,uSeamR.w,.012);',
-    '  c += mix(VIOLET, vec3(1.), .25) * (sr*1.4*uHi.x + hr*.22*uHi.x);',
-    '  c = mix(c, AMBER*(.5+.5*wrap) + AMBER*fres*.4, halo(u,uSeamVA.x,.022)*.85*uHi.y) + AMBER*seam(u,uSeamVA.x,.0035)*1.1*uHi.y;',
-    '  c += CYAN * (seam(u,uSeamVA.y,.0035)*1.3*uHi.z + halo(u,uSeamVA.y,.022)*.4*uHi.z);',
-    '  c = c / (1. + c*.55);                                    /* soft tone curve, no clipped whites */',
-    '  c = pow(c, vec3(.95));',
-    '  gl_FragColor = vec4(c, 1.0);',
+    '  vec3 rb = normalize(mix(r, n, rough*.65));',
+    '  vec3 Fv = F0 + (1. - F0) * pow(1. - ndv, 5.);',
+    '  vec3 c = env(rb) * Fv * ao;                                        /* blurred reflection of the studio */',
+    '  c += F0 * .05 * ao * (.5 + .5*n.y);                                 /* a little body colour in the shadows */',
+    '  c += light(n, v, t, normalize(vec3(-.5,.65,.6)), vec3(2.6), F0, rough) * mix(1., ao, .5);',
+    '  c += light(n, v, t, normalize(vec3(.8,.1,-.35)), vec3(1.2,1.5,1.8), F0, rough);',
+    '  /* thin clear lacquer on top: sharp, faint white reflections that sell the material */',
+    '  float fc = .04 + .96*pow(1. - ndv, 5.);',
+    '  c += env(r) * fc * .45 * mix(.6, 1., ao);',
+    '  /* story seams: etched lines around the band, lit while their step is on screen */',
+    '  float sr = seam(u,uSeamR.x,.0018)+seam(u,uSeamR.y,.0018)+seam(u,uSeamR.z,.0018)+seam(u,uSeamR.w,.0018);',
+    '  float hr = halo(u,uSeamR.x,.010)+halo(u,uSeamR.y,.010)+halo(u,uSeamR.z,.010)+halo(u,uSeamR.w,.010);',
+    '  float etch = sr + seam(u,uSeamVA.x,.003) + seam(u,uSeamVA.y,.003);',
+    '  c *= 1. - .18*clamp(etch,0.,1.);                                     /* faint grooves at rest */',
+    '  c += mix(VIOLET, vec3(1.), .3) * (sr*3.*uHi.x + hr*.35*uHi.x);',
+    '  c = mix(c, AMBER*(.25 + 1.2*Fv.g) + env(r)*fc*.3, halo(u,uSeamVA.x,.02)*.85*uHi.y) + AMBER*seam(u,uSeamVA.x,.003)*2.5*uHi.y;',
+    '  c += CYAN * (seam(u,uSeamVA.y,.003)*2.8*uHi.z + halo(u,uSeamVA.y,.02)*.5*uHi.z);',
+    '  /* filmic tone curve, then back to sRGB */',
+    '  c = (c*(2.51*c+.03))/(c*(2.43*c+.59)+.14);',
+    '  c = pow(clamp(c,0.,1.), vec3(1./2.2));',
+    '  float a = 1.;',
+    '  if (uRefl > 0.) a = uRefl * exp(-(uFloor - vW.y) * 3.2);   /* reflection on a dark glossy floor, fading with depth */',
+    '  gl_FragColor = vec4(c, a);',
     '}'].join('\n');
 
   function prog(vs, fs) {
@@ -149,7 +169,7 @@
   try { P1 = prog(VS, FS); } catch (e) { console.error(e); document.documentElement.classList.add('no-gl'); showAllText(); return; }
   var ext = gl.getExtension('OES_element_index_uint');
   function buf(data, kind) { var b = gl.createBuffer(); gl.bindBuffer(kind || gl.ARRAY_BUFFER, b); gl.bufferData(kind || gl.ARRAY_BUFFER, data, gl.STATIC_DRAW); return b; }
-  var bP = buf(new Float32Array(pos)), bW = buf(new Float32Array(ow)), bH = buf(new Float32Array(oh)), bD = buf(new Float32Array(nrm)), bUV = buf(new Float32Array(uv));
+  var bP = buf(new Float32Array(pos)), bD = buf(new Float32Array(nrm)), bT = buf(new Float32Array(tan)), bC = buf(new Float32Array(ctr)), bUV = buf(new Float32Array(uv));
   var bI = buf(ext ? new Uint32Array(idx) : new Uint16Array(idx), gl.ELEMENT_ARRAY_BUFFER);
   function attr(p, name, b, n) { var l = gl.getAttribLocation(p, name); if (l < 0) return; gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, n, gl.FLOAT, false, 0, 0); }
   function U(p, n) { return gl.getUniformLocation(p, n); }
@@ -191,6 +211,7 @@
     return { eye: eye, at: lerp3(c, [0, 0, 0], .3) };
   }
 
+  var FLOOR = -1.42;
   var sway = 0, last = 0, running = false, raf = 0, t0 = performance.now();
   function progress() {
     var r = scene.getBoundingClientRect(), span = r.height - innerHeight;
@@ -205,10 +226,10 @@
     px += (tx - px) * .05; py += (ty - py) * .05;
 
     var focus = ease((p - .12) / .1);                 // 0 = whole logo, 1 = close-ups
-    // A slow sway around the front view, not a full spin, so the symbol stays readable as the logo.
+    // A slow sway around a three-quarter view, not a full spin: the symbol stays readable and its depth shows.
     sway += dt * (reduce ? 0 : 1);
-    var yaw = Math.sin(sway * .32) * .62 * (1 - focus * .7) + px * .3 * (1 - focus * .6);
-    var pitch = .1 + Math.sin(sway * .21) * .08 * (1 - focus) + py * .14 * (1 - focus * .6);
+    var yaw = -.28 + Math.sin(sway * .3) * .55 * (1 - focus * .7) + px * .3 * (1 - focus * .6);
+    var pitch = .2 + Math.sin(sway * .21) * .08 * (1 - focus) + py * .14 * (1 - focus * .6);
     var M = m4mul(rotX(pitch), rotY(yaw));
 
     var overview = { eye: [0, .02, narrow ? 7.6 : 7.6], at: [0, 0, 0] };
@@ -233,15 +254,27 @@
 
     gl.viewport(0, 0, W, H);
     gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-    gl.enable(gl.DEPTH_TEST); gl.disable(gl.BLEND);
     gl.useProgram(P1);
-    attr(P1, 'aP', bP, 3); attr(P1, 'aW', bW, 3); attr(P1, 'aH', bH, 3); attr(P1, 'aD', bD, 3); attr(P1, 'aUV', bUV, 2);
-    gl.uniformMatrix4fv(U(P1, 'uM'), false, M); gl.uniformMatrix4fv(U(P1, 'uV'), false, V); gl.uniformMatrix4fv(U(P1, 'uP'), false, Pm);
-    gl.uniform1f(U(P1, 'uR'), R); gl.uniform1f(U(P1, 'uTime'), (now - t0) / 1000);
+    attr(P1, 'aP', bP, 3); attr(P1, 'aD', bD, 3); attr(P1, 'aT', bT, 3); attr(P1, 'aC', bC, 3); attr(P1, 'aUV', bUV, 2);
+    gl.uniformMatrix4fv(U(P1, 'uV'), false, V); gl.uniformMatrix4fv(U(P1, 'uP'), false, Pm);
     gl.uniform3fv(U(P1, 'uEye'), eye); gl.uniform4fv(U(P1, 'uHi'), hi);
     gl.uniform4fv(U(P1, 'uSeamR'), SEAM.r); gl.uniform2fv(U(P1, 'uSeamVA'), [SEAM.v, SEAM.a]);
+    gl.uniform1f(U(P1, 'uFloor'), FLOOR);
     gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, bI);
-    gl.drawElements(gl.TRIANGLES, idx.length, ext ? gl.UNSIGNED_INT : gl.UNSIGNED_SHORT, 0);
+    var n = idx.length, type = ext ? gl.UNSIGNED_INT : gl.UNSIGNED_SHORT;
+    // 1. its reflection on a dark glossy floor, which grounds the object in a space (fades out for the close-ups)
+    var refl = (narrow ? .22 : .3) * (1 - focus);
+    if (refl > .005) {
+      var Mr = new Float32Array([1, 0, 0, 0, 0, -1, 0, 0, 0, 0, 1, 0, 0, 2 * FLOOR, 0, 1]);
+      gl.uniformMatrix4fv(U(P1, 'uM'), false, m4mul(Mr, M)); gl.uniform1f(U(P1, 'uRefl'), refl);
+      gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.enable(gl.DEPTH_TEST);
+      gl.drawElements(gl.TRIANGLES, n, type, 0);
+      gl.clear(gl.DEPTH_BUFFER_BIT);
+    }
+    // 2. the object
+    gl.disable(gl.BLEND); gl.enable(gl.DEPTH_TEST);
+    gl.uniformMatrix4fv(U(P1, 'uM'), false, M); gl.uniform1f(U(P1, 'uRefl'), 0);
+    gl.drawElements(gl.TRIANGLES, n, type, 0);
   }
 
   if (reduce) { showAllText(); size(); running = false; requestAnimationFrame(draw); return; }
