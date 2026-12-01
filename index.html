@@ -34,7 +34,7 @@
 }
 </script>
 </head>
-<body>
+<body class="home">
 
 <a class="skip" href="#top">Skip to content</a>
 
@@ -67,35 +67,40 @@
 
 <main id="top">
 
-  <section class="hero">
-    <div class="wrap">
-      <div class="hero__top">
-      <canvas class="hero__canvas" id="helix" aria-hidden="true"></canvas>
-      <div class="hero__tags"><span class="pill">Procure-to-pay</span><span class="pill">Accounts payable</span></div>
-      <h1 class="hero__title"><span>AI agents for</span><span class="l2">enterprise procurement</span></h1>
-      <p class="hero__hint" aria-hidden="true">Move across the strand to read the records</p>
-      </div>
+  <section class="scene" id="scene" aria-label="How a ProcureOps investigation runs">
+    <div class="scene__stage">
+      <canvas class="logo3d" data-logo3d="scene" aria-hidden="true"></canvas>
+      <img class="logo3d__fallback" src="/assets/chronyx-symbol.svg" alt="" width="512" height="512">
 
-      <div class="hero__base">
-        <div>
+      <div class="wrap scene__ui">
+        <div class="hero-copy" data-from="0" data-to=".16">
+          <h1 class="hero__title"><span>AI agents for</span><span class="l2">enterprise procurement</span></h1>
           <p class="hero__lede">Chronyx Labs helps procurement and finance teams investigate invoice and payment discrepancies. Our agents gather the relevant records, explain what caused the discrepancy, and give analysts the evidence they need to decide what to do next.</p>
           <div class="ctas">
             <a class="btn btn--solid" href="#contact">Discuss your procurement workflow</a>
             <a class="btn btn--text" href="/work/procureops/">Explore the ProcureOps case study <span class="arr" aria-hidden="true">&rarr;</span></a>
           </div>
         </div>
-        <div class="proof" aria-label="Synthetic example from the ProcureOps demo">
-          <p class="proof__cap">ProcureOps demo · synthetic example</p>
-          <div class="stat stat--warm"><b data-count="6.72" data-dec="2" data-pre="Rp " data-post=" jt">Rp 6.72 jt</b><span>Variance found<br>on one payment proposal</span></div>
-          <div class="stat"><b data-count="4">4</b><span>Records cited<br>PO, 2 receipts, invoice</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <section class="statement">
-    <div class="wrap" data-words>
-      <p>The agent gathers the records and does the arithmetic. <span class="a">The analyst keeps the decision.</span> <span class="d">Every figure points back to the record it came from.</span></p>
+        <ol class="scene__steps">
+          <li class="scene__step" data-from=".2" data-to=".44">
+            <p class="scene__data">PO-7781 &middot; GR-2291 &middot; GR-2307 &middot; INV-5530</p>
+            <h2>The agent pulls the four records behind one payment proposal.</h2>
+            <p>A purchase order, two goods receipts and the invoice, read straight from the procurement system.</p>
+          </li>
+          <li class="scene__step" data-from=".46" data-to=".7">
+            <p class="scene__data scene__data--warm">Variance &middot; Rp 6,720,000</p>
+            <h2>It recomputes what should be paid.</h2>
+            <p>The invoice bills 1,000 units. The receipts add up to 940. Paying the proposal as it stands pays for 60 units that have not arrived.</p>
+          </li>
+          <li class="scene__step" data-from=".72" data-to="1.01">
+            <p class="scene__data scene__data--cyan">Analyst review</p>
+            <h2>An analyst approves, adjusts or returns it.</h2>
+            <p>Each line of the explanation cites the record it came from. The agent never releases a payment.</p>
+          </li>
+        </ol>
+        <p class="scene__note">ProcureOps demo, synthetic data</p>
+      </div>
     </div>
   </section>
 
@@ -160,17 +165,17 @@
         <div class="col" tabindex="0">
           <span class="col__n">02</span>
           <h3>ERP and healthcare systems</h3>
-          <div class="col__more"><p>Hospital, laboratory and procurement systems on ERPNext and Frappe, including the integrations between them.</p><p class="r">One record of the truth instead of four partial ones.</p></div>
+          <div class="col__more"><p>Hospital, laboratory and procurement systems on ERPNext and Frappe, including the integrations between them.</p><p class="r">Lab, ward and finance read the same patient record.</p></div>
         </div>
         <div class="col" tabindex="0">
           <span class="col__n">03</span>
           <h3>BI and data products</h3>
-          <div class="col__more"><p>Shared metric definitions first, then the pipelines and the dashboards built around the decisions you meet to make.</p><p class="r">Reporting becomes something you read, not rebuild.</p></div>
+          <div class="col__more"><p>Shared metric definitions first, then the pipelines and the dashboards built around the decisions you meet to make.</p><p class="r">The monthly report builds itself from the same definitions.</p></div>
         </div>
         <div class="col" tabindex="0">
           <span class="col__n">04</span>
           <h3>Microsoft platform solutions</h3>
-          <div class="col__more"><p>Power Platform, SharePoint and Azure with real governance over environments and permissions, documented at handover.</p><p class="r">Your own team can keep it running after we leave.</p></div>
+          <div class="col__more"><p>Power Platform, SharePoint and Azure with real governance over environments and permissions, documented at handover.</p><p class="r">Your team gets the runbook and the admin rights at handover.</p></div>
         </div>
         <div class="col" tabindex="0">
           <span class="col__n">05</span>

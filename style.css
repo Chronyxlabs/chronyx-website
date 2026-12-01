@@ -40,34 +40,13 @@ input,textarea,button{font:inherit}
 .nav__cta:hover{background:var(--ink);color:var(--bg)}
 
 /* Hero */
-.hero{position:relative;padding-top:clamp(2rem,5vw,4rem);overflow:hidden}
-.hero__tags{display:flex;gap:.5rem;flex-wrap:wrap;position:relative;z-index:2}
-.pill{font-size:.75rem;padding:.4rem .9rem;border:1px solid var(--line-2);border-radius:999px;color:var(--muted)}
-.hero__title{font-family:var(--display);position:relative;z-index:2;margin:clamp(1.5rem,3vw,2.5rem) 0 0;font-weight:500;
-  font-size:clamp(2.7rem,7.6vw,8.2rem);line-height:.92;letter-spacing:-.058em;pointer-events:none}
+.hero__title{font-family:var(--display);font-weight:500}
 .hero__title span{display:block}
-.hero__title .l2{color:var(--ghost);text-align:right}
-.hero__top{position:relative}
-.hero__canvas{position:absolute;z-index:1;right:-8%;top:-18%;width:82%;height:136%;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,#000 75%,transparent);mask-image:linear-gradient(180deg,#000 75%,transparent)}
-.hero__base{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:2rem;align-items:end;
-  margin-top:clamp(2.5rem,5vw,4.5rem);padding:clamp(1.5rem,3vw,2.25rem) 0 clamp(2.5rem,5vw,4rem);border-top:1px solid var(--line-2)}
-.hero__lede{font-size:clamp(1rem,1.15vw,1.08rem);color:var(--muted);max-width:50ch}
+.hero__lede{color:var(--muted)}
 .ctas{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.6rem}
 .btn{display:inline-flex;align-items:center;gap:.6rem;min-height:50px;padding:.9rem 1.4rem;font-size:.9rem;white-space:nowrap;border:1px solid transparent}
 .btn--solid{background:var(--ink);color:var(--bg)} .btn--solid:hover{background:#DCE3EE}
 .btn--text{color:var(--ink);border-color:var(--line-2)} .btn--text:hover{border-color:var(--ink)}
-.proof{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;justify-self:end;width:min(100%,440px)}
-.proof__cap{grid-column:1/-1;font-family:var(--mono);font-size:.7rem;color:var(--dim);letter-spacing:.02em}
-.stat{border:1px solid var(--line-2);padding:1rem 1.1rem;min-height:128px;display:flex;flex-direction:column;justify-content:space-between;background:rgba(9,11,16,.72)}
-.stat b{font-family:var(--display);font-weight:500;font-size:clamp(1.6rem,2.4vw,2.2rem);letter-spacing:-.04em;line-height:1;text-align:right}
-.stat span{font-size:.78rem;color:var(--muted);line-height:1.35}
-.stat--warm b{color:var(--warm)}
-
-/* Statement */
-.statement{padding-block:clamp(6rem,14vw,11rem)}
-.statement p{font-family:var(--display);max-width:21ch;font-size:clamp(2rem,4.6vw,4.4rem);line-height:1.02;letter-spacing:-.05em;font-weight:500}
-.statement .a{color:var(--accent)} .statement .d{color:#4A5470}
-
 /* Work feature: copy left, investigation panel bleeding right */
 .feature{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(2rem,5vw,5rem);align-items:center;padding-bottom:clamp(5rem,10vw,8rem)}
 .label{font-family:var(--mono);font-size:.72rem;color:var(--muted)}
@@ -146,9 +125,7 @@ input,textarea,button{font:inherit}
 
 @media (max-width:900px){
   .nav__links{display:none} .nav__in{grid-template-columns:1fr auto}
-  .hero__base,.feature,.about,.contact{grid-template-columns:minmax(0,1fr)}
-  .proof{justify-self:stretch;width:100%}
-  .hero__canvas{width:130%;right:-40%;opacity:.7}
+  .feature,.about,.contact{grid-template-columns:minmax(0,1fr)}
   .stage{margin-left:0}
   .cols{flex-direction:column;min-height:0}
   .col{border-left:0;border-top:1px solid var(--line);padding:1.3rem 0}
@@ -160,7 +137,6 @@ input,textarea,button{font:inherit}
   .more article+article{padding-left:0;border-left:0;border-top:1px solid var(--line-2)}
 }
 @media (max-width:520px){
-  .hero__title .l2{text-align:left}
   .ctas .btn{flex:1 1 100%;justify-content:center}
   .recs li{grid-template-columns:minmax(0,1fr)}
   .nav__cta{padding:.6rem .9rem}
@@ -196,21 +172,6 @@ input,textarea,button{font:inherit}
 .js .hero__title span.l2{animation-delay:140ms}
 @keyframes rise{from{opacity:0;transform:translateY(.35em)}to{opacity:1;transform:none}}
 
-/* Hero strand: hover shows the record under the pointer */
-.hero{touch-action:pan-y}
-.hero__hint{position:relative;z-index:2;margin-top:.9rem;font-family:var(--mono);font-size:.7rem;color:var(--dim)}
-@media (hover:none){.hero__hint{display:none}}
-
-/* Stat count-up keeps width stable */
-.stat b{font-variant-numeric:tabular-nums}
-
-/* Statement: words light up as the block moves through the viewport.
-   Why: the sentence lands one clause at a time, ending on the analyst. */
-.js .statement .w{color:#232A3E;transition:color 380ms ease}
-.js .statement .w.on{color:var(--ink)}
-.js .statement .a .w.on{color:var(--accent)}
-.js .statement .d .w.on{color:#4A5470}
-
 /* Stage: the violet-to-cyan glow follows the pointer. Why: it marks where you are reading on the evidence. */
 .stage{--gx:55%;--gy:105%;background:
   radial-gradient(60% 50% at var(--gx) var(--gy),rgba(122,92,255,.34),transparent 70%),
@@ -244,7 +205,7 @@ input,textarea,button{font:inherit}
 
 /* ---------- Case page ---------- */
 .case-hero{padding-block:clamp(3rem,7vw,6rem) clamp(3rem,6vw,5rem)}
-.case-hero h1{font-family:var(--display);margin:1.5rem 0 0;max-width:18ch;font-weight:500;font-size:clamp(2.4rem,6vw,6rem);line-height:.95;letter-spacing:-.055em}
+.case-hero h1{font-family:var(--display);margin:1.2rem 0 0;max-width:18ch;font-weight:500;font-size:clamp(2.4rem,5vw,5.2rem);line-height:.95;letter-spacing:-.055em}
 .case-hero h1 span{color:var(--ghost)}
 .case-hero .lede{margin-top:2rem;max-width:56ch;color:var(--muted);font-size:clamp(1rem,1.15vw,1.08rem)}
 .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:clamp(2.5rem,5vw,4rem) 0 0;border-top:1px solid var(--line-2)}
@@ -289,4 +250,73 @@ input,textarea,button{font:inherit}
   html{scroll-behavior:auto}
   *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
   .js [data-reveal]{opacity:1;transform:none}
+}
+
+/* ---------- Chronyx logo in motion (approved by Yona, CHR-8) ----------
+   The symbol as a solid Möbius band drawn in WebGL (script.js). Home: a sticky scene where scrolling moves the
+   camera from the whole logo to one lit seam per investigation step. Case page: the same object, still framing. */
+body{font-size:16.5px;line-height:1.55}
+.brand{letter-spacing:-.01em;font-size:1rem}
+.nav__links{font-size:.9rem}
+.nav__cta{border:0;padding:.5rem 0;box-shadow:inset 0 -1px 0 var(--ink);font-size:.9rem}
+.nav__cta:hover{background:none;color:var(--muted)}
+.btn{font-size:.95rem;min-height:48px}
+.btn--text{border-color:transparent;padding-inline:.2rem;box-shadow:inset 0 -1px 0 var(--line-2)}
+.btn--text:hover{border-color:transparent;box-shadow:inset 0 -1px 0 var(--ink)}
+.label{font-family:var(--font);font-size:.85rem;color:var(--dim)}
+.feature h2,.sec-title,.h2{letter-spacing:-.035em}
+
+.home .nav{background:transparent;position:fixed;inset:0 0 auto 0}
+.home .nav::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,11,16,.9),rgba(9,11,16,0));pointer-events:none}
+.home .nav__in{position:relative}
+.home #work{padding-top:clamp(6rem,12vw,10rem)}
+
+.scene{position:relative;height:440vh}
+.scene__stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;
+  background:radial-gradient(120% 90% at 70% 45%,#121a2e 0%,#0b0f19 45%,var(--bg) 80%)}
+.logo3d{position:absolute;inset:0;width:100%;height:100%}
+.logo3d__fallback{display:none;position:absolute;right:8%;top:50%;width:min(44vw,520px);height:auto;transform:translateY(-50%);opacity:.9}
+.no-gl .logo3d__fallback{display:block}
+.scene__ui{position:relative;height:100%}
+.hero-copy,.scene__step{position:absolute;left:var(--pad);will-change:opacity,transform}
+.hero-copy{bottom:clamp(2.5rem,7vh,5rem);max-width:min(900px,70%)}
+.scene .hero__title{margin:0;font-size:clamp(2.6rem,5.4vw,5.6rem);line-height:.96;letter-spacing:-.045em}
+.scene .hero__title .l2{color:var(--ghost);white-space:nowrap}
+.scene .hero__lede{margin-top:1.6rem;max-width:52ch;font-size:1.02rem}
+.scene .ctas{margin-top:1.8rem}
+.scene__step{top:50%;transform:translateY(-50%);max-width:30rem;opacity:0}
+.scene__step h2{font-family:var(--display);margin:.9rem 0 0;font-weight:500;font-size:clamp(1.9rem,3.2vw,3rem);line-height:1.02;letter-spacing:-.035em}
+.scene__step p:last-child{margin-top:1rem;color:var(--muted);max-width:40ch}
+.scene__data{font-family:var(--mono);font-size:.8rem;color:#A99BFF}
+.scene__data--warm{color:var(--warm)} .scene__data--cyan{color:var(--accent)}
+.scene__note{position:absolute;right:var(--pad);bottom:1.5rem;font-size:.78rem;color:var(--dim)}
+
+/* Case page: text left, the logo right */
+.case-hero__top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(1rem,3vw,3rem);align-items:center}
+.case-hero__logo{position:relative;height:clamp(300px,34vw,460px)}
+.case-hero__logo .logo3d__fallback{right:0;width:80%}
+
+@media (max-width:820px){
+  .scene{height:400vh}
+  .hero-copy{max-width:none;right:var(--pad);bottom:2rem}
+  .scene .hero__title{font-size:8vw;letter-spacing:-.05em}
+  .scene .hero__lede{font-size:.95rem}
+  .scene__step{top:auto;bottom:4.5rem;transform:none;right:var(--pad)}
+  .scene__step h2{font-size:1.75rem}
+  .scene__stage::after{content:"";position:absolute;inset:45% 0 0 0;background:linear-gradient(180deg,transparent,rgba(9,11,16,.92) 55%);pointer-events:none}
+  .scene__ui{z-index:1}
+  .scene__note{left:var(--pad);right:auto;bottom:1rem}
+  .case-hero__top{grid-template-columns:minmax(0,1fr)}
+  .case-hero__logo{order:-1;height:240px;margin-bottom:-1rem}
+}
+
+/* Reduced motion: no camera flight. The logo sits still and the steps read as a normal list. */
+@media (prefers-reduced-motion:reduce){
+  .scene{height:auto}
+  .scene__stage{position:relative;height:auto;min-height:100svh;padding-bottom:3rem}
+  .hero-copy,.scene__step{position:relative;left:auto;bottom:auto;top:auto;transform:none;opacity:1!important}
+  .scene__ui{height:auto;padding-top:60svh}
+  .scene__steps{display:grid;gap:2.5rem;margin-top:4rem}
+  .scene .logo3d{height:70svh}
+  .scene__note{position:relative;right:auto;bottom:auto;margin-top:2rem}
 }

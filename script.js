@@ -1,8 +1,8 @@
 /* Chronyx Labs · chronyxlabs.com
-   Mobile nav, scroll spy, reveal on entry, the hero strand (pointer-aware),
-   stat count-up, statement word lighting, the investigation replay with
-   linked citations, practice columns, and contact form validation.
-   No scroll listeners: everything scroll-driven uses IntersectionObserver. */
+   Mobile nav, scroll spy, reveal on entry, the investigation replay with linked citations,
+   practice columns, contact form validation, and the Chronyx logo in motion (WebGL, at the end).
+   No scroll listeners: reveals use IntersectionObserver; the logo scene reads its position inside
+   its own rAF loop, which only runs while the scene is on screen. */
 
 (function () {
   'use strict';
@@ -56,195 +56,6 @@
   $$('[data-reveal]').forEach(function (el) {
     if (reduced) { el.classList.add('is-visible'); return; }
     onView(el, function (t) { t.classList.add('is-visible'); });
-  });
-
-  /* ---------- Hero strand ----------
-     The procure-to-pay chain as a slowly turning double strand. Violet nodes are
-     records, the amber one is the mismatch, the cyan one is analyst review. Moving the pointer turns the strand
-     and names the record under it, so the visual explains itself on contact. */
-
-  var c = document.getElementById('helix');
-  if (c && c.getContext) {
-    var x = c.getContext('2d');
-    var hero = c.closest('.hero') || c.parentNode;
-    var dpr = Math.min(window.devicePixelRatio || 1, 2);
-    var W = 0, H = 0, raf = null, ph = 0.9, last = 0, visible = true;
-    var tilt = 0, tiltTo = 0, speed = 1, speedTo = 1;
-    var ptr = null, hover = -1;
-    var LABELS = {
-      0: 'PR-1180 · requisition', 3: 'PO-7781 · 1,000 units', 6: 'GR-2291 · 600 received',
-      9: 'GR-2307 · 340 received', 12: 'Variance · Rp 6,720,000', 15: 'INV-5530 · 1,000 billed',
-      18: 'PP-0412 · payment proposal', 21: 'Analyst review', 24: 'Payment run'
-    };
-
-    var fit = function () {
-      var r = c.getBoundingClientRect();
-      W = r.width; H = r.height;
-      c.width = Math.round(W * dpr); c.height = Math.round(H * dpr);
-      x.setTransform(dpr, 0, 0, dpr, 0, 0);
-    };
-
-    var draw = function (p) {
-      if (!W) return;
-      x.clearRect(0, 0, W, H);
-      var N = 26, ax = -0.42 + tilt, len = Math.hypot(W, H) * 0.95, R = Math.min(W, H) * 0.17;
-      var cx = W * 0.55, cy = H * 0.46, ca = Math.cos(ax), sa = Math.sin(ax);
-      var P = function (t, s) {
-        var a = t * Math.PI * 5.2 + p + s * Math.PI, d = Math.cos(a);
-        var along = t * len, off = Math.sin(a) * R, k = 1 + d * 0.18;
-        return { x: cx + along * ca - off * sa * k, y: cy + along * sa + off * ca * k, d: d, k: k };
-      };
-      var fadeAt = function (px) { return 1 - Math.min(1, Math.abs((px - W * 0.55) / (W * 0.75))); };
-      var segs = [], nodes = [];
-
-      for (var s = 0; s < 2; s++) for (var i = 0; i < 160; i++) {
-        (function (a, b, s) {
-          segs.push({ z: (a.d + b.d) / 2, f: function () {
-            var z = (a.d + b.d) / 2, fade = fadeAt(a.x);
-            x.strokeStyle = (s === 0 ? 'rgba(' + (z > 0 ? '150,128,255' : '84,70,170') : 'rgba(' + (z > 0 ? '196,184,255' : '96,86,160')) + ',' + (0.16 + 0.5 * (z + 1) / 2) * fade + ')';
-            x.lineWidth = (2 + 5 * (z + 1) / 2) * a.k; x.lineCap = 'round';
-            x.beginPath(); x.moveTo(a.x, a.y); x.lineTo(b.x, b.y); x.stroke();
-          } });
-        })(P(i / 160 - 0.5, s), P((i + 1) / 160 - 0.5, s), s);
-      }
-
-      for (var j = 0; j < N; j++) {
-        (function (A, B, j) {
-          var m = { x: (A.x + B.x) / 2, y: (A.y + B.y) / 2 };
-          if (j % 3 === 0) nodes.push({ j: j, x: m.x, y: m.y, fade: fadeAt(A.x) });
-          segs.push({ z: (A.d + B.d) / 2 - 0.01, f: function () {
-            var fade = fadeAt(A.x);
-            x.strokeStyle = 'rgba(184,194,209,' + 0.2 * fade + ')'; x.lineWidth = 1.4;
-            x.beginPath(); x.moveTo(A.x, A.y); x.lineTo(B.x, B.y); x.stroke();
-            if (j % 3 === 0) {
-              var hit = (j === 12), on = (j === hover), r = hit ? 7 : (on ? 5 : 3.2), glow = r * (hit ? 7 : 5);
-              var g = x.createRadialGradient(m.x, m.y, 0, m.x, m.y, glow);
-              var rgb = hit ? '244,184,96' : (j === 21 ? '85,223,255' : '122,92,255');
-              g.addColorStop(0, 'rgba(' + rgb + ',' + (hit || on ? 0.55 : 0.3) * fade + ')');
-              g.addColorStop(1, 'rgba(' + rgb + ',0)');
-              x.fillStyle = g; x.beginPath(); x.arc(m.x, m.y, glow, 0, 6.283); x.fill();
-              x.fillStyle = 'rgba(' + (hit ? '255,214,150' : (j === 21 ? '160,236,255' : '196,184,255')) + ',' + (hit || on ? 1 : 0.85) * fade + ')';
-              x.beginPath(); x.arc(m.x, m.y, r, 0, 6.283); x.fill();
-            }
-          } });
-        })(P(j / N - 0.5 + 0.5 / N, 0), P(j / N - 0.5 + 0.5 / N, 1), j);
-      }
-
-      segs.sort(function (a, b) { return a.z - b.z; }).forEach(function (sg) { sg.f(); });
-
-      // Name the record nearest the pointer.
-      hover = -1;
-      if (ptr) {
-        var best = 46, pick = null;
-        nodes.forEach(function (n) {
-          if (n.fade < 0.25) return;
-          var d = Math.hypot(n.x - ptr.x, n.y - ptr.y);
-          if (d < best) { best = d; pick = n; }
-        });
-        if (pick) {
-          hover = pick.j;
-          var label = LABELS[pick.j] || '';
-          x.font = '500 12px "IBM Plex Mono", ui-monospace, monospace';
-          var tw = x.measureText(label).width, lx = pick.x + 16, ly = pick.y - 28;
-          if (lx + tw + 20 > W) lx = pick.x - tw - 36;
-          x.fillStyle = 'rgba(9,11,16,.88)';
-          x.strokeStyle = pick.j === 12 ? 'rgba(244,184,96,.8)' : (pick.j === 21 ? 'rgba(85,223,255,.8)' : 'rgba(122,92,255,.6)');
-          x.lineWidth = 1;
-          x.beginPath(); x.rect(lx, ly, tw + 20, 26); x.fill(); x.stroke();
-          x.fillStyle = pick.j === 12 ? '#F4B860' : (pick.j === 21 ? '#55DFFF' : '#F7F9FC');
-          x.fillText(label, lx + 10, ly + 17);
-        }
-      }
-    };
-
-    var frame = function (t) {
-      if (last) ph += (t - last) * 0.00018 * speed;
-      last = t;
-      tilt += (tiltTo - tilt) * 0.06;
-      speed += (speedTo - speed) * 0.08;
-      draw(ph);
-      raf = requestAnimationFrame(frame);
-    };
-    var start = function () { if (raf === null && !reduced) { last = 0; raf = requestAnimationFrame(frame); } };
-    var stop = function () { if (raf !== null) { cancelAnimationFrame(raf); raf = null; } };
-
-    fit(); draw(ph);
-    window.addEventListener('resize', function () { fit(); draw(ph); });
-
-    // Pointer: tilt toward the pointer, slow down so the label is readable.
-    var move = function (e) {
-      var r = c.getBoundingClientRect();
-      ptr = { x: e.clientX - r.left, y: e.clientY - r.top };
-      var hr = hero.getBoundingClientRect();
-      tiltTo = ((e.clientY - hr.top) / hr.height - 0.5) * 0.22;
-      speedTo = 0.25;
-      if (reduced) draw(ph);
-    };
-    hero.addEventListener('pointermove', move);
-    hero.addEventListener('pointerdown', move);
-    hero.addEventListener('pointerleave', function () {
-      ptr = null; tiltTo = 0; speedTo = 1;
-      if (reduced) draw(ph);
-    });
-
-    start();
-    if (hasIO) {
-      new IntersectionObserver(function (entries) {
-        entries.forEach(function (en) { visible = en.isIntersecting; if (visible) start(); else stop(); });
-      }).observe(c);
-    }
-  }
-
-  /* ---------- Stat count-up ----------
-     Why: the figure resolves the way the agent's arithmetic does, from zero to the answer. */
-
-  $$('[data-count]').forEach(function (el) {
-    var to = parseFloat(el.dataset.count), dec = parseInt(el.dataset.dec || '0', 10);
-    var pre = el.dataset.pre || '', post = el.dataset.post || '';
-    if (reduced || isNaN(to)) return;
-    el.textContent = pre + (0).toFixed(dec) + post;
-    onView(el, function () {
-      var t0 = null, dur = 1100;
-      var tick = function (t) {
-        if (t0 === null) t0 = t;
-        var k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
-        el.textContent = pre + (to * e).toFixed(dec) + post;
-        if (k < 1) requestAnimationFrame(tick);
-      };
-      requestAnimationFrame(tick);
-    }, '0px');
-  });
-
-  /* ---------- Statement: words light up line by line ---------- */
-
-  $$('[data-words] p').forEach(function (p) {
-    if (reduced || !hasIO) return;
-    var words = [];
-    var split = function (node) {
-      Array.prototype.slice.call(node.childNodes).forEach(function (n) {
-        if (n.nodeType === 3) {
-          var frag = document.createDocumentFragment();
-          n.textContent.split(/(\s+)/).forEach(function (part) {
-            if (!part) return;
-            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
-            var w = document.createElement('span'); w.className = 'w'; w.textContent = part;
-            words.push(w); frag.appendChild(w);
-          });
-          node.replaceChild(frag, n);
-        } else if (n.nodeType === 1) { split(n); }
-      });
-    };
-    split(p);
-    var io = new IntersectionObserver(function (entries) {
-      var batch = entries.filter(function (en) { return en.isIntersecting; })
-        .map(function (en) { return en.target; })
-        .sort(function (a, b) { return words.indexOf(a) - words.indexOf(b); });
-      batch.forEach(function (w, i) {
-        io.unobserve(w);
-        setTimeout(function () { w.classList.add('on'); }, i * 45);
-      });
-    }, { rootMargin: '0px 0px -30% 0px' });
-    words.forEach(function (w) { io.observe(w); });
   });
 
   /* ---------- Investigation screen ----------
@@ -423,4 +234,295 @@
       });
     }
   }
+
+  /* Chronyx logo in motion (approved by Yona, CHR-8).
+     The symbol is built as a solid Möbius band (a thick, round-edged cross-section with one half twist at the
+     lower right where the logo folds), drawn in raw WebGL as anodised metal in the brand gradient, lit like a
+     studio product shot and reflected on a dark floor.
+     Scrolling moves the camera from the whole logo to three thin lit seams on the band, one per step of an
+     investigation: violet seams = records, amber = the variance, cyan = analyst review.
+     No libraries. No scroll listener: one rAF loop reads the section position while the scene is on screen.
+     Why it moves: the logo is the brand's one bold object; the scroll camera walks the reader through the
+     investigation one step at a time, and on the case page it only sways and leans toward the pointer.
+     Reduced motion: one still frame, and the steps show as a plain list. */
+
+  [].forEach.call(document.querySelectorAll('canvas[data-logo3d]'), function (cv) {
+    if (!cv.getContext) return;
+    var reduce = reduced, still = cv.dataset.logo3d !== 'scene';
+    var scene = still ? (cv.closest('.case-hero') || cv.parentNode) : cv.closest('.scene');
+    var gl = cv.getContext('webgl', { antialias: true, alpha: true, premultipliedAlpha: false });
+    if (!gl) { document.documentElement.classList.add('no-gl'); showAllText(); return; }
+
+    /* ---------- math ---------- */
+    function v3(x, y, z) { return [x, y, z]; }
+    function add(a, b) { return [a[0] + b[0], a[1] + b[1], a[2] + b[2]]; }
+    function sub(a, b) { return [a[0] - b[0], a[1] - b[1], a[2] - b[2]]; }
+    function mul(a, s) { return [a[0] * s, a[1] * s, a[2] * s]; }
+    function dot(a, b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
+    function cross(a, b) { return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]; }
+    function norm(a) { var l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; }
+    function lerp(a, b, t) { return a + (b - a) * t; }
+    function lerp3(a, b, t) { return [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)]; }
+    function clamp(x, a, b) { return Math.max(a, Math.min(b, x)); }
+    function ease(t) { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); }
+    function m4mul(a, b) { var o = new Float32Array(16); for (var c = 0; c < 4; c++) for (var r = 0; r < 4; r++) { var s = 0; for (var k = 0; k < 4; k++) s += a[k * 4 + r] * b[c * 4 + k]; o[c * 4 + r] = s; } return o; }
+    function persp(fov, asp, n, f) { var t = 1 / Math.tan(fov / 2), o = new Float32Array(16); o[0] = t / asp; o[5] = t; o[10] = (f + n) / (n - f); o[11] = -1; o[14] = 2 * f * n / (n - f); return o; }
+    function lookAt(e, c, up) { var z = norm(sub(e, c)), x = norm(cross(up, z)), y = cross(z, x); return new Float32Array([x[0], y[0], z[0], 0, x[1], y[1], z[1], 0, x[2], y[2], z[2], 0, -dot(x, e), -dot(y, e), -dot(z, e), 1]); }
+    function rotY(a) { var c = Math.cos(a), s = Math.sin(a); return new Float32Array([c, 0, -s, 0, 0, 1, 0, 0, s, 0, c, 0, 0, 0, 0, 1]); }
+    function rotX(a) { var c = Math.cos(a), s = Math.sin(a); return new Float32Array([1, 0, 0, 0, 0, c, s, 0, 0, -s, c, 0, 0, 0, 0, 1]); }
+    function xf(m, p) { return [m[0] * p[0] + m[4] * p[1] + m[8] * p[2] + m[12], m[1] * p[0] + m[5] * p[1] + m[9] * p[2] + m[13], m[2] * p[0] + m[6] * p[1] + m[10] * p[2] + m[14]]; }
+
+    /* ---------- the symbol's path: a rounded triangle, narrow top, full bottom, slight lean, real depth ---------- */
+    var LEAN = -0.16;
+    function curve(t) {
+      var s = Math.sin(t), c = Math.cos(t);
+      var r = 1 + 0.035 * Math.cos(3 * t + Math.PI / 2);          // soft triangular silhouette
+      var x = c * (1 - 0.24 * s) * r, y = (s * 1.08 - 0.05) * r;
+      var z = 0.24 * Math.sin(2 * t + 0.6) + 0.06 * Math.cos(t); // the loop is not planar: it bows toward and away from you
+      var cl = Math.cos(LEAN), sl = Math.sin(LEAN);
+      return [x * cl - y * sl, x * sl + y * cl, z];
+    }
+    /* Möbius band as a solid object: a thick band with softly rounded edges (a real cross-section, not a sheet),
+       set at an angle like a ring so its depth shows, wider at the bottom, with its one half twist gathered at the
+       lower right where the logo folds. After one lap the cross-section has turned 180 degrees: one face, one edge. */
+    var NU = 900, NV = 56, HW = 0.17, HT = 0.072, CONE = 0.5;
+    var TW0 = 0.72, TW1 = 0.995;                                   // twist window (fraction of the lap)
+    function twist(u) { var k = clamp((u - TW0) / (TW1 - TW0), 0, 1); return CONE + Math.PI * k * k * (3 - 2 * k); }
+    function widthAt(t) { return 1 + 0.26 * Math.max(0, -Math.sin(t)); } // the band fills out along the bottom
+    function frame(t) {
+      var p = curve(t), T = norm(sub(curve(t + 1e-3), curve(t - 1e-3)));
+      var Z = [0, 0, 1], B = norm(sub(Z, mul(T, dot(T, Z)))), N = cross(B, T);
+      return { p: p, T: T, N: N, B: B };
+    }
+    // rounded-rectangle cross-section (superellipse): flat faces, generously rounded edges
+    function prof(a, hw) {
+      var c = Math.cos(a), s = Math.sin(a), e = .42;
+      return [Math.sign(c) * Math.pow(Math.abs(c), e) * hw, Math.sign(s) * Math.pow(Math.abs(s), e) * HT];
+    }
+    function P(i, j) {
+      var u = i / NU, t = u * Math.PI * 2, f = frame(t), ph = twist(u), hw = HW * widthAt(t);
+      var e1 = add(mul(f.N, Math.cos(ph)), mul(f.B, Math.sin(ph))), e2 = add(mul(f.N, -Math.sin(ph)), mul(f.B, Math.cos(ph)));
+      var q = prof(j / NV * Math.PI * 2, hw);
+      return { p: add(f.p, add(mul(e1, q[0]), mul(e2, q[1]))), out: norm(add(mul(e1, q[0] / hw), mul(e2, q[1] / HT))), c: f.p };
+    }
+    var pos = [], nrm = [], tan = [], ctr = [], uv = [], idx = [];
+    for (var i = 0; i <= NU; i++) for (var j = 0; j <= NV; j++) {
+      var a = P(i, j), du = sub(P(i + .25, j).p, P(i - .25, j).p), dv = sub(P(i, j + .25).p, P(i, j - .25).p);
+      var n = norm(cross(du, dv)); if (dot(n, a.out) < 0) n = mul(n, -1);
+      var tg = norm(du);
+      pos.push(a.p[0], a.p[1], a.p[2]); nrm.push(n[0], n[1], n[2]); tan.push(tg[0], tg[1], tg[2]); ctr.push(a.c[0], a.c[1], a.c[2]);
+      uv.push(i / NU, j / NV);
+    }
+    for (i = 0; i < NU; i++) for (j = 0; j < NV; j++) {
+      var A = i * (NV + 1) + j, Bq = A + NV + 1;
+      idx.push(A, Bq, A + 1, Bq, Bq + 1, A + 1);
+    }
+
+    /* Story seams: fine lit lines engraved around the band, one per record (violet), one for the variance (amber),
+       one for the analyst (cyan). Positions are fractions of the lap; the camera visits each in turn. */
+    var SEAM = { r: [0.30, 0.335, 0.37, 0.405], v: 0.56, a: 0.70 };
+    var FOCUS = { records: 0.3525, variance: SEAM.v, analyst: SEAM.a };
+
+    /* ---------- shaders ---------- */
+    var VS = [
+      'attribute vec3 aP; attribute vec3 aD; attribute vec3 aT; attribute vec3 aC; attribute vec2 aUV;',
+      'uniform mat4 uM, uV, uP;',
+      'varying vec3 vN, vW, vT, vO, vC; varying vec2 vUV;',
+      'void main(){',
+      '  vec3 w = (uM * vec4(aP, 1.0)).xyz;',
+      '  vN = mat3(uM) * aD; vT = mat3(uM) * aT; vW = w; vO = aP; vC = aC; vUV = aUV;',
+      '  gl_Position = uP * uV * vec4(w, 1.0);',
+      '}'].join('\n');
+    var FS = [
+      'precision highp float;',
+      'varying vec3 vN, vW, vT, vO, vC; varying vec2 vUV;',
+      'uniform vec3 uEye; uniform vec4 uHi; /* x records, y variance, z analyst */',
+      'uniform vec4 uSeamR; uniform vec2 uSeamVA; uniform float uRefl, uFloor;',
+      'vec3 lin(vec3 c){ return c*c*(c*.31+.69); }   /* cheap sRGB to linear */',
+      'vec3 VIOLET, CYAN, AMBER;',
+      '/* photo studio: big overhead softbox, key softbox front left, cool strip light right, dark floor with a violet bounce */',
+      'float box(vec3 r, vec3 d, float a, float b){ float k = dot(r, normalize(d)); return smoothstep(a, b, k); }',
+      'vec3 env(vec3 r){',
+      '  vec3 e = vec3(.010,.012,.020) + vec3(.03,.035,.05) * smoothstep(-.2,.6,r.y);',
+      '  e += vec3(2.4,2.45,2.6) * box(r, vec3(-.1,1.,.15), .80, .93);',
+      '  e += vec3(2.0) * box(r, vec3(-.55,.35,.75), .86, .95);',
+      '  e += vec3(1.1,1.35,1.6) * box(r, vec3(1.,.05,-.25), .90, .97) * smoothstep(.55,.2,abs(r.y));',
+      '  e += VIOLET * .25 * smoothstep(-.1,-.7,r.y);',
+      '  return e;',
+      '}',
+      'float D_ggx(float nh, float a){ float a2 = a*a; float d = nh*nh*(a2-1.)+1.; return a2/(3.14159*d*d); }',
+      'float seam(float u, float at, float w){ float d = abs(u - at); d = min(d, 1. - d); return 1. - smoothstep(w*.35, w, d); }',
+      'float halo(float u, float at, float w){ float d = abs(u - at); d = min(d, 1. - d); return exp(-d*d/(w*w)); }',
+      'vec3 light(vec3 n, vec3 v, vec3 t, vec3 L, vec3 col, vec3 F0, float rough){',
+      '  vec3 h = normalize(L + v); float nl = max(dot(n, L), 0.), nh = max(dot(n, h), 0.), vh = max(dot(v, h), 0.);',
+      '  vec3 F = F0 + (1. - F0) * pow(1. - vh, 5.);',
+      '  float spec = D_ggx(nh, rough*rough) * .25;',
+      '  float th = dot(t, h); float brushed = pow(max(1. - th*th, 0.), 60.) * .5;   /* fine brushing along the band */',
+      '  return col * nl * F * (spec + brushed);',
+      '}',
+      'void main(){',
+      '  VIOLET = lin(vec3(.53,.38,1.));   /* Quantum Violet, nudged so it stays violet in shadow */ CYAN = lin(vec3(.333,.875,1.)); AMBER = lin(vec3(.957,.722,.376));',
+      '  vec3 n = normalize(vN), v = normalize(uEye - vW), t = normalize(vT);',
+      '  if (dot(n, v) < 0.) n = -n;',
+      '  float u = vUV.x, ndv = max(dot(n, v), 1e-3);',
+      '  /* anodised metal in the brand gradient: violet through cyan and back, so the loop has no seam */',
+      '  float g = .5 - .5*cos(u*6.2831853 + .9);',
+      '  vec3 F0 = mix(VIOLET, CYAN*.85, g);',
+      '  float rough = .34;',
+      '  /* occlusion: faces turned into the loop and the narrow gaps by the twist sit in shadow */',
+      '  vec3 inward = normalize(vec3(-vC.xy, 0.) + 1e-4);',
+      '  vec3 no = normalize(vO - vC);',
+      '  float ao = 1. - .55*smoothstep(-.2, .9, dot(no, inward));',
+      '  vec3 r = reflect(-v, n);',
+      '  vec3 rb = normalize(mix(r, n, rough*.65));',
+      '  vec3 Fv = F0 + (1. - F0) * pow(1. - ndv, 5.);',
+      '  vec3 c = env(rb) * Fv * ao;                                        /* blurred reflection of the studio */',
+      '  c += F0 * .05 * ao * (.5 + .5*n.y);                                 /* a little body colour in the shadows */',
+      '  c += light(n, v, t, normalize(vec3(-.5,.65,.6)), vec3(2.6), F0, rough) * mix(1., ao, .5);',
+      '  c += light(n, v, t, normalize(vec3(.8,.1,-.35)), vec3(1.2,1.5,1.8), F0, rough);',
+      '  /* thin clear lacquer on top: sharp, faint white reflections that sell the material */',
+      '  float fc = .04 + .96*pow(1. - ndv, 5.);',
+      '  c += env(r) * fc * .45 * mix(.6, 1., ao);',
+      '  /* story seams: etched lines around the band, lit while their step is on screen */',
+      '  float sr = seam(u,uSeamR.x,.0018)+seam(u,uSeamR.y,.0018)+seam(u,uSeamR.z,.0018)+seam(u,uSeamR.w,.0018);',
+      '  float hr = halo(u,uSeamR.x,.010)+halo(u,uSeamR.y,.010)+halo(u,uSeamR.z,.010)+halo(u,uSeamR.w,.010);',
+      '  float etch = sr + seam(u,uSeamVA.x,.003) + seam(u,uSeamVA.y,.003);',
+      '  c *= 1. - .18*clamp(etch,0.,1.);                                     /* faint grooves at rest */',
+      '  c += mix(VIOLET, vec3(1.), .3) * (sr*3.*uHi.x + hr*.35*uHi.x);',
+      '  c = mix(c, AMBER*(.25 + 1.2*Fv.g) + env(r)*fc*.3, halo(u,uSeamVA.x,.02)*.85*uHi.y) + AMBER*seam(u,uSeamVA.x,.003)*2.5*uHi.y;',
+      '  c += CYAN * (seam(u,uSeamVA.y,.003)*2.8*uHi.z + halo(u,uSeamVA.y,.02)*.5*uHi.z);',
+      '  /* filmic tone curve, then back to sRGB */',
+      '  c = (c*(2.51*c+.03))/(c*(2.43*c+.59)+.14);',
+      '  c = pow(clamp(c,0.,1.), vec3(1./2.2));',
+      '  float a = 1.;',
+      '  if (uRefl > 0.) a = uRefl * exp(-(uFloor - vW.y) * 3.2);   /* reflection on a dark glossy floor, fading with depth */',
+      '  gl_FragColor = vec4(c, a);',
+      '}'].join('\n');
+
+    function prog(vs, fs) {
+      function sh(t, s) { var o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); return o; }
+      var p = gl.createProgram(); gl.attachShader(p, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(p);
+      if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p)); return p;
+    }
+    var P1;
+    try { P1 = prog(VS, FS); } catch (e) { console.error(e); document.documentElement.classList.add('no-gl'); showAllText(); return; }
+    var ext = gl.getExtension('OES_element_index_uint');
+    function buf(data, kind) { var b = gl.createBuffer(); gl.bindBuffer(kind || gl.ARRAY_BUFFER, b); gl.bufferData(kind || gl.ARRAY_BUFFER, data, gl.STATIC_DRAW); return b; }
+    var bP = buf(new Float32Array(pos)), bD = buf(new Float32Array(nrm)), bT = buf(new Float32Array(tan)), bC = buf(new Float32Array(ctr)), bUV = buf(new Float32Array(uv));
+    var bI = buf(ext ? new Uint32Array(idx) : new Uint16Array(idx), gl.ELEMENT_ARRAY_BUFFER);
+    function attr(p, name, b, n) { var l = gl.getAttribLocation(p, name); if (l < 0) return; gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, n, gl.FLOAT, false, 0, 0); }
+    function U(p, n) { return gl.getUniformLocation(p, n); }
+
+    /* ---------- sizing ---------- */
+    var W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2), narrow = false;
+    function size() {
+      var r = cv.getBoundingClientRect(); W = Math.round(r.width * dpr); H = Math.round(r.height * dpr);
+      if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
+      narrow = r.width < 820;
+    }
+    window.addEventListener('resize', size); size();
+
+    /* ---------- pointer: the object leans toward it ---------- */
+    var px = 0, py = 0, tx = 0, ty = 0;
+    scene.addEventListener('pointermove', function (e) { tx = (e.clientX / innerWidth) * 2 - 1; ty = (e.clientY / innerHeight) * 2 - 1; });
+    scene.addEventListener('pointerleave', function () { tx = ty = 0; });
+
+    /* ---------- text panels fade by scroll progress ---------- */
+    var panels = [].slice.call(scene.querySelectorAll('[data-from]'));
+    function showAllText() { [].forEach.call(scene.querySelectorAll('[data-from]'), function (el) { el.style.opacity = 1; el.style.visibility = 'visible'; }); }
+    function panelsAt(p) {
+      panels.forEach(function (el) {
+        var a = +el.dataset.from, b = +el.dataset.to, w = .04;
+        var o = a <= 0 ? 1 - ease((p - (b - w)) / w) : ease((p - a) / w) * (1 - ease((p - (b - w)) / w));
+        if (b > 1) o = ease((p - a) / w);
+        el.style.opacity = o.toFixed(3);
+        el.style.visibility = o < .01 ? 'hidden' : 'visible';
+        var shift = (1 - o) * 18;
+        if (!el.classList.contains('hero-copy')) el.style.transform = narrow ? 'translateY(' + shift + 'px)' : 'translateY(calc(-50% + ' + shift + 'px))';
+      });
+    }
+
+    /* ---------- camera keyframes ---------- */
+    function pointWorld(u, M) { return xf(M, curve(u * Math.PI * 2)); }
+    function shot(u, M, dist, side, lift) {
+      var c = pointWorld(u, M), out = norm([c[0], c[1], 0]);
+      var eye = add(c, mul(norm(add(add(mul(out, .55), [0, 0, 1.5]), [side, lift, 0])), dist));
+      return { eye: eye, at: lerp3(c, [0, 0, 0], .3) };
+    }
+
+    var FLOOR = -1.42;
+    var sway = 0, last = 0, running = false, raf = 0, t0 = performance.now();
+    function progress() {
+      var r = scene.getBoundingClientRect(), span = r.height - innerHeight;
+      return span > 0 ? clamp(-r.top / span, 0, 1) : 0;
+    }
+
+    function draw(now) {
+      raf = running ? requestAnimationFrame(draw) : 0;
+      var dt = Math.min((now - (last || now)) / 1000, .05); last = now;
+      var p = (reduce || still) ? 0 : progress();
+      if (!reduce && !still) panelsAt(p);
+      px += (tx - px) * .05; py += (ty - py) * .05;
+
+      var focus = ease((p - .12) / .1);                 // 0 = whole logo, 1 = close-ups
+      // A slow sway around a three-quarter view, not a full spin: the symbol stays readable and its depth shows.
+      sway += dt * (reduce ? 0 : 1);
+      var yaw = -.28 + Math.sin(sway * .3) * .55 * (1 - focus * .7) + px * .3 * (1 - focus * .6);
+      var pitch = .2 + Math.sin(sway * .21) * .08 * (1 - focus) + py * .14 * (1 - focus * .6);
+      var M = m4mul(rotX(pitch), rotY(yaw));
+
+      var overview = { eye: [0, .02, narrow ? 7.6 : 7.6], at: [0, 0, 0] };
+      var s1 = shot(FOCUS.records, M, 3.3, -.15, .15), s2 = shot(FOCUS.variance, M, 2.9, .1, .05), s3 = shot(FOCUS.analyst, M, 3.1, .35, -.1);
+      var keys = [[0, overview], [.2, s1], [.46, s2], [.72, s3], [1, s3]];
+      var a = keys[0], b = keys[1];
+      for (var i = 0; i < keys.length - 1; i++) if (p >= keys[i][0]) { a = keys[i]; b = keys[i + 1]; }
+      var t = ease((p - (b[0] - .09)) / .09);  // hold on each shot while its text is up, travel in the gap before the next
+      var eye = lerp3(a[1].eye, b[1].eye, t), at = lerp3(a[1].at, b[1].at, t);
+      eye = add(eye, [px * .08 * focus, -py * .06 * focus, 0]);
+
+      var hi = [
+        ease((p - .2) / .05) * (1 - ease((p - .44) / .05)),
+        ease((p - .46) / .05) * (1 - ease((p - .7) / .05)),
+        ease((p - .72) / .05), 0];
+
+      var V = lookAt(eye, at, [0, 1, 0]);
+      var Pm = persp(still ? .5 : (narrow ? .78 : .62), W / H, .05, 40);
+      // desktop: push the object right so the copy has the left half; mobile: lift it above the copy
+      var sx = still ? 0 : narrow ? 0 : lerp(-.6, -.36, focus), sy = still ? -.02 : narrow ? lerp(-.42, -.25, focus) : lerp(-.04, 0, focus);
+      Pm[8] = sx; Pm[9] = sy;
+
+      gl.viewport(0, 0, W, H);
+      gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+      gl.useProgram(P1);
+      attr(P1, 'aP', bP, 3); attr(P1, 'aD', bD, 3); attr(P1, 'aT', bT, 3); attr(P1, 'aC', bC, 3); attr(P1, 'aUV', bUV, 2);
+      gl.uniformMatrix4fv(U(P1, 'uV'), false, V); gl.uniformMatrix4fv(U(P1, 'uP'), false, Pm);
+      gl.uniform3fv(U(P1, 'uEye'), eye); gl.uniform4fv(U(P1, 'uHi'), hi);
+      gl.uniform4fv(U(P1, 'uSeamR'), SEAM.r); gl.uniform2fv(U(P1, 'uSeamVA'), [SEAM.v, SEAM.a]);
+      gl.uniform1f(U(P1, 'uFloor'), FLOOR);
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, bI);
+      var n = idx.length, type = ext ? gl.UNSIGNED_INT : gl.UNSIGNED_SHORT;
+      // 1. its reflection on a dark glossy floor, which grounds the object in a space (fades out for the close-ups)
+      var refl = (narrow ? .22 : .3) * (1 - focus);
+      if (refl > .005) {
+        var Mr = new Float32Array([1, 0, 0, 0, 0, -1, 0, 0, 0, 0, 1, 0, 0, 2 * FLOOR, 0, 1]);
+        gl.uniformMatrix4fv(U(P1, 'uM'), false, m4mul(Mr, M)); gl.uniform1f(U(P1, 'uRefl'), refl);
+        gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.enable(gl.DEPTH_TEST);
+        gl.drawElements(gl.TRIANGLES, n, type, 0);
+        gl.clear(gl.DEPTH_BUFFER_BIT);
+      }
+      // 2. the object
+      gl.disable(gl.BLEND); gl.enable(gl.DEPTH_TEST);
+      gl.uniformMatrix4fv(U(P1, 'uM'), false, M); gl.uniform1f(U(P1, 'uRefl'), 0);
+      gl.drawElements(gl.TRIANGLES, n, type, 0);
+    }
+
+    if (reduce) { showAllText(); size(); running = false; requestAnimationFrame(draw); return; }
+    if (!hasIO) { running = true; raf = requestAnimationFrame(draw); return; }
+    var io = new IntersectionObserver(function (en) {
+      var on = en[0].isIntersecting;
+      if (on && !running) { running = true; last = 0; raf = requestAnimationFrame(draw); }
+      if (!on) running = false;
+    });
+    io.observe(scene);
+  });
 }());

@@ -13,7 +13,7 @@ Static HTML/CSS/JS site — no frameworks, no build tools. Deploy to Cloudflare 
 - **Colors (brand palette):**
   - Background: Chronyx Obsidian #090B10. Panels: Deep Space Navy #11182A
   - Text: Chronyx White #F7F9FC. Secondary text and lines: Orbital Silver #B8C2D1
-  - Quantum Violet #7A5CFF: brand energy only (hero strand, stage glow, active and open states)
+  - Quantum Violet #7A5CFF: brand energy only (logo, stage glow, active and open states)
   - Temporal Cyan #55DFFF: analyst review / human decision only
   - Alert Amber #F4B860: the discrepancy the agent finds only
   - Gradient #7A5CFF to #55DFFF: limited use (open practice column line)
@@ -40,10 +40,11 @@ Static HTML/CSS/JS site — no frameworks, no build tools. Deploy to Cloudflare 
 The homepage follows Yona's uploaded references (robot/evolute page, DNA video, purple column video).
 **A reference Yona uploads wins over the generic rules below.** Specifically allowed now:
 - Brand colours with fixed meanings: violet = brand energy, amber = discrepancy, cyan = analyst review. Nothing else gets colour.
-- The hero canvas strand (a 3D-style double helix drawn in the browser) and the violet glow under the work panel.
+- The Chronyx logo as a solid Möbius band drawn in WebGL (home hero scroll scene, case page hero), and the violet glow under the work panel.
 - Oversized thin headline with the second line dimmed and right-aligned; tag pills above it.
-- Interaction animation: pointer-aware hero strand, investigation replay with linked citations,
-  pointer-following glow, statement words lighting up, stat count-up, hover/tap practice columns.
+- Interaction animation: logo that sways and leans toward the pointer, scroll camera that visits one lit seam per
+  investigation step (violet records, amber variance, cyan analyst), investigation replay with linked citations,
+  pointer-following glow, hover/tap practice columns.
   Every animation must have a one-line reason in `script.js` and respect `prefers-reduced-motion`.
 - Hero supporting copy: Yona's 33-word version is approved (overrides the 20-word cap).
 - Shared `style.css` + `script.js` across pages (overrides "single HTML file") so the case pages match.
@@ -96,7 +97,7 @@ chronyx-website/
 - NO pure black (#000) or pure white (#fff) backgrounds/text
 - NO bright neon cyan/purple/pink gradients as primary design
 - NO glassmorphism on every element
-- NO floating 3D shapes (cubes, spheres, toruses); the hero strand is the one approved 3D-style visual
+- NO floating 3D shapes (cubes, spheres, toruses); the Möbius logo is the one approved 3D visual
 - NO particle effects or mesh gradient backgrounds (the single violet glow under the work panel is approved)
 - NO hover glow effects on every card
 - NO center-aligned everything — use asymmetric layouts
