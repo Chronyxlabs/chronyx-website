@@ -9,16 +9,15 @@ Static HTML/CSS/JS site — no frameworks, no build tools. Deploy to Cloudflare 
 - **Domain:** chronyxlabs.com
 - **Style:** Minimalis, futuristic, high-tech, premium
 - **Logo symbol:** Teardrop/infinity cyan gradient shape
-- **Colors:**
-  - Primary background: #0A0B0D (near-black) — NOT pure black
-  - Accent 1: cyan #4FD1DD — analyst review / human decision only
-  - Accent 2: warm amber #F0A24A — the discrepancy the agent finds only
-  - Text: #F2F3F3 — NOT pure white
-  - Muted text: #8892a0
-  - Surface/card: #12131a
-  - Border: #1e2030
-- **Typography:** Inter (Google Fonts), weights 400-500 for headlines (NEVER 700+), letter-spacing -2px to -4px on large text
-- **Logo assets in `assets/` folder**
+- **Source of truth:** `CHRONYX_BRAND_GUIDELINES.md` (colour §12, type §14). It wins over anything below. (Yona, 2026-12-01, CHR-8: "design different with Chronyx Labs brand")
+- **Colors (brand palette):**
+  - Background: Chronyx Obsidian #090B10. Panels: Deep Space Navy #11182A
+  - Text: Chronyx White #F7F9FC. Secondary text and lines: Orbital Silver #B8C2D1
+  - Quantum Violet #7A5CFF: brand energy only (hero strand, stage glow, active and open states)
+  - Temporal Cyan #55DFFF: analyst review / human decision only
+  - Alert Amber #F4B860: the discrepancy the agent finds only
+  - Gradient #7A5CFF to #55DFFF: limited use (open practice column line)
+- **Typography:** Space Grotesk 500 for headings and key numbers, Inter 400-500 for body, IBM Plex Mono for data labels. Letter-spacing -2px to -4px on large text
 
 ## Tagline
 **Primary:** "AI for Everyone"
@@ -40,8 +39,8 @@ Static HTML/CSS/JS site — no frameworks, no build tools. Deploy to Cloudflare 
 ## Design Direction (decided by Yona, 2026-12-01, CHR-8)
 The homepage follows Yona's uploaded references (robot/evolute page, DNA video, purple column video).
 **A reference Yona uploads wins over the generic rules below.** Specifically allowed now:
-- Two accents with fixed meanings: amber = discrepancy, cyan = analyst review. Nothing else gets colour.
-- The hero canvas strand (a 3D-style double helix drawn in the browser) and the warm glow under the work panel.
+- Brand colours with fixed meanings: violet = brand energy, amber = discrepancy, cyan = analyst review. Nothing else gets colour.
+- The hero canvas strand (a 3D-style double helix drawn in the browser) and the violet glow under the work panel.
 - Oversized thin headline with the second line dimmed and right-aligned; tag pills above it.
 - Interaction animation: pointer-aware hero strand, investigation replay with linked citations,
   pointer-following glow, statement words lighting up, stat count-up, hover/tap practice columns.
@@ -51,11 +50,11 @@ The homepage follows Yona's uploaded references (robot/evolute page, DNA video, 
 Still forbidden: made-up numbers or client logos, particle fields, neon gradients as background, fake features.
 
 ## Design Requirements
-- **Dark theme** — warm near-black backgrounds, NEVER pure #000
+- **Dark theme** — Chronyx Obsidian #090B10 background, NEVER pure #000
 - **Responsive** — mobile-first
 - **Smooth scroll** — between sections
 - **Asymmetric layouts** — alternating left/right, NOT everything centered
-- **Two accents, fixed meanings** — amber for the discrepancy, cyan for analyst review, nowhere else
+- **Brand colours, fixed meanings**: violet for brand energy, amber for the discrepancy, cyan for analyst review, nowhere else
 - **Tight letter-spacing** — -2px to -4px on large headlines
 - **Light font weights** — 400-500 for headlines, NOT 700-900
 - **Generous spacing** — each section breathes
@@ -98,7 +97,7 @@ chronyx-website/
 - NO bright neon cyan/purple/pink gradients as primary design
 - NO glassmorphism on every element
 - NO floating 3D shapes (cubes, spheres, toruses); the hero strand is the one approved 3D-style visual
-- NO particle effects or mesh gradient backgrounds (the single warm glow under the work panel is approved)
+- NO particle effects or mesh gradient backgrounds (the single violet glow under the work panel is approved)
 - NO hover glow effects on every card
 - NO center-aligned everything — use asymmetric layouts
 - NO three-equal-card feature rows
@@ -127,7 +126,7 @@ chronyx-website/
 - Authentic product demos over polished mockups
 - Asymmetric or editorial layouts
 - Muted, specific accent colors with a fixed meaning each
-- Near-black backgrounds with warm undertones
+- Obsidian and Deep Space Navy backgrounds from the brand guide
 - Near-white text, not pure white
 
 ### REQUIRED — Hero Discipline

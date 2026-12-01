@@ -59,8 +59,8 @@
   });
 
   /* ---------- Hero strand ----------
-     The procure-to-pay chain as a slowly turning double strand. Warm nodes are
-     records; the bright one is the mismatch. Moving the pointer turns the strand
+     The procure-to-pay chain as a slowly turning double strand. Violet nodes are
+     records, the amber one is the mismatch, the cyan one is analyst review. Moving the pointer turns the strand
      and names the record under it, so the visual explains itself on contact. */
 
   var c = document.getElementById('helix');
@@ -98,14 +98,14 @@
       var segs = [], nodes = [];
 
       for (var s = 0; s < 2; s++) for (var i = 0; i < 160; i++) {
-        (function (a, b) {
+        (function (a, b, s) {
           segs.push({ z: (a.d + b.d) / 2, f: function () {
             var z = (a.d + b.d) / 2, fade = fadeAt(a.x);
-            x.strokeStyle = 'rgba(' + (z > 0 ? '206,212,222' : '120,128,140') + ',' + (0.16 + 0.5 * (z + 1) / 2) * fade + ')';
+            x.strokeStyle = (s === 0 ? 'rgba(' + (z > 0 ? '150,128,255' : '84,70,170') : 'rgba(' + (z > 0 ? '196,184,255' : '96,86,160')) + ',' + (0.16 + 0.5 * (z + 1) / 2) * fade + ')';
             x.lineWidth = (2 + 5 * (z + 1) / 2) * a.k; x.lineCap = 'round';
             x.beginPath(); x.moveTo(a.x, a.y); x.lineTo(b.x, b.y); x.stroke();
           } });
-        })(P(i / 160 - 0.5, s), P((i + 1) / 160 - 0.5, s));
+        })(P(i / 160 - 0.5, s), P((i + 1) / 160 - 0.5, s), s);
       }
 
       for (var j = 0; j < N; j++) {
@@ -114,15 +114,16 @@
           if (j % 3 === 0) nodes.push({ j: j, x: m.x, y: m.y, fade: fadeAt(A.x) });
           segs.push({ z: (A.d + B.d) / 2 - 0.01, f: function () {
             var fade = fadeAt(A.x);
-            x.strokeStyle = 'rgba(140,147,160,' + 0.22 * fade + ')'; x.lineWidth = 1.4;
+            x.strokeStyle = 'rgba(184,194,209,' + 0.2 * fade + ')'; x.lineWidth = 1.4;
             x.beginPath(); x.moveTo(A.x, A.y); x.lineTo(B.x, B.y); x.stroke();
             if (j % 3 === 0) {
               var hit = (j === 12), on = (j === hover), r = hit ? 7 : (on ? 5 : 3.2), glow = r * (hit ? 7 : 5);
               var g = x.createRadialGradient(m.x, m.y, 0, m.x, m.y, glow);
-              g.addColorStop(0, 'rgba(240,162,74,' + (hit || on ? 0.55 : 0.28) * fade + ')');
-              g.addColorStop(1, 'rgba(240,162,74,0)');
+              var rgb = hit ? '244,184,96' : (j === 21 ? '85,223,255' : '122,92,255');
+              g.addColorStop(0, 'rgba(' + rgb + ',' + (hit || on ? 0.55 : 0.3) * fade + ')');
+              g.addColorStop(1, 'rgba(' + rgb + ',0)');
               x.fillStyle = g; x.beginPath(); x.arc(m.x, m.y, glow, 0, 6.283); x.fill();
-              x.fillStyle = 'rgba(255,196,128,' + (hit || on ? 1 : 0.8) * fade + ')';
+              x.fillStyle = 'rgba(' + (hit ? '255,214,150' : (j === 21 ? '160,236,255' : '196,184,255')) + ',' + (hit || on ? 1 : 0.85) * fade + ')';
               x.beginPath(); x.arc(m.x, m.y, r, 0, 6.283); x.fill();
             }
           } });
@@ -146,11 +147,11 @@
           x.font = '500 12px "IBM Plex Mono", ui-monospace, monospace';
           var tw = x.measureText(label).width, lx = pick.x + 16, ly = pick.y - 28;
           if (lx + tw + 20 > W) lx = pick.x - tw - 36;
-          x.fillStyle = 'rgba(10,11,13,.86)';
-          x.strokeStyle = pick.j === 12 ? 'rgba(240,162,74,.8)' : (pick.j === 21 ? 'rgba(79,209,221,.8)' : 'rgba(242,243,243,.25)');
+          x.fillStyle = 'rgba(9,11,16,.88)';
+          x.strokeStyle = pick.j === 12 ? 'rgba(244,184,96,.8)' : (pick.j === 21 ? 'rgba(85,223,255,.8)' : 'rgba(122,92,255,.6)');
           x.lineWidth = 1;
           x.beginPath(); x.rect(lx, ly, tw + 20, 26); x.fill(); x.stroke();
-          x.fillStyle = pick.j === 12 ? '#F0A24A' : (pick.j === 21 ? '#4FD1DD' : '#F2F3F3');
+          x.fillStyle = pick.j === 12 ? '#F4B860' : (pick.j === 21 ? '#55DFFF' : '#F7F9FC');
           x.fillText(label, lx + 10, ly + 17);
         }
       }
