@@ -1,5 +1,5 @@
 /* Chronyx logo as a machined object (CHR-8 mockup).
-   The teardrop symbol is built as a segmented metal tube with lit collars, drawn in raw WebGL.
+   The teardrop symbol is built as a Möbius band (one half twist) with lit collars, drawn in raw WebGL.
    Scrolling through the scene moves the camera from the whole logo to close-ups of the collars,
    one per step of an investigation: violet collars = records, amber = the variance, cyan = analyst review.
    No libraries. No scroll listener: one rAF loop reads the section position while the scene is on screen. */
@@ -39,19 +39,30 @@
     var cl = Math.cos(LEAN), sl = Math.sin(LEAN);
     return [x * cl - y * sl, x * sl + y * cl, z];
   }
-  var SEGS = 14, R = 0.13, NU = 420, NV = 32;
+  /* Möbius band: a flat, machined ribbon swept along the teardrop with one half twist.
+     After one lap the cross-section has turned 180 degrees, so the band has one face and one edge. */
+  var SEGS = 14, R = 1, NU = 480, NV = 48, HW = 0.23, HT = 0.034, TWIST0 = Math.PI / 4;
   function frame(t) {
     var p = curve(t), T = norm(sub(curve(t + 1e-3), curve(t - 1e-3)));
     var Z = [0, 0, 1], B = norm(sub(Z, mul(T, dot(T, Z)))), N = cross(B, T);
     return { p: p, T: T, N: N, B: B };
   }
+  // rounded-rectangle profile (superellipse), with outward 2D normals
+  function prof(a) {
+    var c = Math.cos(a), s = Math.sin(a), e = .22;
+    var x = Math.sign(c) * Math.pow(Math.abs(c), e) * HW, y = Math.sign(s) * Math.pow(Math.abs(s), e) * HT;
+    var nx = Math.sign(c) * Math.pow(Math.abs(c), 2 - e) / HW, ny = Math.sign(s) * Math.pow(Math.abs(s), 2 - e) / HT, l = Math.hypot(nx, ny) || 1;
+    return [x, y, nx / l, ny / l];
+  }
 
-  var pos = [], dir = [], uv = [], idx = [];
+  var pos = [], ow = [], oh = [], nrm = [], uv = [], idx = [];
   for (var i = 0; i <= NU; i++) {
-    var u = i / NU, f = frame(u * Math.PI * 2);
+    var u = i / NU, t = u * Math.PI * 2, f = frame(t), ph = t / 2 + TWIST0;
+    var e1 = add(mul(f.N, Math.cos(ph)), mul(f.B, Math.sin(ph))), e2 = add(mul(f.N, -Math.sin(ph)), mul(f.B, Math.cos(ph)));
     for (var j = 0; j <= NV; j++) {
-      var a = j / NV * Math.PI * 2, d = add(mul(f.N, Math.cos(a)), mul(f.B, Math.sin(a)));
-      pos.push(f.p[0], f.p[1], f.p[2]); dir.push(d[0], d[1], d[2]); uv.push(u, j / NV);
+      var q = prof(j / NV * Math.PI * 2), w = mul(e1, q[0]), h = mul(e2, q[1]), n = norm(add(mul(e1, q[2]), mul(e2, q[3])));
+      pos.push(f.p[0], f.p[1], f.p[2]); ow.push(w[0], w[1], w[2]); oh.push(h[0], h[1], h[2]); nrm.push(n[0], n[1], n[2]);
+      uv.push(u, j / NV);
     }
   }
   for (i = 0; i < NU; i++) for (j = 0; j < NV; j++) {
@@ -73,15 +84,16 @@
 
   /* ---------- shaders ---------- */
   var VS = [
-    'attribute vec3 aP; attribute vec3 aD; attribute vec2 aUV;',
+    'attribute vec3 aP; attribute vec3 aW; attribute vec3 aH; attribute vec3 aD; attribute vec2 aUV;',
     'uniform mat4 uM, uV, uP; uniform float uR, uSegs;',
     'varying vec3 vN, vW; varying vec2 vUV; varying float vCol, vK;',
     'void main(){',
     '  float k = aUV.x * uSegs; float f = fract(k); float d = min(f, 1.0 - f);',
-    '  float collar = 1.0 - smoothstep(0.012, 0.02, d);',
-    '  float groove = (1.0 - smoothstep(0.02, 0.03, d)) - collar;',
-    '  float r = uR * (1.0 + collar * 0.13 - groove * 0.12);',
-    '  vec3 w = (uM * vec4(aP + aD * r, 1.0)).xyz;',
+    '  float collar = 1.0 - smoothstep(0.009, 0.015, d);',
+    '  float groove = (1.0 - smoothstep(0.015, 0.022, d)) - collar;',
+    '  /* collars are raised ribs across the band: a little wider, much thicker */',
+    '  vec3 off = aW * uR * (1.0 + collar * 0.04 - groove * 0.02) + aH * uR * (1.0 + collar * 1.1 - groove * 0.3);',
+    '  vec3 w = (uM * vec4(aP + off, 1.0)).xyz;',
     '  vN = mat3(uM) * aD; vW = w; vUV = aUV; vCol = collar; vK = floor(k + 0.5);',
     '  gl_Position = uP * uV * vec4(w, 1.0);',
     '}'].join('\n');
@@ -108,11 +120,14 @@
     '  c += mix(vec3(.05,.06,.12), vec3(.28,.22,.6), n.y*.5+.5) * fres * .8;',
     '  /* machined rings: fine lathe lines on the sleeves */',
     '  c *= .92 + .08*sin(vUV.x*uSegs*90.);',
-    '  /* light strip: dashed cyan line along one side of each sleeve, like the reference */',
-    '  float side = abs(fract(vUV.y + .08) - .5);',
-    '  float strip = (1.0 - smoothstep(.015,.03,abs(side-.25))) * step(.55, fract(vUV.x*uSegs*10.)) * step(.5, fract(vUV.x*uSegs*.5)) * (1.0 - vCol);',
-    '  float flick = .75 + .25*sin(uTime*2.0 + vUV.x*40.);',
-    '  c += vec3(.25,.6,1.) * strip * .45 * flick;',
+    '  /* light strip: a dashed cyan line on the rim. A Mobius band has one edge, so it runs the full loop twice. */',
+    '  float rim = min(min(vUV.y, 1.0 - vUV.y), abs(vUV.y - .5));',
+    '  float line = (1.0 - smoothstep(.012,.03,rim)) * (1.0 - vCol);',
+    '  /* one pulse travels the edge: the far rim is the same edge one lap later */',
+    '  float lap = abs(vUV.y - .5) < .25 ? 1.0 : 0.0;',
+    '  float sEdge = (vUV.x + lap) * .5;',
+    '  float pulse = pow(1.0 - fract(sEdge - uTime*.045), 10.0);',
+    '  c += vec3(.25,.65,1.) * line * (.18 + 1.1*pulse);',
     '  float lvl; vec3 rc = roleCol(vK, lvl);',
     '  c = mix(c, rc * lvl * (.75 + .5*fres) + c*.15, vCol);',
     '  gl_FragColor = vec4(c, 1.0);',
@@ -141,7 +156,7 @@
   try { P1 = prog(VS, FS); P2 = prog(GVS, GFS); } catch (e) { console.error(e); document.documentElement.classList.add('no-gl'); showAllText(); return; }
   var ext = gl.getExtension('OES_element_index_uint');
   function buf(data, kind) { var b = gl.createBuffer(); gl.bindBuffer(kind || gl.ARRAY_BUFFER, b); gl.bufferData(kind || gl.ARRAY_BUFFER, data, gl.STATIC_DRAW); return b; }
-  var bP = buf(new Float32Array(pos)), bD = buf(new Float32Array(dir)), bUV = buf(new Float32Array(uv));
+  var bP = buf(new Float32Array(pos)), bW = buf(new Float32Array(ow)), bH = buf(new Float32Array(oh)), bD = buf(new Float32Array(nrm)), bUV = buf(new Float32Array(uv));
   var bI = buf(ext ? new Uint32Array(idx) : new Uint16Array(idx), gl.ELEMENT_ARRAY_BUFFER);
   var gP = buf(new Float32Array(cpos)), gC = buf(new Float32Array(ccol)), gR = buf(new Float32Array(crole));
   function attr(p, name, b, n) { var l = gl.getAttribLocation(p, name); if (l < 0) return; gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, n, gl.FLOAT, false, 0, 0); }
@@ -202,8 +217,8 @@
     var M = m4mul(rotX(.12 + py * .14 * (1 - focus * .6)), rotY(spin + px * .25 * (1 - focus * .6)));
 
     // hero framing: whole logo, offset right on desktop
-    var overview = { eye: [0, .05, narrow ? 6.6 : 4.9], at: [0, 0, 0] };
-    var s1 = shot(FOCUS.records, M, 2.3, -.35), s2 = shot(FOCUS.variance, M, 1.5, .4), s3 = shot(FOCUS.analyst, M, 1.8, .7);
+    var overview = { eye: [0, .05, narrow ? 7.2 : 5.9], at: [0, 0, 0] };
+    var s1 = shot(FOCUS.records, M, 3.0, -.35), s2 = shot(FOCUS.variance, M, 2.2, .4), s3 = shot(FOCUS.analyst, M, 2.5, .7);
     var keys = [[0, overview], [.2, s1], [.46, s2], [.72, s3], [1, s3]];
     var a = keys[0], b = keys[1];
     for (var i = 0; i < keys.length - 1; i++) if (p >= keys[i][0]) { a = keys[i]; b = keys[i + 1]; }
@@ -219,14 +234,14 @@
     var V = lookAt(eye, at, [0, 1, 0]);
     var Pm = persp(narrow ? .78 : .62, W / H, .05, 40);
     // desktop: push the object right so the copy has the left half; mobile: lift it above the copy
-    var sx = narrow ? 0 : lerp(-.52, -.32, focus), sy = narrow ? lerp(-.42, -.25, focus) : 0;
+    var sx = narrow ? 0 : lerp(-.68, -.34, focus), sy = narrow ? lerp(-.42, -.25, focus) : 0;
     Pm[8] = sx; Pm[9] = sy;
 
     gl.viewport(0, 0, W, H);
     gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     gl.enable(gl.DEPTH_TEST); gl.disable(gl.BLEND);
     gl.useProgram(P1);
-    attr(P1, 'aP', bP, 3); attr(P1, 'aD', bD, 3); attr(P1, 'aUV', bUV, 2);
+    attr(P1, 'aP', bP, 3); attr(P1, 'aW', bW, 3); attr(P1, 'aH', bH, 3); attr(P1, 'aD', bD, 3); attr(P1, 'aUV', bUV, 2);
     gl.uniformMatrix4fv(U(P1, 'uM'), false, M); gl.uniformMatrix4fv(U(P1, 'uV'), false, V); gl.uniformMatrix4fv(U(P1, 'uP'), false, Pm);
     gl.uniform1f(U(P1, 'uR'), R); gl.uniform1f(U(P1, 'uSegs'), SEGS); gl.uniform1f(U(P1, 'uTime'), (now - t0) / 1000);
     gl.uniform3fv(U(P1, 'uEye'), eye); gl.uniform4fv(U(P1, 'uHi'), hi);

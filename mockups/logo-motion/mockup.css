@@ -1,11 +1,7 @@
-/* Mockup (CHR-8): logo motion + de-slopped type and layout.
-   Overrides /style.css. One family (Archivo) for display and text; Plex Mono only inside data. */
-:root{
-  --font:Archivo,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-  --display:Archivo,-apple-system,sans-serif;
-}
+/* Mockup (CHR-8): Möbius logo motion + de-slopped layout.
+   Overrides /style.css. Brand type: Space Grotesk for headings, Inter for text, Plex Mono only inside data. */
 body.mock{font-size:16.5px;line-height:1.55}
-.brand{font-family:var(--font);letter-spacing:-.01em;font-size:1rem}
+.brand{letter-spacing:-.01em;font-size:1rem}
 .nav{background:transparent;position:fixed;inset:0 0 auto 0}
 .nav::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,11,16,.9),rgba(9,11,16,0));pointer-events:none}
 .nav__in{position:relative}
@@ -33,7 +29,7 @@ body.mock{font-size:16.5px;line-height:1.55}
 
 .steps{list-style:none;margin:0;padding:0}
 .step{top:50%;transform:translateY(-50%);max-width:30rem;opacity:0}
-.step h2{margin:.9rem 0 0;font-weight:500;font-size:clamp(1.9rem,3.2vw,3rem);line-height:1.02;letter-spacing:-.035em}
+.step h2{font-family:var(--display);margin:.9rem 0 0;font-weight:500;font-size:clamp(1.9rem,3.2vw,3rem);line-height:1.02;letter-spacing:-.035em}
 .step p:last-child{margin-top:1rem;color:var(--muted);max-width:40ch}
 .step__data{font-family:var(--mono);font-size:.8rem;color:#A99BFF}
 .step__data--warm{color:var(--warm)} .step__data--cyan{color:var(--accent)}
