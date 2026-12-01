@@ -1,198 +1,348 @@
-/* Chronyx Labs - chronyxlabs.com
-   Mobile nav, capability accordion, scroll spy, reveal-on-scroll,
-   Mobius hero canvas, and contact form validation. */
+/* Chronyx Labs · chronyxlabs.com
+   Mobile nav, scroll spy, reveal on entry, the hero strand (pointer-aware),
+   stat count-up, statement word lighting, the investigation replay with
+   linked citations, practice columns, and contact form validation.
+   No scroll listeners: everything scroll-driven uses IntersectionObserver. */
 
 (function () {
   'use strict';
 
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var hasIO = 'IntersectionObserver' in window;
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
   /* ---------- Mobile navigation ---------- */
 
-  var toggle = document.querySelector('.nav__toggle');
+  var toggle = $('.nav__toggle');
   var menu = document.getElementById('nav-menu');
-
   if (toggle && menu) {
     toggle.addEventListener('click', function () {
       var open = toggle.getAttribute('aria-expanded') === 'true';
       toggle.setAttribute('aria-expanded', String(!open));
       menu.hidden = open;
     });
-
     menu.addEventListener('click', function (e) {
-      if (e.target.closest('a')) {
-        toggle.setAttribute('aria-expanded', 'false');
-        menu.hidden = true;
-      }
+      if (e.target.closest('a')) { toggle.setAttribute('aria-expanded', 'false'); menu.hidden = true; }
     });
   }
 
-  /* ---------- Scroll spy on the desktop nav ---------- */
+  /* ---------- Scroll spy ---------- */
 
-  var navLinks = Array.prototype.slice.call(document.querySelectorAll('[data-nav]'));
-
-  if (navLinks.length && 'IntersectionObserver' in window) {
-    var sections = navLinks
-      .map(function (link) { return document.getElementById(link.dataset.nav); })
-      .filter(Boolean);
-
+  var navLinks = $$('[data-nav]');
+  if (navLinks.length && hasIO) {
     var spy = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        navLinks.forEach(function (link) {
-          link.classList.toggle('is-active', link.dataset.nav === entry.target.id);
-        });
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        navLinks.forEach(function (a) { a.classList.toggle('on', a.dataset.nav === en.target.id); });
       });
-    }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
-
-    sections.forEach(function (section) { spy.observe(section); });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    navLinks.forEach(function (a) { var t = document.getElementById(a.dataset.nav); if (t) spy.observe(t); });
   }
 
-  /* ---------- Reveal on scroll ---------- */
+  /* ---------- Run once when an element enters view ---------- */
 
-  var reveals = Array.prototype.slice.call(document.querySelectorAll('[data-reveal]'));
-
-  if (reveals.length) {
-    if (reduced || !('IntersectionObserver' in window)) {
-      reveals.forEach(function (el) { el.classList.add('is-visible'); });
-    } else {
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (!entry.isIntersecting) return;
-          entry.target.classList.add('is-visible');
-          io.unobserve(entry.target);
-        });
-      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.04 });
-
-      reveals.forEach(function (el) { io.observe(el); });
-    }
+  function onView(el, fn, margin) {
+    if (!el) return;
+    if (!hasIO) { fn(el); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { io.unobserve(en.target); fn(en.target); } });
+    }, { rootMargin: margin || '0px 0px -10% 0px', threshold: 0.05 });
+    io.observe(el);
   }
 
-  /* ---------- Hero canvas: a Mobius band, one slow rotation ---------- */
+  /* ---------- Reveal on entry ---------- */
 
-  var canvas = document.getElementById('hero-canvas');
+  $$('[data-reveal]').forEach(function (el) {
+    if (reduced) { el.classList.add('is-visible'); return; }
+    onView(el, function (t) { t.classList.add('is-visible'); });
+  });
 
-  if (canvas && canvas.getContext) {
-    var ctx = canvas.getContext('2d');
+  /* ---------- Hero strand ----------
+     The procure-to-pay chain as a slowly turning double strand. Warm nodes are
+     records; the bright one is the mismatch. Moving the pointer turns the strand
+     and names the record under it, so the visual explains itself on contact. */
+
+  var c = document.getElementById('helix');
+  if (c && c.getContext) {
+    var x = c.getContext('2d');
+    var hero = c.closest('.hero') || c.parentNode;
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
-    var size = { w: 0, h: 0 };
-    var raf = null;
+    var W = 0, H = 0, raf = null, ph = 0.9, last = 0, visible = true;
+    var tilt = 0, tiltTo = 0, speed = 1, speedTo = 1;
+    var ptr = null, hover = -1;
+    var LABELS = {
+      0: 'PR-1180 · requisition', 3: 'PO-7781 · 1,000 units', 6: 'GR-2291 · 600 received',
+      9: 'GR-2307 · 340 received', 12: 'Variance · Rp 6,720,000', 15: 'INV-5530 · 1,000 billed',
+      18: 'PP-0412 · payment proposal', 21: 'Analyst review', 24: 'Payment run'
+    };
 
-    function fit() {
-      var rect = canvas.getBoundingClientRect();
-      if (!rect.width) return;
-      canvas.width = Math.round(rect.width * dpr);
-      canvas.height = Math.round(rect.height * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      size = { w: rect.width, h: rect.height };
-    }
+    var fit = function () {
+      var r = c.getBoundingClientRect();
+      W = r.width; H = r.height;
+      c.width = Math.round(W * dpr); c.height = Math.round(H * dpr);
+      x.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
 
-    var TAU = Math.PI * 2;
-    var TILT = 0.62;
-
-    function render(a) {
-      if (!size.w) return;
-
-      var w = size.w;
-      var h = size.h;
-      var cx = w / 2;
-      var cy = h / 2;
-      var R = Math.min(w, h) * 0.31;
-      var band = R * 0.36;
-
-      ctx.clearRect(0, 0, w, h);
-      ctx.lineCap = 'round';
-
-      function project(x, y, z) {
-        var X = x * Math.cos(a) + z * Math.sin(a);
-        var Z = -x * Math.sin(a) + z * Math.cos(a);
-        var Y = y * Math.cos(TILT) - Z * Math.sin(TILT);
-        var depth = y * Math.sin(TILT) + Z * Math.cos(TILT);
-        var k = 1 + depth / (R * 7);
-        return [cx + X * k, cy + Y * k, k];
-      }
-
-      function point(u, v) {
-        var rr = R + v * band * Math.cos(u / 2);
-        return project(rr * Math.cos(u), rr * Math.sin(u), v * band * Math.sin(u / 2));
-      }
-
-      var RIBS = 90;
-      for (var i = 0; i < RIBS; i++) {
-        var u = (i / RIBS) * TAU;
-        var p1 = point(u, -1);
-        var p2 = point(u, 1);
-        var depth = (p1[2] + p2[2]) / 2;
-        var alpha = Math.max(0.03, Math.min(0.22, (depth - 0.86) * 1.4));
-        ctx.strokeStyle = 'rgba(122,92,255,' + alpha.toFixed(3) + ')';
-        ctx.lineWidth = 1;
-        ctx.beginPath();
-        ctx.moveTo(p1[0], p1[1]);
-        ctx.lineTo(p2[0], p2[1]);
-        ctx.stroke();
-      }
-
-      [-1, 1].forEach(function (v) {
-        ctx.beginPath();
-        var N = 300;
-        for (var i = 0; i <= N; i++) {
-          var p = point((i / N) * TAU, v);
-          if (i) ctx.lineTo(p[0], p[1]);
-          else ctx.moveTo(p[0], p[1]);
-        }
-        ctx.strokeStyle = 'rgba(184,194,209,0.26)';
-        ctx.lineWidth = 1;
-        ctx.stroke();
-      });
-
-      for (var n = 0; n < 5; n++) {
-        var uu = ((a * 2.4 + (n / 5) * TAU) % TAU + TAU) % TAU;
-        var node = point(uu, Math.sin(a * 1.3 + n) * 0.85);
-        var na = Math.max(0.2, Math.min(0.9, (node[2] - 0.86) * 4));
-        ctx.fillStyle = 'rgba(85,223,255,' + na.toFixed(3) + ')';
-        ctx.beginPath();
-        ctx.arc(node[0], node[1], 2.1, 0, TAU);
-        ctx.fill();
-      }
-    }
-
-    fit();
-    var t0 = 0;
-    var base = 0.6;
-    var angle = 0.6;
-
-    function draw() { render(angle); }
-
-    // Repaint on resize, including when motion is reduced and the loop is off.
-    window.addEventListener('resize', function () { fit(); draw(); });
-    draw();
-
-    if (!reduced) {
-      // Pause the loop when the hero scrolls out of view.
-      var loop = function (t) {
-        if (!t0) t0 = t;
-        angle = base + (t - t0) * 0.00028;
-        render(angle);
-        raf = requestAnimationFrame(loop);
+    var draw = function (p) {
+      if (!W) return;
+      x.clearRect(0, 0, W, H);
+      var N = 26, ax = -0.42 + tilt, len = Math.hypot(W, H) * 0.95, R = Math.min(W, H) * 0.17;
+      var cx = W * 0.55, cy = H * 0.46, ca = Math.cos(ax), sa = Math.sin(ax);
+      var P = function (t, s) {
+        var a = t * Math.PI * 5.2 + p + s * Math.PI, d = Math.cos(a);
+        var along = t * len, off = Math.sin(a) * R, k = 1 + d * 0.18;
+        return { x: cx + along * ca - off * sa * k, y: cy + along * sa + off * ca * k, d: d, k: k };
       };
-      raf = requestAnimationFrame(loop);
+      var fadeAt = function (px) { return 1 - Math.min(1, Math.abs((px - W * 0.55) / (W * 0.75))); };
+      var segs = [], nodes = [];
 
-      if ('IntersectionObserver' in window) {
-        new IntersectionObserver(function (entries) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting && raf === null) {
-              t0 = 0; // resume from the current angle rather than jumping
-              base = angle;
-              raf = requestAnimationFrame(loop);
-            } else if (!entry.isIntersecting && raf !== null) {
-              cancelAnimationFrame(raf);
-              raf = null;
-            }
-          });
-        }, { threshold: 0 }).observe(canvas);
+      for (var s = 0; s < 2; s++) for (var i = 0; i < 160; i++) {
+        (function (a, b) {
+          segs.push({ z: (a.d + b.d) / 2, f: function () {
+            var z = (a.d + b.d) / 2, fade = fadeAt(a.x);
+            x.strokeStyle = 'rgba(' + (z > 0 ? '206,212,222' : '120,128,140') + ',' + (0.16 + 0.5 * (z + 1) / 2) * fade + ')';
+            x.lineWidth = (2 + 5 * (z + 1) / 2) * a.k; x.lineCap = 'round';
+            x.beginPath(); x.moveTo(a.x, a.y); x.lineTo(b.x, b.y); x.stroke();
+          } });
+        })(P(i / 160 - 0.5, s), P((i + 1) / 160 - 0.5, s));
       }
+
+      for (var j = 0; j < N; j++) {
+        (function (A, B, j) {
+          var m = { x: (A.x + B.x) / 2, y: (A.y + B.y) / 2 };
+          if (j % 3 === 0) nodes.push({ j: j, x: m.x, y: m.y, fade: fadeAt(A.x) });
+          segs.push({ z: (A.d + B.d) / 2 - 0.01, f: function () {
+            var fade = fadeAt(A.x);
+            x.strokeStyle = 'rgba(140,147,160,' + 0.22 * fade + ')'; x.lineWidth = 1.4;
+            x.beginPath(); x.moveTo(A.x, A.y); x.lineTo(B.x, B.y); x.stroke();
+            if (j % 3 === 0) {
+              var hit = (j === 12), on = (j === hover), r = hit ? 7 : (on ? 5 : 3.2), glow = r * (hit ? 7 : 5);
+              var g = x.createRadialGradient(m.x, m.y, 0, m.x, m.y, glow);
+              g.addColorStop(0, 'rgba(240,162,74,' + (hit || on ? 0.55 : 0.28) * fade + ')');
+              g.addColorStop(1, 'rgba(240,162,74,0)');
+              x.fillStyle = g; x.beginPath(); x.arc(m.x, m.y, glow, 0, 6.283); x.fill();
+              x.fillStyle = 'rgba(255,196,128,' + (hit || on ? 1 : 0.8) * fade + ')';
+              x.beginPath(); x.arc(m.x, m.y, r, 0, 6.283); x.fill();
+            }
+          } });
+        })(P(j / N - 0.5 + 0.5 / N, 0), P(j / N - 0.5 + 0.5 / N, 1), j);
+      }
+
+      segs.sort(function (a, b) { return a.z - b.z; }).forEach(function (sg) { sg.f(); });
+
+      // Name the record nearest the pointer.
+      hover = -1;
+      if (ptr) {
+        var best = 46, pick = null;
+        nodes.forEach(function (n) {
+          if (n.fade < 0.25) return;
+          var d = Math.hypot(n.x - ptr.x, n.y - ptr.y);
+          if (d < best) { best = d; pick = n; }
+        });
+        if (pick) {
+          hover = pick.j;
+          var label = LABELS[pick.j] || '';
+          x.font = '500 12px "IBM Plex Mono", ui-monospace, monospace';
+          var tw = x.measureText(label).width, lx = pick.x + 16, ly = pick.y - 28;
+          if (lx + tw + 20 > W) lx = pick.x - tw - 36;
+          x.fillStyle = 'rgba(10,11,13,.86)';
+          x.strokeStyle = pick.j === 12 ? 'rgba(240,162,74,.8)' : (pick.j === 21 ? 'rgba(79,209,221,.8)' : 'rgba(242,243,243,.25)');
+          x.lineWidth = 1;
+          x.beginPath(); x.rect(lx, ly, tw + 20, 26); x.fill(); x.stroke();
+          x.fillStyle = pick.j === 12 ? '#F0A24A' : (pick.j === 21 ? '#4FD1DD' : '#F2F3F3');
+          x.fillText(label, lx + 10, ly + 17);
+        }
+      }
+    };
+
+    var frame = function (t) {
+      if (last) ph += (t - last) * 0.00018 * speed;
+      last = t;
+      tilt += (tiltTo - tilt) * 0.06;
+      speed += (speedTo - speed) * 0.08;
+      draw(ph);
+      raf = requestAnimationFrame(frame);
+    };
+    var start = function () { if (raf === null && !reduced) { last = 0; raf = requestAnimationFrame(frame); } };
+    var stop = function () { if (raf !== null) { cancelAnimationFrame(raf); raf = null; } };
+
+    fit(); draw(ph);
+    window.addEventListener('resize', function () { fit(); draw(ph); });
+
+    // Pointer: tilt toward the pointer, slow down so the label is readable.
+    var move = function (e) {
+      var r = c.getBoundingClientRect();
+      ptr = { x: e.clientX - r.left, y: e.clientY - r.top };
+      var hr = hero.getBoundingClientRect();
+      tiltTo = ((e.clientY - hr.top) / hr.height - 0.5) * 0.22;
+      speedTo = 0.25;
+      if (reduced) draw(ph);
+    };
+    hero.addEventListener('pointermove', move);
+    hero.addEventListener('pointerdown', move);
+    hero.addEventListener('pointerleave', function () {
+      ptr = null; tiltTo = 0; speedTo = 1;
+      if (reduced) draw(ph);
+    });
+
+    start();
+    if (hasIO) {
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) { visible = en.isIntersecting; if (visible) start(); else stop(); });
+      }).observe(c);
     }
   }
+
+  /* ---------- Stat count-up ----------
+     Why: the figure resolves the way the agent's arithmetic does, from zero to the answer. */
+
+  $$('[data-count]').forEach(function (el) {
+    var to = parseFloat(el.dataset.count), dec = parseInt(el.dataset.dec || '0', 10);
+    var pre = el.dataset.pre || '', post = el.dataset.post || '';
+    if (reduced || isNaN(to)) return;
+    el.textContent = pre + (0).toFixed(dec) + post;
+    onView(el, function () {
+      var t0 = null, dur = 1100;
+      var tick = function (t) {
+        if (t0 === null) t0 = t;
+        var k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+        el.textContent = pre + (to * e).toFixed(dec) + post;
+        if (k < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }, '0px');
+  });
+
+  /* ---------- Statement: words light up line by line ---------- */
+
+  $$('[data-words] p').forEach(function (p) {
+    if (reduced || !hasIO) return;
+    var words = [];
+    var split = function (node) {
+      Array.prototype.slice.call(node.childNodes).forEach(function (n) {
+        if (n.nodeType === 3) {
+          var frag = document.createDocumentFragment();
+          n.textContent.split(/(\s+)/).forEach(function (part) {
+            if (!part) return;
+            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+            var w = document.createElement('span'); w.className = 'w'; w.textContent = part;
+            words.push(w); frag.appendChild(w);
+          });
+          node.replaceChild(frag, n);
+        } else if (n.nodeType === 1) { split(n); }
+      });
+    };
+    split(p);
+    var io = new IntersectionObserver(function (entries) {
+      var batch = entries.filter(function (en) { return en.isIntersecting; })
+        .map(function (en) { return en.target; })
+        .sort(function (a, b) { return words.indexOf(a) - words.indexOf(b); });
+      batch.forEach(function (w, i) {
+        io.unobserve(w);
+        setTimeout(function () { w.classList.add('on'); }, i * 45);
+      });
+    }, { rootMargin: '0px 0px -30% 0px' });
+    words.forEach(function (w) { io.observe(w); });
+  });
+
+  /* ---------- Investigation screen ----------
+     Replays the investigation in the order the agent works: gather, compute,
+     explain, then wait for the analyst. Citations and records light each other. */
+
+  $$('.screen[data-play]').forEach(function (screen) {
+    var status = $('[data-status]', screen);
+    var idle = status ? status.textContent : '';
+    var recs = $$('.recs li', screen);
+    var nums = $$('.nums div', screen);
+    var why = $$('.why, .act', screen);
+    var gate = $('.gate', screen);
+    var replay = $('.replay', screen);
+    var timers = [];
+    var all = [].concat(recs, nums, why, gate ? [gate] : []);
+
+    var later = function (ms, fn) { timers.push(setTimeout(fn, ms)); };
+    var say = function (txt) { if (status) status.textContent = txt; };
+
+    var finish = function () {
+      all.forEach(function (el) { el.classList.add('is-in'); });
+      screen.classList.remove('is-running'); screen.classList.add('is-done');
+      say('Waiting for analyst');
+    };
+
+    var run = function () {
+      timers.forEach(clearTimeout); timers = [];
+      if (reduced) { finish(); return; }
+      all.forEach(function (el) { el.classList.remove('is-in'); });
+      if (gate) gate.classList.remove('is-ask');
+      screen.classList.remove('is-done'); screen.classList.add('is-running');
+      var t = 150;
+      say('Gathering records');
+      recs.forEach(function (li) { later(t, function () { li.classList.add('is-in'); }); t += 260; });
+      t += 200; later(t, function () { say('Computing expected amount'); });
+      nums.forEach(function (row) { t += 320; later(t, function () { row.classList.add('is-in'); }); });
+      t += 380; later(t, function () { say('Explaining the variance'); });
+      why.forEach(function (el) { t += 380; later(t, function () { el.classList.add('is-in'); }); });
+      t += 200; later(t, function () { light('2,3', true); });
+      t += 900; later(t, function () { light('2,3', false); });
+      t += 200; later(t, function () {
+        if (gate) { gate.classList.add('is-in', 'is-ask'); }
+        screen.classList.remove('is-running'); screen.classList.add('is-done');
+        say('Waiting for analyst');
+      });
+    };
+
+    // Linked citations: hovering [2,3] lights receipts 2 and 3, and the other way round.
+    var cites = $$('[data-cite]', screen);
+    var light = function (ids, on) {
+      var list = String(ids).split(',');
+      recs.forEach(function (li) { if (list.indexOf(li.dataset.rec) > -1) li.classList.toggle('is-lit', on); });
+      cites.forEach(function (s) {
+        var mine = s.dataset.cite.split(',');
+        if (mine.some(function (m) { return list.indexOf(m) > -1; })) s.classList.toggle('is-lit', on);
+      });
+    };
+    cites.forEach(function (s) {
+      s.tabIndex = 0;
+      ['pointerenter', 'focus'].forEach(function (ev) { s.addEventListener(ev, function () { light(s.dataset.cite, true); }); });
+      ['pointerleave', 'blur'].forEach(function (ev) { s.addEventListener(ev, function () { light(s.dataset.cite, false); }); });
+    });
+    recs.forEach(function (li) {
+      li.addEventListener('pointerenter', function () { light(li.dataset.rec, true); });
+      li.addEventListener('pointerleave', function () { light(li.dataset.rec, false); });
+    });
+
+    if (replay) replay.addEventListener('click', run);
+    if (reduced || !hasIO) finish();
+    else { say(idle); onView(screen, run, '0px 0px -20% 0px'); }
+  });
+
+  /* ---------- Stage glow follows the pointer ---------- */
+
+  $$('.stage').forEach(function (stage) {
+    if (reduced) return;
+    stage.addEventListener('pointermove', function (e) {
+      var r = stage.getBoundingClientRect();
+      stage.style.setProperty('--gx', ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%');
+      stage.style.setProperty('--gy', ((e.clientY - r.top) / r.height * 100 + 25).toFixed(1) + '%');
+    });
+    stage.addEventListener('pointerleave', function () {
+      stage.style.removeProperty('--gx'); stage.style.removeProperty('--gy');
+    });
+  });
+
+  /* ---------- Practice columns: click, tap or Enter opens one ---------- */
+
+  $$('.cols').forEach(function (cols) {
+    var items = $$('.col', cols);
+    var open = function (col) { items.forEach(function (c2) { c2.classList.toggle('is-open', c2 === col); }); };
+    items.forEach(function (col) {
+      col.addEventListener('click', function () { open(col); });
+      col.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(col); }
+      });
+    });
+  });
 
   /* ---------- Contact form ---------- */
 
@@ -222,12 +372,12 @@
       }
     };
 
-    function show(field, message) {
+    var show = function (field, message) {
       field.err.textContent = message;
       field.err.hidden = !message;
       if (message) field.input.setAttribute('aria-invalid', 'true');
       else field.input.removeAttribute('aria-invalid');
-    }
+    };
 
     Object.keys(fields).forEach(function (key) {
       var field = fields[key];
@@ -238,7 +388,6 @@
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-
       var firstBad = null;
       Object.keys(fields).forEach(function (key) {
         var field = fields[key];
@@ -246,25 +395,18 @@
         show(field, message);
         if (message && !firstBad) firstBad = field.input;
       });
+      if (firstBad) { firstBad.focus(); return; }
 
-      if (firstBad) {
-        firstBad.focus();
-        return;
-      }
-
-      // TODO: point this at the real endpoint before launch.
-      // Until then the submission falls back to a prefilled email.
+      // No form backend yet: the message goes out as a prefilled email.
       var name = fields.name.input.value.trim();
       var email = fields.email.input.value.trim();
       var brief = fields.brief.input.value.trim();
       var mailto = document.getElementById('contact-mailto');
-
       if (mailto) {
         mailto.href = 'mailto:hello@chronyxlabs.com'
           + '?subject=' + encodeURIComponent('Conversation request from ' + name)
           + '&body=' + encodeURIComponent(name + '\n' + email + '\n\n' + brief);
       }
-
       form.hidden = true;
       done.hidden = false;
     });
