@@ -9,15 +9,15 @@ Static HTML/CSS/JS site — no frameworks, no build tools. Deploy to Cloudflare 
 - **Domain:** chronyxlabs.com
 - **Style:** Minimalis, futuristic, high-tech, premium
 - **Logo symbol:** Teardrop/infinity cyan gradient shape
-- **Colors:**
-  - Primary background: rgb(12,13,14) — NOT pure black
-  - Accent: muted teal #4fd1dd — ONE accent only, used sparingly
-  - Text: rgb(247,248,248) — NOT pure white
-  - Muted text: #8892a0
-  - Surface/card: #12131a
-  - Border: #1e2030
-- **Typography:** Inter (Google Fonts), weights 400-500 for headlines (NEVER 700+), letter-spacing -2px to -4px on large text
-- **Logo assets in `assets/` folder**
+- **Source of truth:** `CHRONYX_BRAND_GUIDELINES.md` (colour §12, type §14). It wins over anything below. (Yona, 2026-12-01, CHR-8: "design different with Chronyx Labs brand")
+- **Colors (brand palette):**
+  - Background: Chronyx Obsidian #090B10. Panels: Deep Space Navy #11182A
+  - Text: Chronyx White #F7F9FC. Secondary text and lines: Orbital Silver #B8C2D1
+  - Quantum Violet #7A5CFF: brand energy only (logo, stage glow, active and open states)
+  - Temporal Cyan #55DFFF: analyst review / human decision only
+  - Alert Amber #F4B860: the discrepancy the agent finds only
+  - Gradient #7A5CFF to #55DFFF: limited use (open practice column line)
+- **Typography:** Space Grotesk 500 for headings and key numbers, Inter 400-500 for body, IBM Plex Mono for data labels. Letter-spacing -2px to -4px on large text
 
 ## Tagline
 **Primary:** "AI for Everyone"
@@ -36,17 +36,31 @@ Static HTML/CSS/JS site — no frameworks, no build tools. Deploy to Cloudflare 
 3. About — Asymmetric (visual left, text right), real company description
 4. Contact — Info left, form right
 
+## Design Direction (decided by Yona, 2026-12-01, CHR-8)
+The homepage follows Yona's uploaded references (robot/evolute page, DNA video, purple column video).
+**A reference Yona uploads wins over the generic rules below.** Specifically allowed now:
+- Brand colours with fixed meanings: violet = brand energy, amber = discrepancy, cyan = analyst review. Nothing else gets colour.
+- The Chronyx logo as a solid Möbius band drawn in WebGL (home hero scroll scene, case page hero), and the violet glow under the work panel.
+- Oversized thin headline with the second line dimmed and right-aligned; tag pills above it.
+- Interaction animation: logo that sways and leans toward the pointer, scroll camera that visits one lit seam per
+  investigation step (violet records, amber variance, cyan analyst), investigation replay with linked citations,
+  pointer-following glow, hover/tap practice columns.
+  Every animation must have a one-line reason in `script.js` and respect `prefers-reduced-motion`.
+- Hero supporting copy: Yona's 33-word version is approved (overrides the 20-word cap).
+- Shared `style.css` + `script.js` across pages (overrides "single HTML file") so the case pages match.
+Still forbidden: made-up numbers or client logos, particle fields, neon gradients as background, fake features.
+
 ## Design Requirements
-- **Dark theme** — warm near-black backgrounds, NEVER pure #000
+- **Dark theme** — Chronyx Obsidian #090B10 background, NEVER pure #000
 - **Responsive** — mobile-first
 - **Smooth scroll** — between sections
 - **Asymmetric layouts** — alternating left/right, NOT everything centered
-- **ONE accent color** — muted teal, NOT bright neon cyan everywhere
+- **Brand colours, fixed meanings**: violet for brand energy, amber for the discrepancy, cyan for analyst review, nowhere else
 - **Tight letter-spacing** — -2px to -4px on large headlines
 - **Light font weights** — 400-500 for headlines, NOT 700-900
 - **Generous spacing** — each section breathes
 - **SVG icons** — inline, no external libraries
-- **Single HTML file** with inline CSS and JS
+- **Shared `style.css` and `script.js`**, one HTML file per page
 - **Performance** — no external dependencies except Google Fonts
 
 ## File Structure
@@ -83,8 +97,8 @@ chronyx-website/
 - NO pure black (#000) or pure white (#fff) backgrounds/text
 - NO bright neon cyan/purple/pink gradients as primary design
 - NO glassmorphism on every element
-- NO floating 3D shapes (cubes, spheres, toruses)
-- NO particle effects or mesh gradient backgrounds
+- NO floating 3D shapes (cubes, spheres, toruses); the Möbius logo is the one approved 3D visual
+- NO particle effects or mesh gradient backgrounds (the single violet glow under the work panel is approved)
 - NO hover glow effects on every card
 - NO center-aligned everything — use asymmetric layouts
 - NO three-equal-card feature rows
@@ -112,13 +126,13 @@ chronyx-website/
 - Generous, consistent section spacing
 - Authentic product demos over polished mockups
 - Asymmetric or editorial layouts
-- Muted, specific accent colors
-- Near-black backgrounds with warm undertones
+- Muted, specific accent colors with a fixed meaning each
+- Obsidian and Deep Space Navy backgrounds from the brand guide
 - Near-white text, not pure white
 
 ### REQUIRED — Hero Discipline
 - Max 2-line headline
-- Max 20-word subtext
+- Max 20-word subtext (exception: Yona's approved 33-word hero copy)
 - CTA visible without scroll
 - Max 4 text elements in hero
 - Top padding max pt-24

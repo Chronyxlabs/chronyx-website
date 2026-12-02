@@ -1,22 +1,25 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chronyx Labs · AI, automation and enterprise systems</title>
-<meta name="description" content="Chronyx Labs builds AI agents, automation, ERP and data systems for organisations whose processes have become too manual or fragmented.">
+<title>Chronyx Labs · AI agents for enterprise procurement</title>
+<meta name="description" content="AI agents that investigate invoice and payment discrepancies for procurement and accounts payable teams. The analyst keeps the decision.">
 <link rel="canonical" href="https://chronyxlabs.com/">
-<meta property="og:title" content="Chronyx Labs · Intelligence Beyond Time">
-<meta property="og:description" content="AI agents, intelligent automation, enterprise systems and data products.">
+<meta property="og:title" content="Chronyx Labs · AI agents for enterprise procurement">
+<meta property="og:description" content="AI agents that investigate invoice and payment discrepancies. The analyst keeps the decision.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://chronyxlabs.com/">
 <meta property="og:image" content="https://chronyxlabs.com/assets/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/svg+xml" href="assets/chronyx-favicon.svg">
+<meta name="theme-color" content="#090B10">
+<link rel="icon" type="image/svg+xml" href="/assets/chronyx-favicon.svg">
+<link rel="manifest" href="/site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500&family=Inter:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<script>document.documentElement.className='js'</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -26,236 +29,193 @@
   "logo": "https://chronyxlabs.com/assets/chronyx-symbol.svg",
   "email": "hello@chronyxlabs.com",
   "address": { "@type": "PostalAddress", "addressCountry": "ID" },
-  "description": "AI agents, intelligent automation, enterprise systems and data products.",
+  "description": "AI agents for enterprise procurement: invoice and payment discrepancy investigation, with the analyst keeping the decision.",
   "areaServed": "Worldwide"
 }
 </script>
 </head>
-<body>
+<body class="home">
 
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#top">Skip to content</a>
 
 <nav class="nav">
-  <div class="nav__inner wrap">
-    <a class="brand" href="#hero" aria-label="Chronyx Labs, home">
-      <svg class="brand__mark" width="26" height="26" viewBox="0 0 512 512" aria-hidden="true"><path d="M239.7 41.4C229.5 42.9 211.8 48.5 201.8 52.5C191.7 56.5 174.1 66.5 167.8 70.0C161.6 73.5 161.5 73.9 157.2 77.5C152.9 81.1 145.6 86.9 137.0 95.5C128.4 104.2 107.0 125.6 96.0 139.3C84.9 153.0 66.0 180.5 58.0 193.4C50.1 206.3 43.2 221.3 39.3 231.2C35.5 241.0 31.9 253.1 30.7 263.8C29.5 274.5 30.1 298.5 30.9 307.7C31.7 316.8 34.8 324.2 36.3 329.4C37.9 334.5 40.0 340.1 42.0 344.6C43.9 349.1 47.2 356.1 50.3 361.5C53.3 366.8 57.1 374.9 63.7 382.7C70.3 390.4 89.6 409.9 97.3 416.9C105.0 424.0 112.9 428.9 118.8 432.7C124.7 436.5 134.0 441.5 139.3 444.1C144.7 446.7 147.9 448.6 156.9 451.6C165.9 454.5 192.6 462.6 203.4 465.3C214.3 468.0 223.1 469.9 234.4 470.6C245.7 471.3 271.9 471.7 284.2 470.6C296.5 469.5 313.4 464.8 322.2 462.5C330.9 460.2 341.1 456.5 347.0 454.2C352.9 452.0 356.8 450.2 364.0 446.4C371.3 442.6 389.5 433.5 398.8 427.1C408.2 420.6 424.4 406.2 430.9 400.1C437.5 393.9 441.3 388.8 445.7 382.8C450.0 376.9 457.9 365.8 462.1 357.8C466.2 349.9 472.6 334.3 475.3 325.9C478.0 317.4 480.4 307.0 481.3 297.6C482.1 288.1 482.1 266.7 481.3 258.2C480.5 249.6 477.6 242.6 475.7 236.5C473.7 230.4 471.0 222.4 467.2 214.6C463.4 206.8 455.5 191.2 448.7 180.5C441.8 169.8 424.5 146.9 418.0 138.4C411.5 130.0 408.1 126.2 402.3 120.1C396.5 113.9 382.4 99.9 376.3 94.2C370.2 88.6 364.6 84.1 358.7 79.8C352.9 75.5 342.3 67.8 334.7 63.6C327.2 59.4 313.0 52.9 304.6 49.8C296.2 46.8 283.6 42.7 274.5 41.6C265.4 40.4 249.9 39.9 239.7 41.4Z M262.7 100.0C267.2 100.8 277.1 103.1 283.1 105.8C289.0 108.5 298.9 114.5 305.1 119.2C311.3 124.0 321.8 133.7 327.6 139.6C333.5 145.5 341.2 153.7 347.0 161.3C352.8 168.8 364.6 187.1 368.8 193.6C373.1 200.1 374.1 201.7 377.1 207.6C380.1 213.6 387.6 229.8 390.2 236.1C392.8 242.4 394.8 249.1 395.7 252.7C396.6 256.2 396.2 259.4 396.7 261.5C397.1 263.5 398.4 263.5 398.7 267.3C399.0 271.0 399.6 282.5 398.8 288.5C398.1 294.4 394.8 304.9 393.2 309.8C391.6 314.7 389.3 319.8 387.4 323.6C385.5 327.3 383.0 331.9 379.6 336.5C376.2 341.0 368.2 351.3 363.4 356.2C358.6 361.1 350.8 367.4 345.3 371.4C339.8 375.4 330.6 381.4 324.1 384.8C317.6 388.3 306.8 393.2 299.0 395.9C291.1 398.6 274.6 402.7 268.2 404.2C261.7 405.7 256.2 406.5 252.8 406.8C249.4 407.2 247.1 407.3 244.0 406.8C240.9 406.4 236.7 405.8 230.4 403.9C224.1 401.9 206.1 395.9 198.8 392.9C191.5 389.9 183.6 385.8 178.1 382.5C172.6 379.2 164.7 373.9 159.2 369.3C153.8 364.6 143.7 354.5 139.2 349.2C134.7 344.0 129.9 336.3 127.1 331.7C124.3 327.0 120.8 319.3 119.3 315.9C117.8 312.6 117.2 310.6 116.3 307.5C115.5 304.4 113.6 300.5 113.2 294.1C112.7 287.7 112.9 267.1 113.0 261.8C113.1 256.5 112.8 259.4 113.7 256.2C114.5 253.0 116.7 244.7 119.0 238.9C121.2 233.2 125.0 223.7 129.9 215.1C134.8 206.5 147.8 186.3 154.2 177.2C160.7 168.0 169.4 157.2 176.1 149.7C182.8 142.2 195.9 129.3 202.1 123.9C208.3 118.4 215.5 113.5 220.6 110.6C225.8 107.7 234.8 104.5 239.0 103.0C243.3 101.5 247.6 100.6 250.9 100.2C254.3 99.8 258.2 99.2 262.7 100.0Z" fill="currentColor" fill-rule="evenodd"/></svg>
-      <span class="brand__word">CHRONYX</span>
+  <div class="wrap nav__in">
+    <a class="brand" href="#top" aria-label="Chronyx Labs, home">
+      <img src="/assets/chronyx-symbol.svg" alt="" width="22" height="22">
+      <span>Chronyx Labs</span>
     </a>
-
     <ul class="nav__links">
-      <li><a href="#services" data-nav="services">What we do</a></li>
       <li><a href="#work" data-nav="work">Work</a></li>
+      <li><a href="#services" data-nav="services">What we do</a></li>
       <li><a href="#about" data-nav="about">About</a></li>
+      <li><a href="#contact" data-nav="contact">Contact</a></li>
     </ul>
-
-    <a class="btn btn--primary btn--sm nav__cta" href="#contact">Start a conversation</a>
-
-    <button class="nav__toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-menu">
-      <span></span><span></span>
-    </button>
+    <div class="nav__end">
+      <a class="nav__cta" href="#contact">Start a conversation</a>
+      <button class="nav__toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-menu"><span></span><span></span></button>
+    </div>
   </div>
-
   <div class="nav__menu" id="nav-menu" hidden>
     <ul>
-      <li><a href="#services">What we do</a></li>
       <li><a href="#work">Work</a></li>
+      <li><a href="#services">What we do</a></li>
       <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
     </ul>
-    <a class="btn btn--primary btn--block" href="#contact">Start a conversation</a>
   </div>
 </nav>
 
-<main id="main">
+<main id="top">
 
-  <section class="hero" id="hero">
-    <div class="wrap hero__grid">
-      <div class="hero__copy">
-        <p class="eyebrow">Intelligence beyond time</p>
-        <h1 class="hero__title">Systems that think.<br>Technology that evolves.</h1>
-        <p class="lede">We turn slow, manual and fragmented processes into AI, automation and enterprise systems that people trust.</p>
-        <div class="btn-row">
-          <a class="btn btn--primary" href="#contact">Start a conversation</a>
-          <a class="btn btn--ghost" href="#services">See what we do</a>
+  <section class="scene" id="scene" aria-label="How a ProcureOps investigation runs">
+    <div class="scene__stage">
+      <canvas class="logo3d" data-logo3d="scene" aria-hidden="true"></canvas>
+      <img class="logo3d__fallback" src="/assets/chronyx-symbol.svg" alt="" width="512" height="512">
+
+      <div class="wrap scene__ui">
+        <div class="hero-copy" data-from="0" data-to=".16">
+          <h1 class="hero__title"><span>AI agents for</span><span class="l2">enterprise procurement</span></h1>
+          <p class="hero__lede">Chronyx Labs helps procurement and finance teams investigate invoice and payment discrepancies. Our agents gather the relevant records, explain what caused the discrepancy, and give analysts the evidence they need to decide what to do next.</p>
+          <div class="ctas">
+            <a class="btn btn--solid" href="#contact">Discuss your procurement workflow</a>
+            <a class="btn btn--text" href="/work/procureops/">Explore the ProcureOps case study <span class="arr" aria-hidden="true">&rarr;</span></a>
+          </div>
+        </div>
+
+        <ol class="scene__steps">
+          <li class="scene__step" data-from=".2" data-to=".44">
+            <p class="scene__data">PO-7781 &middot; GR-2291 &middot; GR-2307 &middot; INV-5530</p>
+            <h2>The agent pulls the four records behind one payment proposal.</h2>
+            <p>A purchase order, two goods receipts and the invoice, read straight from the procurement system.</p>
+          </li>
+          <li class="scene__step" data-from=".46" data-to=".7">
+            <p class="scene__data scene__data--warm">Variance &middot; Rp 6,720,000</p>
+            <h2>It recomputes what should be paid.</h2>
+            <p>The invoice bills 1,000 units. The receipts add up to 940. Paying the proposal as it stands pays for 60 units that have not arrived.</p>
+          </li>
+          <li class="scene__step" data-from=".72" data-to="1.01">
+            <p class="scene__data scene__data--cyan">Analyst review</p>
+            <h2>An analyst approves, adjusts or returns it.</h2>
+            <p>Each line of the explanation cites the record it came from. The agent never releases a payment.</p>
+          </li>
+        </ol>
+        <p class="scene__note">ProcureOps demo, synthetic data</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="wrap">
+      <div class="feature">
+        <div data-reveal>
+          <p class="label">Demo in development · Synthetic data</p>
+          <h2>Chronyx ProcureOps <span>Agent</span></h2>
+          <p class="feature__q">&ldquo;Why is this payment proposal amount incorrect?&rdquo;</p>
+          <p class="feature__p">The agent gathers the purchase order, goods receipts, invoice and payment proposal, computes the expected amount with calculation tools, and explains the variance for an analyst to review.</p>
+          <a class="btn btn--text" href="/work/procureops/">Explore the ProcureOps case study <span class="arr" aria-hidden="true">&rarr;</span></a>
+        </div>
+
+        <div class="stage" data-reveal="2">
+          <figure class="screen" data-play aria-label="Investigation screen, synthetic example">
+            <p class="screen__bar"><span class="screen__status"><i></i><span data-status>Investigation · PP-0412</span></span><span>Vendor A (synthetic)</span></p>
+            <div class="screen__body">
+              <dl class="nums">
+                <div><dt>Proposed amount</dt><dd>Rp 112,000,000</dd></div>
+                <div><dt>Expected amount</dt><dd>Rp 105,280,000</dd></div>
+                <div class="var"><dt>Variance</dt><dd>Rp 6,720,000</dd></div>
+              </dl>
+              <ul class="recs">
+                <li data-rec="1"><span>[1] PO-7781</span><span>1,000 units at Rp 112,000</span></li>
+                <li class="hit" data-rec="2"><span>[2] GR-2291</span><span>Received 600 units</span></li>
+                <li class="hit" data-rec="3"><span>[3] GR-2307</span><span>Received 340 units</span></li>
+                <li data-rec="4"><span>[4] INV-5530</span><span>Invoiced 1,000 units</span></li>
+              </ul>
+              <p class="why">Invoice bills 1,000 units<sup data-cite="4">[4]</sup>. Receipts total 940<sup data-cite="2,3">[2,3]</sup>. 60 units would be paid before they arrive.</p>
+              <div class="gate"><span>Analyst review</span><i><span>Approve</span><span>Adjust</span><span>Return</span></i></div>
+            </div>
+            <p class="screen__foot"><span>Synthetic data. Amounts before tax.</span><button class="replay" type="button">Replay investigation</button></p>
+          </figure>
         </div>
       </div>
-      <figure class="hero__figure">
-        <canvas id="hero-canvas" aria-hidden="true"></canvas>
-      </figure>
-    </div>
-  </section>
 
-  <section class="strip" aria-label="Track record">
-    <div class="wrap strip__grid">
-      <p><strong>Five years</strong> of systems in production</p>
-      <p><strong>Open stack</strong>, no licence fees to pass on</p>
-      <p><strong>Lab analysers</strong> integrated over HL7</p>
-      <p><strong>Indonesia</strong>, working globally</p>
-    </div>
-  </section>
-
-  <section class="section" id="services">
-    <div class="wrap">
-      <h2 class="h2">What we do</h2>
-      <p class="section__lede">Five practices. Most projects start with one and grow into a second.</p>
-
-      <div class="practices">
-        <article class="practice">
-          <h3 class="practice__title">AI agentic workflows</h3>
-          <p class="practice__desc">Agents that carry work from intake to resolution, with guardrails, an approval trail and people at the decisions that matter.</p>
-          <p class="practice__result">Cases close faster and every decision stays traceable.</p>
+      <div class="more" data-reveal>
+        <article>
+          <p class="label">Procurement</p>
+          <h3>Enterprise procurement platform</h3>
+          <p>Suppliers, purchasing, approvals and invoices joined into one workflow, connected back to the finance ledger.</p>
         </article>
-
-        <article class="practice">
-          <h3 class="practice__title">ERP and healthcare systems</h3>
-          <p class="practice__desc">Hospital, laboratory and procurement systems built on ERPNext and Frappe, including the integrations between them.</p>
-          <p class="practice__result">One record of the truth instead of four partial ones.</p>
-        </article>
-
-        <article class="practice">
-          <h3 class="practice__title">BI and data products</h3>
-          <p class="practice__desc">Shared metric definitions first, then the pipelines and the dashboards built around the decisions you meet to make.</p>
-          <p class="practice__result">Reporting becomes something you read, not rebuild.</p>
-        </article>
-
-        <article class="practice">
-          <h3 class="practice__title">Microsoft platform solutions</h3>
-          <p class="practice__desc">Power Platform, SharePoint and Azure with real governance over environments and permissions, documented at handover.</p>
-          <p class="practice__result">Your own team can keep it running after we leave.</p>
-        </article>
-
-        <article class="practice">
-          <h3 class="practice__title">Intelligent automation</h3>
-          <p class="practice__desc">The manual steps between your tools removed with n8n, Power Automate and APIs, monitored so failures surface first.</p>
-          <p class="practice__result">Work stops waiting for someone to copy it across.</p>
-        </article>
-
-        <a class="practice practice--cta" href="#contact">
-          <h3 class="practice__title">Not sure which one you need?</h3>
-          <p class="practice__desc">Describe the process. We will tell you which of these applies, or that none of them does.</p>
-          <span class="practice__link">Start a conversation &rarr;</span>
-        </a>
-      </div>
-
-      <p class="note">We work in Python, ERPNext and Frappe, PostgreSQL, Docker, the Microsoft platform and n8n, and choose between them per project rather than by habit.</p>
-    </div>
-  </section>
-
-  <section class="section section--alt" id="work">
-    <div class="wrap">
-      <h2 class="h2 h2--mb">Work</h2>
-      <div class="cards">
-        <article class="card" data-reveal>
-          <figure class="card__figure">
-            <img src="assets/services-800.jpg" srcset="assets/services-800.jpg 800w, assets/services-1200.jpg 1200w" sizes="(max-width: 940px) 100vw, 33vw" width="1536" height="1024" loading="lazy" decoding="async" alt="A server room corridor receding into shadow, lit by a single line of ceiling light.">
-          </figure>
-          <div class="card__body">
-            <span class="card__kicker">Healthcare</span>
-            <h3 class="card__title">Laboratory system integration</h3>
-            <p>Four analysers wired into one hospital record over HL7 and serial, replacing results typed in by hand.</p>
-            <p class="card__result">Results now move instrument to record without re-entry.</p>
-          </div>
-        </article>
-
-        <article class="card" data-reveal>
-          <figure class="card__figure">
-            <img src="assets/about-560.jpg" srcset="assets/about-560.jpg 560w, assets/about-900.jpg 900w" sizes="(max-width: 940px) 100vw, 33vw" width="1135" height="1386" loading="lazy" decoding="async" alt="An engineer at a dim workbench, seen from behind, working on rack hardware.">
-          </figure>
-          <div class="card__body">
-            <span class="card__kicker">Procurement</span>
-            <h3 class="card__title">Enterprise procurement platform</h3>
-            <p>Suppliers, purchasing, approvals and invoices joined into one workflow, connected back to the finance ledger.</p>
-            <p class="card__result">Every purchase carries its own approval history.</p>
-          </div>
-        </article>
-
-        <article class="card" data-reveal>
-          <figure class="card__figure">
-            <img src="assets/hero-700.jpg" srcset="assets/hero-700.jpg 700w, assets/hero-1000.jpg 1000w" sizes="(max-width: 940px) 100vw, 33vw" width="1448" height="1086" loading="lazy" decoding="async" alt="A clinical laboratory analyser in a darkened room, sample tubes racked behind it.">
-          </figure>
-          <div class="card__body">
-            <span class="card__kicker">Management data</span>
-            <h3 class="card__title">Business intelligence product</h3>
-            <p>Shared definitions modelled first, then dashboards replacing a monthly report assembled by hand.</p>
-            <p class="card__result">Departments arrive at the meeting with the same number.</p>
-          </div>
+        <article>
+          <p class="label">Management data</p>
+          <h3>Business intelligence product</h3>
+          <p>Shared definitions modelled first, then dashboards replacing a monthly report assembled by hand.</p>
         </article>
       </div>
     </div>
   </section>
 
-  <section class="section" id="approach">
+  <section class="practices-sec" id="services">
     <div class="wrap">
-      <h2 class="h2 h2--sm h2--mb">We do not automate confusion. We understand the system first.</h2>
-      <ol class="stages">
-        <li class="stages__item stages__item--first">
-          <p class="stages__name">Understand</p>
-          <p>Map the process, the data and the constraints nobody wrote down.</p>
-        </li>
-        <li class="stages__item">
-          <p class="stages__name">Decide</p>
-          <p>Agree what to automate, integrate, redesign, or leave alone.</p>
-        </li>
-        <li class="stages__item">
-          <p class="stages__name">Build</p>
-          <p>Ship in visible increments, validated with the people who use it.</p>
-        </li>
-        <li class="stages__item">
-          <p class="stages__name">Evolve</p>
-          <p>Watch it carry real work, then improve it on that evidence.</p>
-        </li>
-      </ol>
-    </div>
-  </section>
-
-  <section class="section section--alt" id="about">
-    <div class="wrap about__grid">
-      <div class="about__copy">
-        <h2 class="h2">Intelligence that evolves beyond time.</h2>
-        <p class="lede lede--body">Chronyx Labs is an AI and software company working in intelligent automation, enterprise systems, data and personal AI. We connect information, remove unnecessary work, and help people decide better. Intelligent, precise, adaptive.</p>
-        <p class="pull">Simple enough to remember. Complex enough to discover.</p>
+      <h2 class="sec-title" data-reveal>What we do</h2>
+      <div class="cols" data-reveal="2">
+        <div class="col is-open" tabindex="0">
+          <span class="col__n">01</span>
+          <h3>AI agentic workflows</h3>
+          <div class="col__more"><p>Agents that carry work from intake to resolution, with guardrails, an approval trail and people at the decisions that matter.</p><p class="r">Cases close faster and every decision stays traceable.</p></div>
+        </div>
+        <div class="col" tabindex="0">
+          <span class="col__n">02</span>
+          <h3>ERP and healthcare systems</h3>
+          <div class="col__more"><p>Hospital, laboratory and procurement systems on ERPNext and Frappe, including the integrations between them.</p><p class="r">Lab, ward and finance read the same patient record.</p></div>
+        </div>
+        <div class="col" tabindex="0">
+          <span class="col__n">03</span>
+          <h3>BI and data products</h3>
+          <div class="col__more"><p>Shared metric definitions first, then the pipelines and the dashboards built around the decisions you meet to make.</p><p class="r">The monthly report builds itself from the same definitions.</p></div>
+        </div>
+        <div class="col" tabindex="0">
+          <span class="col__n">04</span>
+          <h3>Microsoft platform solutions</h3>
+          <div class="col__more"><p>Power Platform, SharePoint and Azure with real governance over environments and permissions, documented at handover.</p><p class="r">Your team gets the runbook and the admin rights at handover.</p></div>
+        </div>
+        <div class="col" tabindex="0">
+          <span class="col__n">05</span>
+          <h3>Intelligent automation</h3>
+          <div class="col__more"><p>The manual steps between your tools removed with n8n, Power Automate and APIs, monitored so failures surface first.</p><p class="r">Work stops waiting for someone to copy it across.</p></div>
+        </div>
       </div>
-      <figure class="about__figure">
-        <img src="assets/about-workflow.png" width="1135" height="1386" loading="lazy" decoding="async" alt="An engineer in a dark room, seen from behind, studying a workflow diagram on screen beside lab equipment.">
-      </figure>
     </div>
   </section>
 
-  <section class="section" id="contact">
-    <div class="wrap contact__grid">
+  <section id="about">
+    <div class="wrap about">
+      <figure data-reveal><img src="/assets/about-workflow.png" width="1135" height="1386" loading="lazy" alt="An engineer in a dark room, seen from behind, studying a workflow diagram on screen."></figure>
+      <div>
+        <h2 class="h2" data-reveal>Built from procurement delivery work.</h2>
+        <p>Our founder has delivered enterprise procurement systems across sourcing and procure-to-pay. In that work, the hard cases were payment amounts that did not match, and the hours spent pulling the purchase order, receipts and invoice together to find out why.</p>
+        <p>ProcureOps is the Chronyx Labs demo that experience informed.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap contact">
       <div>
         <h2 class="h2">Tell us what is slow, manual, or unclear.</h2>
-        <p class="lede lede--body">A thirty minute call, an honest read on whether it is worth automating, and one recommended next step. No obligation.</p>
-        <p class="contact__details">
-          <a href="mailto:hello@chronyxlabs.com">hello@chronyxlabs.com</a><br>
-          Indonesia, working globally, remote and on site.
-        </p>
+        <p>A thirty minute call, an honest read on whether it is worth automating, and one recommended next step.</p>
+        <a class="mail" href="mailto:hello@chronyxlabs.com">hello@chronyxlabs.com</a>
       </div>
-
-      <div class="panel">
+      <div>
         <form class="form" id="contact-form" novalidate>
-          <div class="field">
-            <label for="cx-name">Name</label>
-            <input id="cx-name" name="name" type="text" autocomplete="name" aria-describedby="cx-name-err">
-            <p class="field__err" id="cx-name-err" hidden></p>
-          </div>
-          <div class="field">
-            <label for="cx-email">Email</label>
-            <input id="cx-email" name="email" type="email" autocomplete="email" aria-describedby="cx-email-err">
-            <p class="field__err" id="cx-email-err" hidden></p>
-          </div>
-          <div class="field">
-            <label for="cx-brief">What is slow, manual, or unclear?</label>
-            <textarea id="cx-brief" name="brief" rows="4" placeholder="The process, who touches it, and what breaks." aria-describedby="cx-brief-err"></textarea>
-            <p class="field__err" id="cx-brief-err" hidden></p>
-          </div>
-          <button class="btn btn--primary btn--block" type="submit">Start a conversation</button>
+          <div class="field"><label for="cx-name">Name</label><input id="cx-name" name="name" type="text" autocomplete="name"><p class="field__err" id="cx-name-err" hidden></p></div>
+          <div class="field"><label for="cx-email">Email</label><input id="cx-email" name="email" type="email" autocomplete="email"><p class="field__err" id="cx-email-err" hidden></p></div>
+          <div class="field"><label for="cx-brief">What is slow, manual, or unclear?</label><textarea id="cx-brief" name="brief" rows="3"></textarea><p class="field__err" id="cx-brief-err" hidden></p></div>
+          <button class="btn btn--solid" type="submit">Send</button>
           <p class="form__note">We reply within one working day.</p>
         </form>
-
         <div class="form__done" id="contact-done" role="status" hidden>
-          <h3>Thank you. We have what we need to start.</h3>
-          <p>We will reply to the address you gave us within one working day.</p>
-          <a class="btn btn--primary" id="contact-mailto" href="mailto:hello@chronyxlabs.com">Send by email instead</a>
+          <h3>One more step: send it from your email.</h3>
+          <p class="form__note">There is no form backend yet, so your message opens in your email app, already filled in.</p>
+          <a class="btn btn--solid" id="contact-mailto" href="mailto:hello@chronyxlabs.com">Open the email</a>
           <button class="linkish" type="button" id="contact-again">Write another message</button>
         </div>
       </div>
@@ -263,21 +223,8 @@
   </section>
 </main>
 
-<footer class="footer">
-  <div class="wrap footer__inner">
-    <p>Chronyx Labs, Indonesia</p>
-    <nav aria-label="Footer">
-      <ul>
-        <li><a href="#services">What we do</a></li>
-        <li><a href="#work">Work</a></li>
-        <li><a href="#contact">Contact</a></li>
-        <li><a href="https://github.com/Chronyxlabs" rel="noopener">GitHub</a></li>
-      </ul>
-    </nav>
-    <p>&copy; 2026 Chronyx Labs</p>
-  </div>
-</footer>
+<footer class="footer"><div class="wrap"><span>Chronyx Labs, Indonesia</span><span>&copy; 2026 Chronyx Labs</span></div></footer>
 
-<script src="script.js" defer></script>
+<script src="/script.js" defer></script>
 </body>
 </html>

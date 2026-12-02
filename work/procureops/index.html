@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chronyx ProcureOps Agent · Chronyx Labs</title>
+<meta name="description" content="Why is this payment proposal amount incorrect? A demo agent that gathers the purchase order, receipts and invoice, computes the expected amount, and explains the variance for an analyst to review.">
+<link rel="canonical" href="https://chronyxlabs.com/work/procureops/">
+<meta property="og:title" content="Chronyx ProcureOps Agent">
+<meta property="og:description" content="An AI agent that investigates payment discrepancies. The analyst keeps the decision. Demo in development, synthetic data.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://chronyxlabs.com/work/procureops/">
+<meta property="og:image" content="https://chronyxlabs.com/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#090B10">
+<link rel="icon" type="image/svg+xml" href="/assets/chronyx-favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500&family=Inter:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<script>document.documentElement.className='js'</script>
+</head>
+<body>
+
+<a class="skip" href="#top">Skip to content</a>
+
+<nav class="nav">
+  <div class="wrap nav__in">
+    <a class="brand" href="/" aria-label="Chronyx Labs, home">
+      <img src="/assets/chronyx-symbol.svg" alt="" width="22" height="22">
+      <span>Chronyx Labs</span>
+    </a>
+    <ul class="nav__links">
+      <li><a href="/#work">Work</a></li>
+      <li><a href="/#services">What we do</a></li>
+      <li><a href="/#about">About</a></li>
+      <li><a href="/#contact">Contact</a></li>
+    </ul>
+    <div class="nav__end">
+      <a class="nav__cta" href="/#contact">Start a conversation</a>
+      <button class="nav__toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-menu"><span></span><span></span></button>
+    </div>
+  </div>
+  <div class="nav__menu" id="nav-menu" hidden>
+    <ul>
+      <li><a href="/#work">Work</a></li>
+      <li><a href="/#services">What we do</a></li>
+      <li><a href="/#about">About</a></li>
+      <li><a href="/#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="top">
+
+  <header class="case-hero">
+    <div class="wrap">
+      <div class="case-hero__top">
+        <div>
+          <p class="label">Demo in development · Synthetic data</p>
+          <h1>&ldquo;Why is this payment proposal <span>amount incorrect?&rdquo;</span></h1>
+          <p class="lede">Chronyx ProcureOps Agent investigates invoice and payment discrepancies for accounts payable teams. It finds the cause and shows the evidence. An analyst decides what happens next.</p>
+        </div>
+        <div class="case-hero__logo">
+          <canvas class="logo3d" data-logo3d="still" aria-hidden="true"></canvas>
+          <img class="logo3d__fallback" src="/assets/chronyx-symbol.svg" alt="" width="512" height="512">
+        </div>
+      </div>
+      <dl class="facts">
+        <div><dt>Product</dt><dd>Chronyx ProcureOps Agent</dd></div>
+        <div><dt>For</dt><dd>Procurement and AP teams</dd></div>
+        <div><dt>Records</dt><dd>PO, GR, invoice, payment proposal</dd></div>
+        <div><dt>Status</dt><dd>Demo in development</dd></div>
+      </dl>
+    </div>
+  </header>
+
+  <section>
+    <div class="wrap case-split">
+      <div class="prose" data-reveal>
+        <h2 class="h2">The situation</h2>
+        <p>An accounts payable analyst sees a payment proposal that does not match what they expect.</p>
+        <p>To find the cause, they have to reconcile four records by hand: the <strong>purchase order</strong>, the <strong>goods receipts</strong>, the <strong>invoice</strong> and the <strong>payment proposal</strong>. Each one lives in a different screen, and the answer is usually in how they disagree.</p>
+        <p>The panel is what the agent hands back instead. Hover a citation to see the record behind it. The example is synthetic.</p>
+      </div>
+
+      <div class="stage" data-reveal="2">
+        <figure class="screen" data-play aria-label="Investigation screen, synthetic example">
+          <p class="screen__bar"><span class="screen__status"><i></i><span data-status>Investigation · PP-0412</span></span><span>Vendor A (synthetic)</span></p>
+          <p class="screen__q">Why is this payment proposal amount incorrect?</p>
+          <div class="screen__body">
+            <dl class="nums">
+              <div><dt>Proposed amount</dt><dd>Rp 112,000,000</dd></div>
+              <div><dt>Expected amount</dt><dd>Rp 105,280,000</dd></div>
+              <div class="var"><dt>Variance</dt><dd>Rp 6,720,000</dd></div>
+            </dl>
+            <div>
+              <p class="screen__label">Supporting records</p>
+              <ul class="recs">
+                <li data-rec="1"><span>[1] PO-7781</span><span>1,000 units at Rp 112,000</span></li>
+                <li class="hit" data-rec="2"><span>[2] GR-2291</span><span>Received 600 units</span></li>
+                <li class="hit" data-rec="3"><span>[3] GR-2307</span><span>Received 340 units</span></li>
+                <li data-rec="4"><span>[4] INV-5530</span><span>Invoiced 1,000 units</span></li>
+              </ul>
+            </div>
+            <div>
+              <p class="screen__label">Explanation</p>
+              <p class="why">The invoice bills 1,000 units<sup data-cite="4">[4]</sup>. Goods receipts total 940 units<sup data-cite="2,3">[2,3]</sup>. The proposal pays the full invoice, so 60 units are paid before they arrive. At the PO price<sup data-cite="1">[1]</sup>, that is Rp 6,720,000.</p>
+            </div>
+            <div>
+              <p class="screen__label">Recommended action</p>
+              <p class="act">Pay Rp 105,280,000 now. Hold Rp 6,720,000 until the remaining 60 units are received, or ask the vendor for a credit note.</p>
+            </div>
+            <div class="gate"><span>Analyst review</span><i><span>Approve</span><span>Adjust</span><span>Return</span></i></div>
+          </div>
+          <p class="screen__foot"><span>Synthetic data. Amounts before tax. Not a real vendor or transaction.</span><button class="replay" type="button">Replay investigation</button></p>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="case-steps">
+    <div class="wrap">
+      <h2 class="sec-title" data-reveal>How the investigation runs</h2>
+      <ol class="steps" data-reveal="2">
+        <li>
+          <p class="steps__who">agent</p>
+          <p class="steps__name">Gather</p>
+          <p>Pulls the purchase order, goods receipts, invoice and payment proposal behind the discrepancy.</p>
+        </li>
+        <li>
+          <p class="steps__who">calculation tools</p>
+          <p class="steps__name">Compute</p>
+          <p>Apply the relevant payment and tax rules to compute the expected amount. The model does not do the arithmetic.</p>
+        </li>
+        <li>
+          <p class="steps__who">agent</p>
+          <p class="steps__name">Explain</p>
+          <p>States the variance, cites the records that cause it, and recommends a next step.</p>
+        </li>
+        <li class="is-gate">
+          <p class="steps__who">analyst</p>
+          <p class="steps__name">Decide</p>
+          <p>Reviews the evidence and approves, adjusts or returns. Nothing is paid or changed by the agent.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap case-cta">
+      <h2 class="h2" data-reveal>Have a payment run that needs this kind of checking?</h2>
+      <a class="btn btn--solid" href="/#contact">Discuss your procurement workflow <span class="arr" aria-hidden="true">&rarr;</span></a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer"><div class="wrap"><span>Chronyx Labs, Indonesia</span><span>&copy; 2026 Chronyx Labs</span></div></footer>
+
+<script src="/script.js" defer></script>
+</body>
+</html>
